@@ -11,15 +11,18 @@ public struct LeafTransitionPoint: Sendable, Codable, Hashable {
 
     public var atMs: Int64?
     public var value: Bool?
+    public var unknown: Bool?
 
-    public init(atMs: Int64? = nil, value: Bool? = nil) {
+    public init(atMs: Int64? = nil, value: Bool? = nil, unknown: Bool? = nil) {
         self.atMs = atMs
         self.value = value
+        self.unknown = unknown
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case atMs
         case value
+        case unknown
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct LeafTransitionPoint: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(atMs, forKey: .atMs)
         try container.encodeIfPresent(value, forKey: .value)
+        try container.encodeIfPresent(unknown, forKey: .unknown)
     }
 }
 

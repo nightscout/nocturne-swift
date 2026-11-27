@@ -42,5 +42,9 @@ public enum AlertConditionType: String, Sendable, Codable, CaseIterable, CaseIte
     case stateSpanActive = "state_span_active"
     case sleepSessionActive = "sleep_session_active"
     case trackerAge = "tracker_age"
+    case transmitterBattery = "transmitter_battery"
+    case sensorState = "sensor_state"
+    case eventualGlucose = "eventual_glucose"
+    case carbsRequired = "carbs_required"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

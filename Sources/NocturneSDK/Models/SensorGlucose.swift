@@ -23,6 +23,7 @@ public struct SensorGlucose: Sendable, Codable, Hashable {
     public var additionalProperties: [String: JSONValue]?
     public var patientDeviceId: String?
     public var syncIdentifier: String?
+    public var legacyApiId: String?
     public var mgdl: Double?
     public var mmol: Double?
     public var direction: GlucoseDirection?
@@ -39,7 +40,7 @@ public struct SensorGlucose: Sendable, Codable, Hashable {
     public var unsmoothedMgdl: Double?
     public var unsmoothedMmol: Double?
 
-    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, patientDeviceId: String? = nil, syncIdentifier: String? = nil, mgdl: Double? = nil, mmol: Double? = nil, direction: GlucoseDirection? = nil, trend: GlucoseTrend? = nil, trendRate: Double? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, delta: Double? = nil, rssi: Int? = nil, glucoseProcessing: GlucoseProcessing? = nil, smoothedMgdl: Double? = nil, smoothedMmol: Double? = nil, unsmoothedMgdl: Double? = nil, unsmoothedMmol: Double? = nil) {
+    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, patientDeviceId: String? = nil, syncIdentifier: String? = nil, legacyApiId: String? = nil, mgdl: Double? = nil, mmol: Double? = nil, direction: GlucoseDirection? = nil, trend: GlucoseTrend? = nil, trendRate: Double? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, delta: Double? = nil, rssi: Int? = nil, glucoseProcessing: GlucoseProcessing? = nil, smoothedMgdl: Double? = nil, smoothedMmol: Double? = nil, unsmoothedMgdl: Double? = nil, unsmoothedMmol: Double? = nil) {
         self.id = id
         self.timestamp = timestamp
         self.mills = mills
@@ -54,6 +55,7 @@ public struct SensorGlucose: Sendable, Codable, Hashable {
         self.additionalProperties = additionalProperties
         self.patientDeviceId = patientDeviceId
         self.syncIdentifier = syncIdentifier
+        self.legacyApiId = legacyApiId
         self.mgdl = mgdl
         self.mmol = mmol
         self.direction = direction
@@ -86,6 +88,7 @@ public struct SensorGlucose: Sendable, Codable, Hashable {
         case additionalProperties
         case patientDeviceId
         case syncIdentifier
+        case legacyApiId
         case mgdl
         case mmol
         case direction
@@ -121,6 +124,7 @@ public struct SensorGlucose: Sendable, Codable, Hashable {
         try container.encodeIfPresent(additionalProperties, forKey: .additionalProperties)
         try container.encodeIfPresent(patientDeviceId, forKey: .patientDeviceId)
         try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
+        try container.encodeIfPresent(legacyApiId, forKey: .legacyApiId)
         try container.encodeIfPresent(mgdl, forKey: .mgdl)
         try container.encodeIfPresent(mmol, forKey: .mmol)
         try container.encodeIfPresent(direction, forKey: .direction)

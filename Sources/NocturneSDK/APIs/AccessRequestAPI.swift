@@ -70,6 +70,7 @@ open class AccessRequestAPI {
     /**
      Deny
      - POST /api/v4/admin/access-requests/{subjectId}/deny
+     - Denies a pending access request by deleting its subject, with what they made (ISubjectDeletion).
      - Bearer Token:
        - type: http
        - name: bearer

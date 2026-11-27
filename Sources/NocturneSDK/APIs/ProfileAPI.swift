@@ -501,6 +501,52 @@ open class ProfileAPI {
     }
 
     /**
+     Dismiss raw mmol isf
+     
+     - parameter id: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func profileDismissRawMmolIsf(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await profileDismissRawMmolIsfWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Dismiss raw mmol isf
+     - POST /api/v4/profile/raw-mmol/sensitivity/{id}/dismiss
+     - Record that the ISF of a listed sensitivity schedule's store is already mg/dL/U, so it is not listed again.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func profileDismissRawMmolIsfWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/api/v4/profile/raw-mmol/sensitivity/{id}/dismiss"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get active schedules
      
      - parameter from: (query)  
@@ -832,6 +878,47 @@ open class ProfileAPI {
     }
 
     /**
+     Get raw mmol schedules
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: [RawMmolSchedule]
+     */
+    open class func profileGetRawMmolSchedules(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [RawMmolSchedule] {
+        return try await profileGetRawMmolSchedulesWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get raw mmol schedules
+     - GET /api/v4/profile/raw-mmol
+     - Get the live target range and sensitivity schedules whose values still look like mmol/L stored as mg/dL, which every reader takes as mg/dL until the owner corrects or dismisses them.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<[RawMmolSchedule]> 
+     */
+    open class func profileGetRawMmolSchedulesWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[RawMmolSchedule]> {
+        let localVariablePath = "/api/v4/profile/raw-mmol"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[RawMmolSchedule]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get sensitivity schedule by id
      
      - parameter id: (path)  
@@ -1025,7 +1112,7 @@ open class ProfileAPI {
      - parameter sort: (query) Order by timestamp: &#x60;timestamp_desc&#x60; or &#x60;timestamp_asc&#x60;. Any other value is a 400. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
      - parameter device: (query) Return only records from this device. (optional)
      - parameter source: (query) Return only records from this data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PaginatedResponseOfTherapySettings
      */
@@ -1050,7 +1137,7 @@ open class ProfileAPI {
      - parameter sort: (query) Order by timestamp: &#x60;timestamp_desc&#x60; or &#x60;timestamp_asc&#x60;. Any other value is a 400. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
      - parameter device: (query) Return only records from this device. (optional)
      - parameter source: (query) Return only records from this data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PaginatedResponseOfTherapySettings> 
      */

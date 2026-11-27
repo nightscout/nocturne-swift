@@ -27,8 +27,10 @@ public struct MemberInviteInfo: Sendable, Codable, Hashable {
     public var usedBy: [InviteUsageInfo]?
     public var roleNames: [String]?
     public var permissions: [String]?
+    public var accessEndsAt: Date?
+    public var outlastsCaller: Bool?
 
-    public init(id: String? = nil, tenantId: String? = nil, tenantName: String? = nil, createdByName: String? = nil, roleIds: [String]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, expiresAt: Date? = nil, maxUses: Int? = nil, useCount: Int? = nil, isValid: Bool? = nil, isExpired: Bool? = nil, isRevoked: Bool? = nil, createdAt: Date? = nil, usedBy: [InviteUsageInfo]? = nil, roleNames: [String]? = nil, permissions: [String]? = nil) {
+    public init(id: String? = nil, tenantId: String? = nil, tenantName: String? = nil, createdByName: String? = nil, roleIds: [String]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, expiresAt: Date? = nil, maxUses: Int? = nil, useCount: Int? = nil, isValid: Bool? = nil, isExpired: Bool? = nil, isRevoked: Bool? = nil, createdAt: Date? = nil, usedBy: [InviteUsageInfo]? = nil, roleNames: [String]? = nil, permissions: [String]? = nil, accessEndsAt: Date? = nil, outlastsCaller: Bool? = nil) {
         self.id = id
         self.tenantId = tenantId
         self.tenantName = tenantName
@@ -47,6 +49,8 @@ public struct MemberInviteInfo: Sendable, Codable, Hashable {
         self.usedBy = usedBy
         self.roleNames = roleNames
         self.permissions = permissions
+        self.accessEndsAt = accessEndsAt
+        self.outlastsCaller = outlastsCaller
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -68,6 +72,8 @@ public struct MemberInviteInfo: Sendable, Codable, Hashable {
         case usedBy
         case roleNames
         case permissions
+        case accessEndsAt
+        case outlastsCaller
     }
 
     // Encodable protocol methods
@@ -92,6 +98,8 @@ public struct MemberInviteInfo: Sendable, Codable, Hashable {
         try container.encodeIfPresent(usedBy, forKey: .usedBy)
         try container.encodeIfPresent(roleNames, forKey: .roleNames)
         try container.encodeIfPresent(permissions, forKey: .permissions)
+        try container.encodeIfPresent(accessEndsAt, forKey: .accessEndsAt)
+        try container.encodeIfPresent(outlastsCaller, forKey: .outlastsCaller)
     }
 }
 

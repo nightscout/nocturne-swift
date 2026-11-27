@@ -101,7 +101,7 @@ open class DevAdminAPI {
     /**
      Enter recovery mode
      - POST /api/v4/dev-only/admin/tenants/{id}/recovery-mode
-     - Put a tenant into recovery mode in one call: strips the target subject's credentials (passkeys and OIDC identities — a global operation, so a fixture subject shared with other tenants loses them everywhere until the next startup re-seed) and, if no other credentialed member remains, creates a synthetic \"keeper\" member so the tenant reports recovery_mode_active instead of setup_required. Defaults to the first owner-role member.
+     - Put a tenant into recovery mode in one call: strips the target subject's credentials (passkeys and OIDC identities — a global operation, so a fixture subject shared with other tenants loses them everywhere until the next startup re-seed) and, if no other credentialed member remains, creates a synthetic \"keeper\" member so the tenant reports recovery_mode_active instead of setup_required. Defaults to the first owner-role member. recoveryMode in the answer is what the setup gate then reads (ReadSetupGateAsync): a target that is not the tenant's last member administrator who could sign in, or one a recovery link can still reach, leaves the site serving.
      - parameter id: (path)  
      - parameter devRecoveryModeRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.

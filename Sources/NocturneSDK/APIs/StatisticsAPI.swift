@@ -767,7 +767,7 @@ open class StatisticsAPI {
     /**
      Get basal analysis
      - GET /api/v4/Statistics/basal-analysis
-     - Calculate comprehensive basal analysis statistics for a date range
+     - Calculate comprehensive basal analysis statistics for a date range. Basal injections count as scheduled basal (BasalInjectionPieces), and where there are any the profile's schedule does not stand in.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -911,7 +911,7 @@ open class StatisticsAPI {
     /**
      Get hourly insulin delivery
      - GET /api/v4/Statistics/hourly-insulin-delivery
-     - Calculates the average insulin delivered per hour of day, split by scheduled basal, temp adjustments, and boluses, from pump-confirmed delivery records. Basal insulin is duration-weighted across the user-local hours each TempBasal overlaps, and averages are taken over the days that have delivery data — a window that extends before the first record does not distort the pattern. Also serves the profile's scheduled rate per hour and the period totals of total and basal delivery.
+     - Calculates the average insulin delivered per hour of day, split by scheduled basal, temp adjustments, and boluses, as CalculateHourlyInsulinDelivery describes. Basal injections are read from BasalInjectionReadSpan, and the profile's schedule stands in only where neither temp basals nor injections reach the window. Basal insulin is duration-weighted across the user-local hours each TempBasal overlaps, and averages are taken over the days that have delivery data — a window that extends before the first record does not distort the pattern. Also serves the profile's scheduled rate per hour and the period totals of total and basal delivery.
      - Bearer Token:
        - type: http
        - name: bearer

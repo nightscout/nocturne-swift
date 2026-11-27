@@ -236,43 +236,47 @@ open class DeviceEventAPI {
     /**
      Get all
      
-     - parameter from: (query)  (optional)
-     - parameter to: (query)  (optional)
-     - parameter limit: (query)  (optional, default to 100)
-     - parameter offset: (query)  (optional, default to 0)
-     - parameter sort: (query)  (optional, default to "timestamp_desc")
-     - parameter device: (query)  (optional)
-     - parameter source: (query)  (optional)
-     - parameter includeTotal: (query)  (optional, default to false)
+     - parameter from: (query) Inclusive start of the date range filter. (optional)
+     - parameter to: (query) Inclusive end of the date range filter. (optional)
+     - parameter limit: (query) Maximum number of records to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
+     - parameter offset: (query) Number of records to skip for pagination. Defaults to &#x60;0&#x60;. (optional, default to 0)
+     - parameter sort: (query) Sort order for results by timestamp. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
+     - parameter device: (query) Optional filter to restrict results to a specific device. (optional)
+     - parameter source: (query) Optional filter to restrict results to a specific data source. (optional)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter patientDeviceId: (query) Optional filter to restrict results to events linked to this registered device. (optional)
+     - parameter eventType: (query) Optional filter to restrict results to events of any of these types. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PaginatedResponseOfDeviceEvent
      */
-    open class func deviceEventGetAll(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, device: String? = nil, source: String? = nil, includeTotal: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfDeviceEvent {
-        return try await deviceEventGetAllWithRequestBuilder(from: from, to: to, limit: limit, offset: offset, sort: sort, device: device, source: source, includeTotal: includeTotal, apiConfiguration: apiConfiguration).execute().body
+    open class func deviceEventGetAll(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, device: String? = nil, source: String? = nil, includeTotal: Bool? = nil, patientDeviceId: String? = nil, eventType: [DeviceEventType]? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfDeviceEvent {
+        return try await deviceEventGetAllWithRequestBuilder(from: from, to: to, limit: limit, offset: offset, sort: sort, device: device, source: source, includeTotal: includeTotal, patientDeviceId: patientDeviceId, eventType: eventType, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Get all
      - GET /api/v4/observations/device-events
-     - Lists device events. Adds an optional patientDeviceId query filter on top of the base list surface: when set, only events linked to that registered device are returned. Pagination totals match the base device/source behaviour (the count is unscoped by the device filters).
+     - Lists device events. Adds optional patientDeviceId and eventType filters on top of the base list surface: patientDeviceId keeps only events linked to that registered device, and eventType keeps only events of the given types (repeat the parameter for several). An unknown eventType or a malformed patientDeviceId is rejected with `400 Bad Request`. `pagination.total` counts the events the same filters match.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter from: (query)  (optional)
-     - parameter to: (query)  (optional)
-     - parameter limit: (query)  (optional, default to 100)
-     - parameter offset: (query)  (optional, default to 0)
-     - parameter sort: (query)  (optional, default to "timestamp_desc")
-     - parameter device: (query)  (optional)
-     - parameter source: (query)  (optional)
-     - parameter includeTotal: (query)  (optional, default to false)
+     - parameter from: (query) Inclusive start of the date range filter. (optional)
+     - parameter to: (query) Inclusive end of the date range filter. (optional)
+     - parameter limit: (query) Maximum number of records to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
+     - parameter offset: (query) Number of records to skip for pagination. Defaults to &#x60;0&#x60;. (optional, default to 0)
+     - parameter sort: (query) Sort order for results by timestamp. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
+     - parameter device: (query) Optional filter to restrict results to a specific device. (optional)
+     - parameter source: (query) Optional filter to restrict results to a specific data source. (optional)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter patientDeviceId: (query) Optional filter to restrict results to events linked to this registered device. (optional)
+     - parameter eventType: (query) Optional filter to restrict results to events of any of these types. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PaginatedResponseOfDeviceEvent> 
      */
-    open class func deviceEventGetAllWithRequestBuilder(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, device: String? = nil, source: String? = nil, includeTotal: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfDeviceEvent> {
+    open class func deviceEventGetAllWithRequestBuilder(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, device: String? = nil, source: String? = nil, includeTotal: Bool? = nil, patientDeviceId: String? = nil, eventType: [DeviceEventType]? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfDeviceEvent> {
         let localVariablePath = "/api/v4/observations/device-events"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -287,6 +291,8 @@ open class DeviceEventAPI {
             "device": (wrappedValue: device?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "source": (wrappedValue: source?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "includeTotal": (wrappedValue: includeTotal?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "patientDeviceId": (wrappedValue: patientDeviceId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "eventType": (wrappedValue: eventType?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp1)
 

@@ -26,8 +26,10 @@ public struct ShareLinkDto: Sendable, Codable, Hashable {
     public var shareableScopes: [String]?
     /** When the share link was last accessed, or null if never (or not yet recorded). */
     public var lastAccessedAt: Date?
+    /** When the caller's own access ends, or null when it does not. A caller whose access ends cannot change the link. Set by the plain read only. */
+    public var callerAccessEndsAt: Date?
 
-    public init(enabled: Bool? = nil, url: String? = nil, redactedUrl: String? = nil, canReveal: Bool? = nil, fullHistory: Bool? = nil, scopes: [String]? = nil, shareableScopes: [String]? = nil, lastAccessedAt: Date? = nil) {
+    public init(enabled: Bool? = nil, url: String? = nil, redactedUrl: String? = nil, canReveal: Bool? = nil, fullHistory: Bool? = nil, scopes: [String]? = nil, shareableScopes: [String]? = nil, lastAccessedAt: Date? = nil, callerAccessEndsAt: Date? = nil) {
         self.enabled = enabled
         self.url = url
         self.redactedUrl = redactedUrl
@@ -36,6 +38,7 @@ public struct ShareLinkDto: Sendable, Codable, Hashable {
         self.scopes = scopes
         self.shareableScopes = shareableScopes
         self.lastAccessedAt = lastAccessedAt
+        self.callerAccessEndsAt = callerAccessEndsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +50,7 @@ public struct ShareLinkDto: Sendable, Codable, Hashable {
         case scopes
         case shareableScopes
         case lastAccessedAt
+        case callerAccessEndsAt
     }
 
     // Encodable protocol methods
@@ -61,6 +65,7 @@ public struct ShareLinkDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(scopes, forKey: .scopes)
         try container.encodeIfPresent(shareableScopes, forKey: .shareableScopes)
         try container.encodeIfPresent(lastAccessedAt, forKey: .lastAccessedAt)
+        try container.encodeIfPresent(callerAccessEndsAt, forKey: .callerAccessEndsAt)
     }
 }
 

@@ -9,25 +9,29 @@ import Foundation
 
 public struct CreateMembershipRequestResult: Sendable, Codable, Hashable {
 
-    public var success: Bool?
+    public var outcome: CreateMembershipRequestOutcome?
     public var error: String?
+    public var success: Bool?
 
-    public init(success: Bool? = nil, error: String? = nil) {
-        self.success = success
+    public init(outcome: CreateMembershipRequestOutcome? = nil, error: String? = nil, success: Bool? = nil) {
+        self.outcome = outcome
         self.error = error
+        self.success = success
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
-        case success
+        case outcome
         case error
+        case success
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(success, forKey: .success)
+        try container.encodeIfPresent(outcome, forKey: .outcome)
         try container.encodeIfPresent(error, forKey: .error)
+        try container.encodeIfPresent(success, forKey: .success)
     }
 }
 

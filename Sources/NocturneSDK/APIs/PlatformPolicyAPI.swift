@@ -52,31 +52,32 @@ open class PlatformPolicyAPI {
     /**
      Set policy
      
-     - parameter platformPolicy: (body)  
+     - parameter platformPolicyUpdate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PlatformPolicy
      */
-    open class func platformPolicySetPolicy(platformPolicy: PlatformPolicy, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PlatformPolicy {
-        return try await platformPolicySetPolicyWithRequestBuilder(platformPolicy: platformPolicy, apiConfiguration: apiConfiguration).execute().body
+    open class func platformPolicySetPolicy(platformPolicyUpdate: PlatformPolicyUpdate, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PlatformPolicy {
+        return try await platformPolicySetPolicyWithRequestBuilder(platformPolicyUpdate: platformPolicyUpdate, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Set policy
      - PUT /api/v4/admin/platform-policy
+     - Sets the switches the body names; a switch the body leaves out keeps its saved value.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter platformPolicy: (body)  
+     - parameter platformPolicyUpdate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PlatformPolicy> 
      */
-    open class func platformPolicySetPolicyWithRequestBuilder(platformPolicy: PlatformPolicy, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PlatformPolicy> {
+    open class func platformPolicySetPolicyWithRequestBuilder(platformPolicyUpdate: PlatformPolicyUpdate, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PlatformPolicy> {
         let localVariablePath = "/api/v4/admin/platform-policy"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: platformPolicy, codableHelper: apiConfiguration.codableHelper)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: platformPolicyUpdate, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

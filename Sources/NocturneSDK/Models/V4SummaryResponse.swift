@@ -12,17 +12,23 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
     public var current: V4GlucoseReading?
     public var history: [V4GlucoseReading]?
     public var iob: Double?
+    public var iobKnown: Bool?
     public var cob: Double?
+    public var cobKnown: Bool?
+    public var basalInjection: V4BasalInjectionStatus?
     public var trackers: [V4TrackerStatus]?
     public var alarm: V4AlarmState?
     public var predictions: V4Predictions?
     public var serverMills: Int64?
 
-    public init(current: V4GlucoseReading? = nil, history: [V4GlucoseReading]? = nil, iob: Double? = nil, cob: Double? = nil, trackers: [V4TrackerStatus]? = nil, alarm: V4AlarmState? = nil, predictions: V4Predictions? = nil, serverMills: Int64? = nil) {
+    public init(current: V4GlucoseReading? = nil, history: [V4GlucoseReading]? = nil, iob: Double? = nil, iobKnown: Bool? = nil, cob: Double? = nil, cobKnown: Bool? = nil, basalInjection: V4BasalInjectionStatus? = nil, trackers: [V4TrackerStatus]? = nil, alarm: V4AlarmState? = nil, predictions: V4Predictions? = nil, serverMills: Int64? = nil) {
         self.current = current
         self.history = history
         self.iob = iob
+        self.iobKnown = iobKnown
         self.cob = cob
+        self.cobKnown = cobKnown
+        self.basalInjection = basalInjection
         self.trackers = trackers
         self.alarm = alarm
         self.predictions = predictions
@@ -33,7 +39,10 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
         case current
         case history
         case iob
+        case iobKnown
         case cob
+        case cobKnown
+        case basalInjection
         case trackers
         case alarm
         case predictions
@@ -47,7 +56,10 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(current, forKey: .current)
         try container.encodeIfPresent(history, forKey: .history)
         try container.encodeIfPresent(iob, forKey: .iob)
+        try container.encodeIfPresent(iobKnown, forKey: .iobKnown)
         try container.encodeIfPresent(cob, forKey: .cob)
+        try container.encodeIfPresent(cobKnown, forKey: .cobKnown)
+        try container.encodeIfPresent(basalInjection, forKey: .basalInjection)
         try container.encodeIfPresent(trackers, forKey: .trackers)
         try container.encodeIfPresent(alarm, forKey: .alarm)
         try container.encodeIfPresent(predictions, forKey: .predictions)

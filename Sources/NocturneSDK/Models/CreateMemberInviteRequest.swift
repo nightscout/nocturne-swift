@@ -15,14 +15,17 @@ public struct CreateMemberInviteRequest: Sendable, Codable, Hashable {
     public var expiresInDays: Int?
     public var maxUses: Int?
     public var limitTo24Hours: Bool?
+    /** When the membership the invite creates ends; none when omitted, unless the inviter's own access ends. */
+    public var accessEndsAt: Date?
 
-    public init(roleIds: [String]? = nil, directPermissions: [String]? = nil, label: String? = nil, expiresInDays: Int? = nil, maxUses: Int? = nil, limitTo24Hours: Bool? = nil) {
+    public init(roleIds: [String]? = nil, directPermissions: [String]? = nil, label: String? = nil, expiresInDays: Int? = nil, maxUses: Int? = nil, limitTo24Hours: Bool? = nil, accessEndsAt: Date? = nil) {
         self.roleIds = roleIds
         self.directPermissions = directPermissions
         self.label = label
         self.expiresInDays = expiresInDays
         self.maxUses = maxUses
         self.limitTo24Hours = limitTo24Hours
+        self.accessEndsAt = accessEndsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +35,7 @@ public struct CreateMemberInviteRequest: Sendable, Codable, Hashable {
         case expiresInDays
         case maxUses
         case limitTo24Hours
+        case accessEndsAt
     }
 
     // Encodable protocol methods
@@ -44,6 +48,7 @@ public struct CreateMemberInviteRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(expiresInDays, forKey: .expiresInDays)
         try container.encodeIfPresent(maxUses, forKey: .maxUses)
         try container.encodeIfPresent(limitTo24Hours, forKey: .limitTo24Hours)
+        try container.encodeIfPresent(accessEndsAt, forKey: .accessEndsAt)
     }
 }
 

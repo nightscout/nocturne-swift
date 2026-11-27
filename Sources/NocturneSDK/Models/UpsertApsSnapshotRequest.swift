@@ -71,10 +71,12 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
     public var predictedStartTimestamp: Date?
     /** Full serialized Loop status object for round-trip fidelity */
     public var loopJson: String?
+    /** The override object Loop uploaded with the status, as it sent it */
+    public var overrideJson: String?
     /** Catch-all for fields not mapped to dedicated columns */
     public var additionalProperties: [String: JSONValue]?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, correlationId: String? = nil, aidAlgorithm: AidAlgorithm? = nil, aidVersion: String? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, loopJson: String? = nil, additionalProperties: [String: JSONValue]? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, correlationId: String? = nil, aidAlgorithm: AidAlgorithm? = nil, aidVersion: String? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, loopJson: String? = nil, overrideJson: String? = nil, additionalProperties: [String: JSONValue]? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
@@ -106,6 +108,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         self.predictedUamJson = predictedUamJson
         self.predictedStartTimestamp = predictedStartTimestamp
         self.loopJson = loopJson
+        self.overrideJson = overrideJson
         self.additionalProperties = additionalProperties
     }
 
@@ -141,6 +144,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         case predictedUamJson
         case predictedStartTimestamp
         case loopJson
+        case overrideJson
         case additionalProperties
     }
 
@@ -179,6 +183,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(predictedUamJson, forKey: .predictedUamJson)
         try container.encodeIfPresent(predictedStartTimestamp, forKey: .predictedStartTimestamp)
         try container.encodeIfPresent(loopJson, forKey: .loopJson)
+        try container.encodeIfPresent(overrideJson, forKey: .overrideJson)
         try container.encodeIfPresent(additionalProperties, forKey: .additionalProperties)
     }
 }

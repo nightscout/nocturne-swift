@@ -17,12 +17,15 @@ public struct TenantSubdomainDto: Sendable, Codable, Hashable {
     public var baseDomain: String?
     /** Whether the caller may change the subdomain. */
     public var canChange: Bool?
+    /** When the subdomain may next change, while its last change is less than an hour old; otherwise null. */
+    public var nextChangeAt: Date?
 
-    public init(slug: String? = nil, address: String? = nil, baseDomain: String? = nil, canChange: Bool? = nil) {
+    public init(slug: String? = nil, address: String? = nil, baseDomain: String? = nil, canChange: Bool? = nil, nextChangeAt: Date? = nil) {
         self.slug = slug
         self.address = address
         self.baseDomain = baseDomain
         self.canChange = canChange
+        self.nextChangeAt = nextChangeAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -30,6 +33,7 @@ public struct TenantSubdomainDto: Sendable, Codable, Hashable {
         case address
         case baseDomain
         case canChange
+        case nextChangeAt
     }
 
     // Encodable protocol methods
@@ -40,6 +44,7 @@ public struct TenantSubdomainDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(address, forKey: .address)
         try container.encodeIfPresent(baseDomain, forKey: .baseDomain)
         try container.encodeIfPresent(canChange, forKey: .canChange)
+        try container.encodeIfPresent(nextChangeAt, forKey: .nextChangeAt)
     }
 }
 

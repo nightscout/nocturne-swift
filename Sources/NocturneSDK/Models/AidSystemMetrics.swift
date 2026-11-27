@@ -19,8 +19,10 @@ public struct AidSystemMetrics: Sendable, Codable, Hashable {
     public var siteChangeCount: Int?
     public var segments: [AidTimeSegment]?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
+    public var rangeOutsideHistory: Bool?
+    public var historyWindowHours: Int?
 
-    public init(cgmDeviceNames: String? = nil, pumpDeviceNames: String? = nil, pumpUsePercent: Double? = nil, aidActivePercent: Double? = nil, cgmActivePercent: Double? = nil, targetLow: Double? = nil, targetHigh: Double? = nil, siteChangeCount: Int? = nil, segments: [AidTimeSegment]? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(cgmDeviceNames: String? = nil, pumpDeviceNames: String? = nil, pumpUsePercent: Double? = nil, aidActivePercent: Double? = nil, cgmActivePercent: Double? = nil, targetLow: Double? = nil, targetHigh: Double? = nil, siteChangeCount: Int? = nil, segments: [AidTimeSegment]? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, rangeOutsideHistory: Bool? = nil, historyWindowHours: Int? = nil) {
         self.cgmDeviceNames = cgmDeviceNames
         self.pumpDeviceNames = pumpDeviceNames
         self.pumpUsePercent = pumpUsePercent
@@ -31,6 +33,8 @@ public struct AidSystemMetrics: Sendable, Codable, Hashable {
         self.siteChangeCount = siteChangeCount
         self.segments = segments
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
+        self.rangeOutsideHistory = rangeOutsideHistory
+        self.historyWindowHours = historyWindowHours
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -44,6 +48,8 @@ public struct AidSystemMetrics: Sendable, Codable, Hashable {
         case siteChangeCount
         case segments
         case timeZoneUnavailableReason
+        case rangeOutsideHistory
+        case historyWindowHours
     }
 
     // Encodable protocol methods
@@ -60,6 +66,8 @@ public struct AidSystemMetrics: Sendable, Codable, Hashable {
         try container.encodeIfPresent(siteChangeCount, forKey: .siteChangeCount)
         try container.encodeIfPresent(segments, forKey: .segments)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
+        try container.encodeIfPresent(rangeOutsideHistory, forKey: .rangeOutsideHistory)
+        try container.encodeIfPresent(historyWindowHours, forKey: .historyWindowHours)
     }
 }
 

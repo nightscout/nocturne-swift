@@ -16,6 +16,8 @@ public struct EventCohortResult: Sendable, Codable, Hashable {
     public var missingAnchorGlucose: Int?
     public var beforeVisibleHistory: Int?
     public var events: Int?
+    public var mealsWithFoodRecord: Int?
+    public var mealsWithoutFoodRecord: Int?
     public var gramsPerUnitNotIsolated: Int?
     public var gramsPerUnitNoNetInsulin: Int?
     public var gramsPerUnitUncovered: Int?
@@ -24,7 +26,7 @@ public struct EventCohortResult: Sendable, Codable, Hashable {
     public var slots: [EventResponseSlot]?
     public var metrics: EventMetricsSummary?
 
-    public init(cohort: Int? = nil, response: EventResponseKind? = nil, anchors: Int? = nil, notIsolated: Int? = nil, missingAnchorGlucose: Int? = nil, beforeVisibleHistory: Int? = nil, events: Int? = nil, gramsPerUnitNotIsolated: Int? = nil, gramsPerUnitNoNetInsulin: Int? = nil, gramsPerUnitUncovered: Int? = nil, wentBelowRange: Int? = nil, wentBelowRangeObserved: Int? = nil, slots: [EventResponseSlot]? = nil, metrics: EventMetricsSummary? = nil) {
+    public init(cohort: Int? = nil, response: EventResponseKind? = nil, anchors: Int? = nil, notIsolated: Int? = nil, missingAnchorGlucose: Int? = nil, beforeVisibleHistory: Int? = nil, events: Int? = nil, mealsWithFoodRecord: Int? = nil, mealsWithoutFoodRecord: Int? = nil, gramsPerUnitNotIsolated: Int? = nil, gramsPerUnitNoNetInsulin: Int? = nil, gramsPerUnitUncovered: Int? = nil, wentBelowRange: Int? = nil, wentBelowRangeObserved: Int? = nil, slots: [EventResponseSlot]? = nil, metrics: EventMetricsSummary? = nil) {
         self.cohort = cohort
         self.response = response
         self.anchors = anchors
@@ -32,6 +34,8 @@ public struct EventCohortResult: Sendable, Codable, Hashable {
         self.missingAnchorGlucose = missingAnchorGlucose
         self.beforeVisibleHistory = beforeVisibleHistory
         self.events = events
+        self.mealsWithFoodRecord = mealsWithFoodRecord
+        self.mealsWithoutFoodRecord = mealsWithoutFoodRecord
         self.gramsPerUnitNotIsolated = gramsPerUnitNotIsolated
         self.gramsPerUnitNoNetInsulin = gramsPerUnitNoNetInsulin
         self.gramsPerUnitUncovered = gramsPerUnitUncovered
@@ -49,6 +53,8 @@ public struct EventCohortResult: Sendable, Codable, Hashable {
         case missingAnchorGlucose
         case beforeVisibleHistory
         case events
+        case mealsWithFoodRecord
+        case mealsWithoutFoodRecord
         case gramsPerUnitNotIsolated
         case gramsPerUnitNoNetInsulin
         case gramsPerUnitUncovered
@@ -69,6 +75,8 @@ public struct EventCohortResult: Sendable, Codable, Hashable {
         try container.encodeIfPresent(missingAnchorGlucose, forKey: .missingAnchorGlucose)
         try container.encodeIfPresent(beforeVisibleHistory, forKey: .beforeVisibleHistory)
         try container.encodeIfPresent(events, forKey: .events)
+        try container.encodeIfPresent(mealsWithFoodRecord, forKey: .mealsWithFoodRecord)
+        try container.encodeIfPresent(mealsWithoutFoodRecord, forKey: .mealsWithoutFoodRecord)
         try container.encodeIfPresent(gramsPerUnitNotIsolated, forKey: .gramsPerUnitNotIsolated)
         try container.encodeIfPresent(gramsPerUnitNoNetInsulin, forKey: .gramsPerUnitNoNetInsulin)
         try container.encodeIfPresent(gramsPerUnitUncovered, forKey: .gramsPerUnitUncovered)

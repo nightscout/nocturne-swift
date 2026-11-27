@@ -110,7 +110,7 @@ open class ConfigurationAPI {
     /**
      Get configuration
      - GET /api/v4/connectors/config/{connectorName}
-     - Gets the configuration for a specific connector. Returns runtime configuration only (secrets are not included).
+     - Gets the configuration for a specific connector. Returns runtime configuration only (secrets are not included), with each address in its shown form (ConnectorAddresses).
      - Bearer Token:
        - type: http
        - name: bearer
@@ -243,7 +243,7 @@ open class ConfigurationAPI {
     /**
      Save configuration
      - PUT /api/v4/connectors/config/{connectorName}
-     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. Refused for Google Health, whose options are saved by the Google Health endpoint.
+     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. An address the configuration leaves out keeps its stored value (ConnectorAddresses), and the saved configuration is returned with each address in its shown form. Refused for Google Health, whose options are saved by the Google Health endpoint. A delegated credential, and a caller without tenant.settings, is refused the changes DelegatedConfigurationGuard lists.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -282,9 +282,9 @@ open class ConfigurationAPI {
      - parameter connectorName: (path) The connector name 
      - parameter requestBody: (body) Dictionary of secret property names to plaintext values 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: Void
+     - returns: ConnectorSecretsSaveResult
      */
-    open class func configurationSaveSecrets(connectorName: String, requestBody: [String: String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func configurationSaveSecrets(connectorName: String, requestBody: [String: String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ConnectorSecretsSaveResult {
         return try await configurationSaveSecretsWithRequestBuilder(connectorName: connectorName, requestBody: requestBody, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -301,9 +301,9 @@ open class ConfigurationAPI {
      - parameter connectorName: (path) The connector name 
      - parameter requestBody: (body) Dictionary of secret property names to plaintext values 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
+     - returns: RequestBuilder<ConnectorSecretsSaveResult> 
      */
-    open class func configurationSaveSecretsWithRequestBuilder(connectorName: String, requestBody: [String: String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func configurationSaveSecretsWithRequestBuilder(connectorName: String, requestBody: [String: String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ConnectorSecretsSaveResult> {
         var localVariablePath = "/api/v4/connectors/config/{connectorName}/secrets"
         let connectorNamePreEscape = "\(APIHelper.mapValueToPathItem(connectorName))"
         let connectorNamePostEscape = connectorNamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -319,7 +319,7 @@ open class ConfigurationAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ConnectorSecretsSaveResult>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

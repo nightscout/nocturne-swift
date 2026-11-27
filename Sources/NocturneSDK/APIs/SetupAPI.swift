@@ -63,7 +63,7 @@ open class SetupAPI {
     /**
      Oidc callback
      - GET /api/v4/setup/oidc/callback
-     - OIDC callback for setup owner creation. Called by the OIDC provider after authentication. Links the identity, issues session cookies, and redirects to /setup.
+     - OIDC callback for setup owner creation. Called by the OIDC provider after authentication. Links the identity, ends setup, signs the owner in, and redirects to /setup.
      - parameter code: (query)  (optional)
      - parameter state: (query)  (optional)
      - parameter error: (query)  (optional)
@@ -109,7 +109,7 @@ open class SetupAPI {
     /**
      Owner complete
      - POST /api/v4/setup/owner/complete
-     - Complete passkey registration for the first owner account. Verifies attestation, generates recovery codes, issues a full JWT session.
+     - Complete passkey registration for the first owner account. Verifies attestation, ends setup, signs the owner in, and generates recovery codes.
      - parameter setupOwnerCompleteRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SetupOwnerCompleteResponse> 
@@ -183,7 +183,7 @@ open class SetupAPI {
     /**
      Owner options
      - POST /api/v4/setup/owner/options
-     - Generate passkey registration options for the first owner account. Guard: exactly one tenant must exist with zero non-system members.
+     - Generate passkey registration options for the first owner account. Guard: GetSoleTenantWithoutOwnerAsync.
      - parameter setupOwnerOptionsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SetupOwnerOptionsResponse> 

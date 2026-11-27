@@ -19,14 +19,17 @@ public struct CurrentTherapyStateResponse: Sendable, Codable, Hashable {
     public var pumpBatteryPercent: Int?
     /** Pump battery voltage from the most recent pump snapshot, or null when the pump reports no battery voltage. */
     public var pumpBatteryVoltage: Double?
+    /** Battery voltage of the radio link between the uploader and the pump, from the most recent pump snapshot: an OrangeLink's, as AndroidAPS's Medtronic driver reports it. Null when none is reported. */
+    public var linkBatteryVoltage: Double?
     public var thresholds: ChartThresholdsDto?
 
-    public init(currentPumpMode: PumpModeState? = nil, sensitivityPercent: Double? = nil, reservoir: Double? = nil, pumpBatteryPercent: Int? = nil, pumpBatteryVoltage: Double? = nil, thresholds: ChartThresholdsDto? = nil) {
+    public init(currentPumpMode: PumpModeState? = nil, sensitivityPercent: Double? = nil, reservoir: Double? = nil, pumpBatteryPercent: Int? = nil, pumpBatteryVoltage: Double? = nil, linkBatteryVoltage: Double? = nil, thresholds: ChartThresholdsDto? = nil) {
         self.currentPumpMode = currentPumpMode
         self.sensitivityPercent = sensitivityPercent
         self.reservoir = reservoir
         self.pumpBatteryPercent = pumpBatteryPercent
         self.pumpBatteryVoltage = pumpBatteryVoltage
+        self.linkBatteryVoltage = linkBatteryVoltage
         self.thresholds = thresholds
     }
 
@@ -36,6 +39,7 @@ public struct CurrentTherapyStateResponse: Sendable, Codable, Hashable {
         case reservoir
         case pumpBatteryPercent
         case pumpBatteryVoltage
+        case linkBatteryVoltage
         case thresholds
     }
 
@@ -48,6 +52,7 @@ public struct CurrentTherapyStateResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(reservoir, forKey: .reservoir)
         try container.encodeIfPresent(pumpBatteryPercent, forKey: .pumpBatteryPercent)
         try container.encodeIfPresent(pumpBatteryVoltage, forKey: .pumpBatteryVoltage)
+        try container.encodeIfPresent(linkBatteryVoltage, forKey: .linkBatteryVoltage)
         try container.encodeIfPresent(thresholds, forKey: .thresholds)
     }
 }

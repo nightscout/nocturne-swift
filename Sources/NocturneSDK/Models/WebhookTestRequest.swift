@@ -9,6 +9,7 @@ import Foundation
 
 public struct WebhookTestRequest: Sendable, Codable, Hashable {
 
+    public static let urlsRule = ArrayRule(minItems: nil, maxItems: 25, uniqueItems: false)
     public var urls: [String]?
     public var secret: String?
 

@@ -11,15 +11,18 @@ public struct DecideMembershipRequestResult: Sendable, Codable, Hashable {
 
     public var success: Bool?
     public var error: String?
+    public var code: String?
 
-    public init(success: Bool? = nil, error: String? = nil) {
+    public init(success: Bool? = nil, error: String? = nil, code: String? = nil) {
         self.success = success
         self.error = error
+        self.code = code
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case success
         case error
+        case code
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct DecideMembershipRequestResult: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(success, forKey: .success)
         try container.encodeIfPresent(error, forKey: .error)
+        try container.encodeIfPresent(code, forKey: .code)
     }
 }
 

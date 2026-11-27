@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** In-memory rule definition used by the dry-run endpoint. Mirrors the editor&#39;s pre-save shape — the controller doesn&#39;t deserialise the condition tree itself, just the ConditionParams JSON blob the rule body would have stored. */
+/** In-memory rule definition used by the dry-run endpoint. Mirrors the editor&#39;s pre-save shape — the controller doesn&#39;t deserialise the condition tree itself, just the ConditionParams JSON blob the rule body would have stored. OnUnknown is one of AlertRuleOnUnknown; null is the stored rule&#39;s word when Id names one, else hold. GlucoseFreshnessMinutes is in AlertRuleGlucoseFreshness&#39;s range; null is the stored rule&#39;s bound in the same way, else the engine&#39;s default. */
 public struct ReplayRuleDefinition: Sendable, Codable, Hashable {
 
     public var id: String?
@@ -18,8 +18,10 @@ public struct ReplayRuleDefinition: Sendable, Codable, Hashable {
     public var allowThroughDnd: Bool?
     public var autoResolveEnabled: Bool?
     public var autoResolveParams: String?
+    public var onUnknown: String?
+    public var glucoseFreshnessMinutes: Int?
 
-    public init(id: String? = nil, name: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: String? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: String? = nil) {
+    public init(id: String? = nil, name: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: String? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: String? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil) {
         self.id = id
         self.name = name
         self.conditionType = conditionType
@@ -28,6 +30,8 @@ public struct ReplayRuleDefinition: Sendable, Codable, Hashable {
         self.allowThroughDnd = allowThroughDnd
         self.autoResolveEnabled = autoResolveEnabled
         self.autoResolveParams = autoResolveParams
+        self.onUnknown = onUnknown
+        self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -39,6 +43,8 @@ public struct ReplayRuleDefinition: Sendable, Codable, Hashable {
         case allowThroughDnd
         case autoResolveEnabled
         case autoResolveParams
+        case onUnknown
+        case glucoseFreshnessMinutes
     }
 
     // Encodable protocol methods
@@ -53,6 +59,8 @@ public struct ReplayRuleDefinition: Sendable, Codable, Hashable {
         try container.encodeIfPresent(allowThroughDnd, forKey: .allowThroughDnd)
         try container.encodeIfPresent(autoResolveEnabled, forKey: .autoResolveEnabled)
         try container.encodeIfPresent(autoResolveParams, forKey: .autoResolveParams)
+        try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
+        try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
     }
 }
 

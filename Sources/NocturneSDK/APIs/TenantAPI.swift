@@ -110,6 +110,59 @@ open class TenantAPI {
     }
 
     /**
+     Confirm member email
+     
+     - parameter id: (path)  
+     - parameter subjectId: (path)  
+     - parameter adminConfirmEmailRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: EmailConfirmedDto
+     */
+    open class func tenantConfirmMemberEmail(id: String, subjectId: String, adminConfirmEmailRequest: AdminConfirmEmailRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> EmailConfirmedDto {
+        return try await tenantConfirmMemberEmailWithRequestBuilder(id: id, subjectId: subjectId, adminConfirmEmailRequest: adminConfirmEmailRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Confirm member email
+     - POST /api/v4/admin/tenants/{id}/members/{subjectId}/email-confirmation
+     - Marks the address a member holds as confirmed. For an operator that has its own evidence the person controls the inbox. Never sets or changes the address: it confirms only the one already on the account, and refuses with 409 when Email is not that address. Confirming an address already confirmed answers the same and keeps the first time.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path)  
+     - parameter subjectId: (path)  
+     - parameter adminConfirmEmailRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<EmailConfirmedDto> 
+     */
+    open class func tenantConfirmMemberEmailWithRequestBuilder(id: String, subjectId: String, adminConfirmEmailRequest: AdminConfirmEmailRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<EmailConfirmedDto> {
+        var localVariablePath = "/api/v4/admin/tenants/{id}/members/{subjectId}/email-confirmation"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
+        let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminConfirmEmailRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<EmailConfirmedDto>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Create
      
      - parameter createTenantRequest: (body)  
@@ -347,7 +400,7 @@ open class TenantAPI {
     /**
      Issue login code
      - POST /api/v4/admin/tenants/{id}/members/{subjectId}/login-code
-     - Mints a single-use code that signs a member in on the tenant's own host, for a caller that has already established which browser the member is at. The code is redeemed at POST /api/auth/handoff on the tenant's host and grants no more than a direct grant for the same member. The audit trail names the calling platform admin, not the member.
+     - Mints a single-use code that signs a member in on the tenant's own host, for a caller that has already established which browser the member is at.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -398,7 +451,7 @@ open class TenantAPI {
     /**
      Issue recovery code
      - POST /api/v4/admin/tenants/{id}/members/{subjectId}/recovery-code
-     - Mints a single-use recovery code that lets a member enrol a passkey at POST /api/auth/passkey/recovery-mode/redeem on the tenant's host. Returns 404 when the subject is not a member of the tenant, and 409 when the tenant is inactive or the member can still sign in.
+     - Mints a single-use recovery code that lets a member enrol a passkey at POST /api/auth/passkey/recovery-mode/redeem on the tenant's host. Returns 404 when the subject is not an active, non-system, non-demo member of the tenant, and 409 when the tenant is inactive.
      - Bearer Token:
        - type: http
        - name: bearer

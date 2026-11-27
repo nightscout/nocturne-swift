@@ -205,7 +205,7 @@ open class SensorGlucoseAPI {
     /**
      Get all
      - GET /api/v4/glucose/sensor
-     - Lists sensor glucose readings. Adds an optional patientDeviceId query filter on top of the base list surface: when set, results are that registered device's raw readings (canonical stream selection is bypassed); when unset, the caller sees every stored reading. Pagination totals match the base device/source behaviour (the count is unscoped by the device filters).
+     - Lists sensor glucose readings. Adds an optional patientDeviceId query filter on top of the base list surface: when set, results are that registered device's raw readings (canonical stream selection is bypassed); when unset, the caller sees every stored reading. Pagination totals count the records the same filters match.
      - Bearer Token:
        - type: http
        - name: bearer

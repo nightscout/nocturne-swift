@@ -19,6 +19,7 @@ public struct UpdateTrackerDefinitionRequest: Sendable, Codable, Hashable {
     /** PumpCapability names the tracked hardware provides. Null keeps the current list; an empty list clears it. */
     public var covers: [String]?
     public var triggerNotesContains: String?
+    /** Null keeps the current lifespan, except that a tracker revised to Event mode drops it. */
     public var lifespanHours: Int?
     /** For a tracker that holds insulin (a Reservoir category, or one covering Reservoir): units level below which the synced managed reservoir rule fires. The tracker editor posts the whole definition, so for such a definition this value is applied as-is on every update — null clears the rule (null-means-keep cannot express clearing). */
     public var lowReservoirUnits: Double?

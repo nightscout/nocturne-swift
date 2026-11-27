@@ -10,13 +10,16 @@ import Foundation
 public struct TenantOverviewResponse: Sendable, Codable, Hashable {
 
     public var tenants: [TenantOverviewItem]?
+    public var hiddenCount: Int?
 
-    public init(tenants: [TenantOverviewItem]? = nil) {
+    public init(tenants: [TenantOverviewItem]? = nil, hiddenCount: Int? = nil) {
         self.tenants = tenants
+        self.hiddenCount = hiddenCount
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case tenants
+        case hiddenCount
     }
 
     // Encodable protocol methods
@@ -24,6 +27,7 @@ public struct TenantOverviewResponse: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(tenants, forKey: .tenants)
+        try container.encodeIfPresent(hiddenCount, forKey: .hiddenCount)
     }
 }
 

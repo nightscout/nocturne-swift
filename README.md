@@ -43,13 +43,18 @@ Class | Method | HTTP request | Description
 *AlertInvitesAPI* | [**alertInvitesRedeemInvite**](docs/AlertInvitesAPI.md#alertinvitesredeeminvite) | **POST** /api/v4/alert-invites/{token}/redeem | Redeem invite
 *AlertInvitesAPI* | [**alertInvitesRevokeInvite**](docs/AlertInvitesAPI.md#alertinvitesrevokeinvite) | **DELETE** /api/v4/alert-invites/{id} | Revoke invite
 *AlertInvitesAPI* | [**alertInvitesValidateInvite**](docs/AlertInvitesAPI.md#alertinvitesvalidateinvite) | **GET** /api/v4/alert-invites/{token} | Validate invite
+*AlertReplayAPI* | [**alertReplayFindFirings**](docs/AlertReplayAPI.md#alertreplayfindfirings) | **POST** /api/v4/alerts/replay/dry-run/firings | Find firings
 *AlertReplayAPI* | [**alertReplayReplay**](docs/AlertReplayAPI.md#alertreplayreplay) | **POST** /api/v4/alerts/replay | Replay
 *AlertReplayAPI* | [**alertReplayReplayDryRun**](docs/AlertReplayAPI.md#alertreplayreplaydryrun) | **POST** /api/v4/alerts/replay/dry-run | Replay dry run
 *AlertRulesAPI* | [**alertRulesCreateRule**](docs/AlertRulesAPI.md#alertrulescreaterule) | **POST** /api/v4/alert-rules | Create rule
 *AlertRulesAPI* | [**alertRulesDeleteRule**](docs/AlertRulesAPI.md#alertrulesdeleterule) | **DELETE** /api/v4/alert-rules/{id} | Delete rule
 *AlertRulesAPI* | [**alertRulesGetInAppRecipients**](docs/AlertRulesAPI.md#alertrulesgetinapprecipients) | **GET** /api/v4/alert-rules/in-app-recipients | Get in app recipients
+*AlertRulesAPI* | [**alertRulesGetPresets**](docs/AlertRulesAPI.md#alertrulesgetpresets) | **GET** /api/v4/alert-rules/presets | Get presets
 *AlertRulesAPI* | [**alertRulesGetRule**](docs/AlertRulesAPI.md#alertrulesgetrule) | **GET** /api/v4/alert-rules/{id} | Get rule
 *AlertRulesAPI* | [**alertRulesGetRules**](docs/AlertRulesAPI.md#alertrulesgetrules) | **GET** /api/v4/alert-rules | Get rules
+*AlertRulesAPI* | [**alertRulesGetSettingOptions**](docs/AlertRulesAPI.md#alertrulesgetsettingoptions) | **GET** /api/v4/alert-rules/setting-options | Get setting options
+*AlertRulesAPI* | [**alertRulesKeepChannel**](docs/AlertRulesAPI.md#alertruleskeepchannel) | **POST** /api/v4/alert-rules/{ruleId}/channels/{channelId}/keep | Keep channel
+*AlertRulesAPI* | [**alertRulesSuggestAutoResolve**](docs/AlertRulesAPI.md#alertrulessuggestautoresolve) | **POST** /api/v4/alert-rules/auto-resolve-suggestion | Suggest auto resolve
 *AlertRulesAPI* | [**alertRulesTestFire**](docs/AlertRulesAPI.md#alertrulestestfire) | **POST** /api/v4/alert-rules/{id}/test-fire | Test fire
 *AlertRulesAPI* | [**alertRulesTestFireDryRun**](docs/AlertRulesAPI.md#alertrulestestfiredryrun) | **POST** /api/v4/alert-rules/test-fire-dry-run | Test fire dry run
 *AlertRulesAPI* | [**alertRulesToggleRule**](docs/AlertRulesAPI.md#alertrulestogglerule) | **PATCH** /api/v4/alert-rules/{id}/toggle | Toggle rule
@@ -58,6 +63,7 @@ Class | Method | HTTP request | Description
 *AlertsAPI* | [**alertsAcknowledgeExcursion**](docs/AlertsAPI.md#alertsacknowledgeexcursion) | **POST** /api/v4/alerts/excursions/{excursionId}/acknowledge | Acknowledge excursion
 *AlertsAPI* | [**alertsGetActiveAlerts**](docs/AlertsAPI.md#alertsgetactivealerts) | **GET** /api/v4/alerts/active | Get active alerts
 *AlertsAPI* | [**alertsGetAlertHistory**](docs/AlertsAPI.md#alertsgetalerthistory) | **GET** /api/v4/alerts/history | Get alert history
+*AlertsAPI* | [**alertsGetDeliveryPayload**](docs/AlertsAPI.md#alertsgetdeliverypayload) | **GET** /api/v4/alerts/deliveries/{id}/payload | Get delivery payload
 *AlertsAPI* | [**alertsGetPendingDeliveries**](docs/AlertsAPI.md#alertsgetpendingdeliveries) | **GET** /api/v4/alerts/deliveries/pending | Get pending deliveries
 *AlertsAPI* | [**alertsMarkDelivered**](docs/AlertsAPI.md#alertsmarkdelivered) | **POST** /api/v4/alerts/deliveries/{deliveryId}/delivered | Mark delivered
 *AlertsAPI* | [**alertsMarkFailed**](docs/AlertsAPI.md#alertsmarkfailed) | **POST** /api/v4/alerts/deliveries/{deliveryId}/failed | Mark failed
@@ -140,6 +146,16 @@ Class | Method | HTTP request | Description
 *CalibrationAPI* | [**calibrationListDeleted**](docs/CalibrationAPI.md#calibrationlistdeleted) | **GET** /api/v4/glucose/calibrations/deleted | List deleted
 *CalibrationAPI* | [**calibrationRestore**](docs/CalibrationAPI.md#calibrationrestore) | **POST** /api/v4/glucose/calibrations/{id}/restore | Restore
 *CalibrationAPI* | [**calibrationUpdate**](docs/CalibrationAPI.md#calibrationupdate) | **PUT** /api/v4/glucose/calibrations/{id} | Update
+*CarbIntakeAPI* | [**carbIntakeBulkRestore**](docs/CarbIntakeAPI.md#carbintakebulkrestore) | **POST** /api/v4/nutrition/carbs/restore | Bulk restore
+*CarbIntakeAPI* | [**carbIntakeCreate**](docs/CarbIntakeAPI.md#carbintakecreate) | **POST** /api/v4/nutrition/carbs | Create
+*CarbIntakeAPI* | [**carbIntakeCreateBulk**](docs/CarbIntakeAPI.md#carbintakecreatebulk) | **POST** /api/v4/nutrition/carbs/bulk | Create bulk
+*CarbIntakeAPI* | [**carbIntakeDelete**](docs/CarbIntakeAPI.md#carbintakedelete) | **DELETE** /api/v4/nutrition/carbs/{id} | Delete
+*CarbIntakeAPI* | [**carbIntakeDeleteBySyncIdentifier**](docs/CarbIntakeAPI.md#carbintakedeletebysyncidentifier) | **DELETE** /api/v4/nutrition/carbs/by-sync-id | Delete by sync identifier
+*CarbIntakeAPI* | [**carbIntakeGetAll**](docs/CarbIntakeAPI.md#carbintakegetall) | **GET** /api/v4/nutrition/carbs | Get all
+*CarbIntakeAPI* | [**carbIntakeGetById**](docs/CarbIntakeAPI.md#carbintakegetbyid) | **GET** /api/v4/nutrition/carbs/{id} | Get by id
+*CarbIntakeAPI* | [**carbIntakeListDeleted**](docs/CarbIntakeAPI.md#carbintakelistdeleted) | **GET** /api/v4/nutrition/carbs/deleted | List deleted
+*CarbIntakeAPI* | [**carbIntakeRestore**](docs/CarbIntakeAPI.md#carbintakerestore) | **POST** /api/v4/nutrition/carbs/{id}/restore | Restore
+*CarbIntakeAPI* | [**carbIntakeUpdate**](docs/CarbIntakeAPI.md#carbintakeupdate) | **PUT** /api/v4/nutrition/carbs/{id} | Update
 *CareLinkConnectAPI* | [**careLinkConnectComplete**](docs/CareLinkConnectAPI.md#carelinkconnectcomplete) | **POST** /api/v4/connectors/carelink/connect/complete | Complete
 *CareLinkConnectAPI* | [**careLinkConnectDesktopToken**](docs/CareLinkConnectAPI.md#carelinkconnectdesktoptoken) | **POST** /api/v4/connectors/carelink/connect/desktop-token | Desktop token
 *CareLinkConnectAPI* | [**careLinkConnectStart**](docs/CareLinkConnectAPI.md#carelinkconnectstart) | **POST** /api/v4/connectors/carelink/connect/start | Start
@@ -205,6 +221,16 @@ Class | Method | HTTP request | Description
 *ContentContributionsAPI* | [**contentContributionsSubmitContribution**](docs/ContentContributionsAPI.md#contentcontributionssubmitcontribution) | **POST** /api/v4/content/contributions | Submit contribution
 *CorrelationAPI* | [**correlationGetCorrelated**](docs/CorrelationAPI.md#correlationgetcorrelated) | **GET** /api/v4/correlated/{correlationId} | Get correlated
 *CurrentTherapyStateAPI* | [**currentTherapyStateGetCurrentTherapyState**](docs/CurrentTherapyStateAPI.md#currenttherapystategetcurrenttherapystate) | **GET** /api/v4/current-therapy-state | Get current therapy state
+*CustomReportsAPI* | [**customReportsCreateCustomReport**](docs/CustomReportsAPI.md#customreportscreatecustomreport) | **POST** /api/v4/reports/custom | Create custom report
+*CustomReportsAPI* | [**customReportsDeleteCustomReport**](docs/CustomReportsAPI.md#customreportsdeletecustomreport) | **DELETE** /api/v4/reports/custom/{id} | Delete custom report
+*CustomReportsAPI* | [**customReportsGetCustomReport**](docs/CustomReportsAPI.md#customreportsgetcustomreport) | **GET** /api/v4/reports/custom/{id} | Get custom report
+*CustomReportsAPI* | [**customReportsGetCustomReportCatalogue**](docs/CustomReportsAPI.md#customreportsgetcustomreportcatalogue) | **GET** /api/v4/reports/custom/catalogue | Get custom report catalogue
+*CustomReportsAPI* | [**customReportsGetCustomReportSignalAvailability**](docs/CustomReportsAPI.md#customreportsgetcustomreportsignalavailability) | **GET** /api/v4/reports/custom/catalogue/availability | Get custom report signal availability
+*CustomReportsAPI* | [**customReportsGetCustomReportTemplates**](docs/CustomReportsAPI.md#customreportsgetcustomreporttemplates) | **GET** /api/v4/reports/custom/templates | Get custom report templates
+*CustomReportsAPI* | [**customReportsGetCustomReports**](docs/CustomReportsAPI.md#customreportsgetcustomreports) | **GET** /api/v4/reports/custom | Get custom reports
+*CustomReportsAPI* | [**customReportsRunCustomReport**](docs/CustomReportsAPI.md#customreportsruncustomreport) | **POST** /api/v4/reports/custom/run | Run custom report
+*CustomReportsAPI* | [**customReportsUpdateCustomReport**](docs/CustomReportsAPI.md#customreportsupdatecustomreport) | **PUT** /api/v4/reports/custom/{id} | Update custom report
+*CustomReportsAPI* | [**customReportsValidateCustomReport**](docs/CustomReportsAPI.md#customreportsvalidatecustomreport) | **POST** /api/v4/reports/custom/validate | Validate custom report
 *DataOverviewAPI* | [**dataOverviewGetAvailableYears**](docs/DataOverviewAPI.md#dataoverviewgetavailableyears) | **GET** /api/v4/year-overview/years | Get available years
 *DataOverviewAPI* | [**dataOverviewGetDailySummary**](docs/DataOverviewAPI.md#dataoverviewgetdailysummary) | **GET** /api/v4/year-overview/daily-summary | Get daily summary
 *DataOverviewAPI* | [**dataOverviewGetEHbA1cTimeline**](docs/DataOverviewAPI.md#dataoverviewgetehba1ctimeline) | **GET** /api/v4/year-overview/ehba1c-timeline | Get e hb a1c timeline
@@ -258,6 +284,8 @@ Class | Method | HTTP request | Description
 *DndWindowsAPI* | [**dndWindowsClear**](docs/DndWindowsAPI.md#dndwindowsclear) | **POST** /api/v4/alerts/dnd/windows/{id}/clear | Clear
 *DndWindowsAPI* | [**dndWindowsCreate**](docs/DndWindowsAPI.md#dndwindowscreate) | **POST** /api/v4/alerts/dnd/windows | Create
 *DndWindowsAPI* | [**dndWindowsGetActive**](docs/DndWindowsAPI.md#dndwindowsgetactive) | **GET** /api/v4/alerts/dnd/windows/active | Get active
+*ExternalNotificationsAPI* | [**externalNotificationsSend**](docs/ExternalNotificationsAPI.md#externalnotificationssend) | **POST** /api/v4/notifications/external | Send
+*ExternalNotificationsAPI* | [**externalNotificationsWithdraw**](docs/ExternalNotificationsAPI.md#externalnotificationswithdraw) | **DELETE** /api/v4/notifications/external/{key} | Withdraw
 *FoodsAPI* | [**foodsAddFavorite**](docs/FoodsAPI.md#foodsaddfavorite) | **POST** /api/v4/foods/{foodId}/favorite | Add favorite
 *FoodsAPI* | [**foodsCreateFood**](docs/FoodsAPI.md#foodscreatefood) | **POST** /api/v4/foods | Create food
 *FoodsAPI* | [**foodsDeleteFood**](docs/FoodsAPI.md#foodsdeletefood) | **DELETE** /api/v4/foods/{foodId} | Delete food
@@ -310,17 +338,28 @@ Class | Method | HTTP request | Description
 *MealMatchingAPI* | [**mealMatchingGetFoodEntry**](docs/MealMatchingAPI.md#mealmatchinggetfoodentry) | **GET** /api/v4/meal-matching/food-entries/{id} | Get food entry
 *MealMatchingAPI* | [**mealMatchingGetSuggestions**](docs/MealMatchingAPI.md#mealmatchinggetsuggestions) | **GET** /api/v4/meal-matching/suggestions | Get suggestions
 *MemberInviteAPI* | [**memberInviteAcceptInvite**](docs/MemberInviteAPI.md#memberinviteacceptinvite) | **POST** /api/v4/member-invites/{token}/accept | Accept invite
+*MemberInviteAPI* | [**memberInviteApproveTeamStaff**](docs/MemberInviteAPI.md#memberinviteapproveteamstaff) | **POST** /api/v4/member-invites/team-access/{teamId}/staff/{subjectId}/approve | Approve team staff
+*MemberInviteAPI* | [**memberInviteBlockTeamStaff**](docs/MemberInviteAPI.md#memberinviteblockteamstaff) | **POST** /api/v4/member-invites/team-staff-blocks/{subjectId} | Block team staff
 *MemberInviteAPI* | [**memberInviteCreateInvite**](docs/MemberInviteAPI.md#memberinvitecreateinvite) | **POST** /api/v4/member-invites | Create invite
+*MemberInviteAPI* | [**memberInviteDeclineTeamStaff**](docs/MemberInviteAPI.md#memberinvitedeclineteamstaff) | **POST** /api/v4/member-invites/team-access/{teamId}/staff/{subjectId}/decline | Decline team staff
+*MemberInviteAPI* | [**memberInviteEditTeamAccess**](docs/MemberInviteAPI.md#memberinviteeditteamaccess) | **PUT** /api/v4/member-invites/team-access/{teamId} | Edit team access
 *MemberInviteAPI* | [**memberInviteGetEffectivePermissions**](docs/MemberInviteAPI.md#memberinvitegeteffectivepermissions) | **GET** /api/v4/member-invites/members/{id}/effective-permissions | Get effective permissions
 *MemberInviteAPI* | [**memberInviteGetInviteInfo**](docs/MemberInviteAPI.md#memberinvitegetinviteinfo) | **GET** /api/v4/member-invites/{token}/info | Get invite info
+*MemberInviteAPI* | [**memberInviteGetMemberHistory**](docs/MemberInviteAPI.md#memberinvitegetmemberhistory) | **GET** /api/v4/member-invites/members/history | Get member history
 *MemberInviteAPI* | [**memberInviteGetMembers**](docs/MemberInviteAPI.md#memberinvitegetmembers) | **GET** /api/v4/member-invites/members | Get members
+*MemberInviteAPI* | [**memberInviteGetTeamAccess**](docs/MemberInviteAPI.md#memberinvitegetteamaccess) | **GET** /api/v4/member-invites/team-access | Get team access
+*MemberInviteAPI* | [**memberInviteGetTeamStaffBlocks**](docs/MemberInviteAPI.md#memberinvitegetteamstaffblocks) | **GET** /api/v4/member-invites/team-staff-blocks | Get team staff blocks
 *MemberInviteAPI* | [**memberInviteListInvites**](docs/MemberInviteAPI.md#memberinvitelistinvites) | **GET** /api/v4/member-invites | List invites
 *MemberInviteAPI* | [**memberInviteRemoveMember**](docs/MemberInviteAPI.md#memberinviteremovemember) | **DELETE** /api/v4/member-invites/members/{subjectId} | Remove member
 *MemberInviteAPI* | [**memberInviteRevokeInvite**](docs/MemberInviteAPI.md#memberinviterevokeinvite) | **DELETE** /api/v4/member-invites/{inviteId} | Revoke invite
+*MemberInviteAPI* | [**memberInviteSetMemberAccessEnd**](docs/MemberInviteAPI.md#memberinvitesetmemberaccessend) | **PUT** /api/v4/member-invites/members/{id}/access-end | Set member access end
 *MemberInviteAPI* | [**memberInviteSetMemberLimitTo24Hours**](docs/MemberInviteAPI.md#memberinvitesetmemberlimitto24hours) | **PUT** /api/v4/member-invites/members/{id}/limit-to-24-hours | Set member limit to24hours
 *MemberInviteAPI* | [**memberInviteSetMemberPermissions**](docs/MemberInviteAPI.md#memberinvitesetmemberpermissions) | **PUT** /api/v4/member-invites/members/{id}/permissions | Set member permissions
 *MemberInviteAPI* | [**memberInviteSetMemberRoles**](docs/MemberInviteAPI.md#memberinvitesetmemberroles) | **PUT** /api/v4/member-invites/members/{id}/roles | Set member roles
+*MemberInviteAPI* | [**memberInviteSetTeamStaffRule**](docs/MemberInviteAPI.md#memberinvitesetteamstaffrule) | **PUT** /api/v4/member-invites/team-access/{teamId}/staff-rule | Set team staff rule
 *MemberInviteAPI* | [**memberInviteStepDown**](docs/MemberInviteAPI.md#memberinvitestepdown) | **POST** /api/v4/member-invites/members/self/step-down | Step down
+*MemberInviteAPI* | [**memberInviteStopTeamAccess**](docs/MemberInviteAPI.md#memberinvitestopteamaccess) | **DELETE** /api/v4/member-invites/team-access/{teamId} | Stop team access
+*MemberInviteAPI* | [**memberInviteUnblockTeamStaff**](docs/MemberInviteAPI.md#memberinviteunblockteamstaff) | **DELETE** /api/v4/member-invites/team-staff-blocks/{subjectId} | Unblock team staff
 *MemberRecoveryAPI* | [**memberRecoveryGetLockedOutMembers**](docs/MemberRecoveryAPI.md#memberrecoverygetlockedoutmembers) | **GET** /api/v4/member-recovery | Get locked out members
 *MemberRecoveryAPI* | [**memberRecoveryIssueRecoveryCode**](docs/MemberRecoveryAPI.md#memberrecoveryissuerecoverycode) | **POST** /api/v4/member-recovery/{subjectId}/code | Issue recovery code
 *MembershipRequestAPI* | [**membershipRequestApproveRequest**](docs/MembershipRequestAPI.md#membershiprequestapproverequest) | **POST** /api/v4/membership-requests/{id}/approve | Approve request
@@ -351,8 +390,11 @@ Class | Method | HTTP request | Description
 *MyFitnessPalSettingsAPI* | [**myFitnessPalSettingsSaveSettings**](docs/MyFitnessPalSettingsAPI.md#myfitnesspalsettingssavesettings) | **PUT** /api/v4/connectors/myfitnesspal/settings | Save settings
 *MyPermissionsAPI* | [**myPermissionsGetMyPermissions**](docs/MyPermissionsAPI.md#mypermissionsgetmypermissions) | **GET** /api/v4/me/permissions | Get my permissions
 *MyTenantsAPI* | [**myTenantsCreateTenant**](docs/MyTenantsAPI.md#mytenantscreatetenant) | **POST** /api/v4/me/tenants | Create tenant
+*MyTenantsAPI* | [**myTenantsGetGroups**](docs/MyTenantsAPI.md#mytenantsgetgroups) | **GET** /api/v4/me/tenants/overview/groups | Get groups
 *MyTenantsAPI* | [**myTenantsGetMyTenants**](docs/MyTenantsAPI.md#mytenantsgetmytenants) | **GET** /api/v4/me/tenants | Get my tenants
 *MyTenantsAPI* | [**myTenantsGetOverview**](docs/MyTenantsAPI.md#mytenantsgetoverview) | **GET** /api/v4/me/tenants/overview | Get overview
+*MyTenantsAPI* | [**myTenantsGetPerson**](docs/MyTenantsAPI.md#mytenantsgetperson) | **GET** /api/v4/me/tenants/overview/person | Get person
+*MyTenantsAPI* | [**myTenantsGetReview**](docs/MyTenantsAPI.md#mytenantsgetreview) | **GET** /api/v4/me/tenants/overview/review | Get review
 *MyTenantsAPI* | [**myTenantsValidateSlug**](docs/MyTenantsAPI.md#mytenantsvalidateslug) | **GET** /api/v4/me/tenants/validate-slug | Validate slug
 *NightscoutTransitionAPI* | [**nightscoutTransitionGetTransitionStatus**](docs/NightscoutTransitionAPI.md#nightscouttransitiongettransitionstatus) | **GET** /api/v4/nightscout-transition/status | Get transition status
 *NoteAPI* | [**noteBulkRestore**](docs/NoteAPI.md#notebulkrestore) | **POST** /api/v4/observations/notes/restore | Bulk restore
@@ -372,17 +414,10 @@ Class | Method | HTTP request | Description
 *NotificationsAPI* | [**notificationsMarkAllAsRead**](docs/NotificationsAPI.md#notificationsmarkallasread) | **POST** /api/v4/notifications/read-all | Mark all as read
 *NotificationsAPI* | [**notificationsMarkAsRead**](docs/NotificationsAPI.md#notificationsmarkasread) | **POST** /api/v4/notifications/{id}/read | Mark as read
 *NutritionAPI* | [**nutritionAddCarbIntakeFood**](docs/NutritionAPI.md#nutritionaddcarbintakefood) | **POST** /api/v4/nutrition/carbs/{id}/foods | Add carb intake food
-*NutritionAPI* | [**nutritionCreateCarbIntake**](docs/NutritionAPI.md#nutritioncreatecarbintake) | **POST** /api/v4/nutrition/carbs | Create carb intake
-*NutritionAPI* | [**nutritionCreateCarbIntakesBulk**](docs/NutritionAPI.md#nutritioncreatecarbintakesbulk) | **POST** /api/v4/nutrition/carbs/bulk | Create carb intakes bulk
 *NutritionAPI* | [**nutritionCreateMeal**](docs/NutritionAPI.md#nutritioncreatemeal) | **POST** /api/v4/nutrition/meals | Create meal
-*NutritionAPI* | [**nutritionDeleteCarbIntake**](docs/NutritionAPI.md#nutritiondeletecarbintake) | **DELETE** /api/v4/nutrition/carbs/{id} | Delete carb intake
-*NutritionAPI* | [**nutritionDeleteCarbIntakeBySyncIdentifier**](docs/NutritionAPI.md#nutritiondeletecarbintakebysyncidentifier) | **DELETE** /api/v4/nutrition/carbs/by-sync-id | Delete carb intake by sync identifier
 *NutritionAPI* | [**nutritionDeleteCarbIntakeFood**](docs/NutritionAPI.md#nutritiondeletecarbintakefood) | **DELETE** /api/v4/nutrition/carbs/{id}/foods/{foodEntryId} | Delete carb intake food
-*NutritionAPI* | [**nutritionGetCarbIntakeById**](docs/NutritionAPI.md#nutritiongetcarbintakebyid) | **GET** /api/v4/nutrition/carbs/{id} | Get carb intake by id
 *NutritionAPI* | [**nutritionGetCarbIntakeFoods**](docs/NutritionAPI.md#nutritiongetcarbintakefoods) | **GET** /api/v4/nutrition/carbs/{id}/foods | Get carb intake foods
-*NutritionAPI* | [**nutritionGetCarbIntakes**](docs/NutritionAPI.md#nutritiongetcarbintakes) | **GET** /api/v4/nutrition/carbs | Get carb intakes
 *NutritionAPI* | [**nutritionGetMeals**](docs/NutritionAPI.md#nutritiongetmeals) | **GET** /api/v4/nutrition/meals | Get meals
-*NutritionAPI* | [**nutritionUpdateCarbIntake**](docs/NutritionAPI.md#nutritionupdatecarbintake) | **PUT** /api/v4/nutrition/carbs/{id} | Update carb intake
 *NutritionAPI* | [**nutritionUpdateCarbIntakeFood**](docs/NutritionAPI.md#nutritionupdatecarbintakefood) | **PUT** /api/v4/nutrition/carbs/{id}/foods/{foodEntryId} | Update carb intake food
 *OAuthAPI* | [**oAuthApproveConsent**](docs/OAuthAPI.md#oauthapproveconsent) | **POST** /api/oauth/authorize | Approve consent
 *OAuthAPI* | [**oAuthAuthorize**](docs/OAuthAPI.md#oauthauthorize) | **GET** /api/oauth/authorize | Authorize
@@ -407,6 +442,11 @@ Class | Method | HTTP request | Description
 *OidcProviderAdminAPI* | [**oidcProviderAdminTestExisting**](docs/OidcProviderAdminAPI.md#oidcprovideradmintestexisting) | **POST** /api/v4/admin/oidc-providers/{id}/test | Test existing
 *OidcProviderAdminAPI* | [**oidcProviderAdminTestUnsaved**](docs/OidcProviderAdminAPI.md#oidcprovideradmintestunsaved) | **POST** /api/v4/admin/oidc-providers/test | Test unsaved
 *OidcProviderAdminAPI* | [**oidcProviderAdminUpdate**](docs/OidcProviderAdminAPI.md#oidcprovideradminupdate) | **PUT** /api/v4/admin/oidc-providers/{id} | Update
+*OuraAPI* | [**ouraGetOuraImport**](docs/OuraAPI.md#ouragetouraimport) | **GET** /api/v4/oura/import | Get oura import
+*OuraAPI* | [**ouraImportOuraExport**](docs/OuraAPI.md#ouraimportouraexport) | **POST** /api/v4/oura/import | Import oura export
+*OverviewAdmissionAPI* | [**overviewAdmissionGetOverviewAdmission**](docs/OverviewAdmissionAPI.md#overviewadmissiongetoverviewadmission) | **GET** /api/v4/me/overview-admission | Get overview admission
+*PageCountsAdminAPI* | [**pageCountsAdminGetPageCounts**](docs/PageCountsAdminAPI.md#pagecountsadmingetpagecounts) | **GET** /api/v4/admin/telemetry/page-counts | Get page counts
+*PageViewAPI* | [**pageViewRecordPageView**](docs/PageViewAPI.md#pageviewrecordpageview) | **POST** /api/v4/telemetry/page-view | Record page view
 *PatientRecordAPI* | [**patientRecordCreateDevice**](docs/PatientRecordAPI.md#patientrecordcreatedevice) | **POST** /api/v4/patient-record/devices | Create device
 *PatientRecordAPI* | [**patientRecordCreateInsulin**](docs/PatientRecordAPI.md#patientrecordcreateinsulin) | **POST** /api/v4/patient-record/insulins | Create insulin
 *PatientRecordAPI* | [**patientRecordDeleteDevice**](docs/PatientRecordAPI.md#patientrecorddeletedevice) | **DELETE** /api/v4/patient-record/devices/{id} | Delete device
@@ -415,11 +455,11 @@ Class | Method | HTTP request | Description
 *PatientRecordAPI* | [**patientRecordGetDiscoveredSources**](docs/PatientRecordAPI.md#patientrecordgetdiscoveredsources) | **GET** /api/v4/patient-record/devices/discovered-sources | Get discovered sources
 *PatientRecordAPI* | [**patientRecordGetInsulins**](docs/PatientRecordAPI.md#patientrecordgetinsulins) | **GET** /api/v4/patient-record/insulins | Get insulins
 *PatientRecordAPI* | [**patientRecordGetPatientRecord**](docs/PatientRecordAPI.md#patientrecordgetpatientrecord) | **GET** /api/v4/patient-record | Get patient record
-*PatientRecordAPI* | [**patientRecordGetPatientTimezone**](docs/PatientRecordAPI.md#patientrecordgetpatienttimezone) | **GET** /api/v4/patient-record/timezone | Get patient timezone
 *PatientRecordAPI* | [**patientRecordReorderDevices**](docs/PatientRecordAPI.md#patientrecordreorderdevices) | **POST** /api/v4/patient-record/devices/reorder | Reorder devices
 *PatientRecordAPI* | [**patientRecordUpdateDevice**](docs/PatientRecordAPI.md#patientrecordupdatedevice) | **PUT** /api/v4/patient-record/devices/{id} | Update device
 *PatientRecordAPI* | [**patientRecordUpdateInsulin**](docs/PatientRecordAPI.md#patientrecordupdateinsulin) | **PUT** /api/v4/patient-record/insulins/{id} | Update insulin
 *PatientRecordAPI* | [**patientRecordUpdatePatientRecord**](docs/PatientRecordAPI.md#patientrecordupdatepatientrecord) | **PUT** /api/v4/patient-record | Update patient record
+*PatientTimezoneAPI* | [**patientTimezoneGetPatientTimezone**](docs/PatientTimezoneAPI.md#patienttimezonegetpatienttimezone) | **GET** /api/v4/patient-record/timezone | Get patient timezone
 *PlatformAPI* | [**platformCreateTenant**](docs/PlatformAPI.md#platformcreatetenant) | **POST** /api/v4/platform/tenants | Create tenant
 *PlatformAPI* | [**platformGetTenants**](docs/PlatformAPI.md#platformgettenants) | **GET** /api/v4/platform/tenants | Get tenants
 *PlatformAPI* | [**platformGetTransitionStatus**](docs/PlatformAPI.md#platformgettransitionstatus) | **GET** /api/v4/platform/transition-status | Get transition status
@@ -444,6 +484,7 @@ Class | Method | HTTP request | Description
 *ProfileAPI* | [**profileDeleteSensitivitySchedule**](docs/ProfileAPI.md#profiledeletesensitivityschedule) | **DELETE** /api/v4/profile/sensitivity/{id} | Delete sensitivity schedule
 *ProfileAPI* | [**profileDeleteTargetRangeSchedule**](docs/ProfileAPI.md#profiledeletetargetrangeschedule) | **DELETE** /api/v4/profile/target-range/{id} | Delete target range schedule
 *ProfileAPI* | [**profileDeleteTherapySettings**](docs/ProfileAPI.md#profiledeletetherapysettings) | **DELETE** /api/v4/profile/settings/{id} | Delete therapy settings
+*ProfileAPI* | [**profileDismissRawMmolIsf**](docs/ProfileAPI.md#profiledismissrawmmolisf) | **POST** /api/v4/profile/raw-mmol/sensitivity/{id}/dismiss | Dismiss raw mmol isf
 *ProfileAPI* | [**profileGetActiveSchedules**](docs/ProfileAPI.md#profilegetactiveschedules) | **GET** /api/v4/profile/active-schedules | Get active schedules
 *ProfileAPI* | [**profileGetBasalScheduleById**](docs/ProfileAPI.md#profilegetbasalschedulebyid) | **GET** /api/v4/profile/basal/by-id/{id} | Get basal schedule by id
 *ProfileAPI* | [**profileGetBasalSchedulesByName**](docs/ProfileAPI.md#profilegetbasalschedulesbyname) | **GET** /api/v4/profile/basal/{profileName} | Get basal schedules by name
@@ -451,6 +492,7 @@ Class | Method | HTTP request | Description
 *ProfileAPI* | [**profileGetCarbRatioSchedulesByName**](docs/ProfileAPI.md#profilegetcarbratioschedulesbyname) | **GET** /api/v4/profile/carb-ratio/{profileName} | Get carb ratio schedules by name
 *ProfileAPI* | [**profileGetProfileRecords**](docs/ProfileAPI.md#profilegetprofilerecords) | **GET** /api/v4/profile/records | Get profile records
 *ProfileAPI* | [**profileGetProfileSummary**](docs/ProfileAPI.md#profilegetprofilesummary) | **GET** /api/v4/profile/summary | Get profile summary
+*ProfileAPI* | [**profileGetRawMmolSchedules**](docs/ProfileAPI.md#profilegetrawmmolschedules) | **GET** /api/v4/profile/raw-mmol | Get raw mmol schedules
 *ProfileAPI* | [**profileGetSensitivityScheduleById**](docs/ProfileAPI.md#profilegetsensitivityschedulebyid) | **GET** /api/v4/profile/sensitivity/by-id/{id} | Get sensitivity schedule by id
 *ProfileAPI* | [**profileGetSensitivitySchedulesByName**](docs/ProfileAPI.md#profilegetsensitivityschedulesbyname) | **GET** /api/v4/profile/sensitivity/{profileName} | Get sensitivity schedules by name
 *ProfileAPI* | [**profileGetTargetRangeScheduleById**](docs/ProfileAPI.md#profilegettargetrangeschedulebyid) | **GET** /api/v4/profile/target-range/by-id/{id} | Get target range schedule by id
@@ -479,6 +521,10 @@ Class | Method | HTTP request | Description
 *PumpSnapshotAPI* | [**pumpSnapshotGetAll**](docs/PumpSnapshotAPI.md#pumpsnapshotgetall) | **GET** /api/v4/device-status/pump | Get all
 *PumpSnapshotAPI* | [**pumpSnapshotGetById**](docs/PumpSnapshotAPI.md#pumpsnapshotgetbyid) | **GET** /api/v4/device-status/pump/{id} | Get by id
 *RealtimeAdmissionAPI* | [**realtimeAdmissionGetRealtimeAdmission**](docs/RealtimeAdmissionAPI.md#realtimeadmissiongetrealtimeadmission) | **GET** /api/v4/me/realtime-admission | Get realtime admission
+*RecoveryEmailAPI* | [**recoveryEmailDeleteRecoveryEmail**](docs/RecoveryEmailAPI.md#recoveryemaildeleterecoveryemail) | **DELETE** /api/v4/me/recovery-email | Delete recovery email
+*RecoveryEmailAPI* | [**recoveryEmailGetRecoveryEmail**](docs/RecoveryEmailAPI.md#recoveryemailgetrecoveryemail) | **GET** /api/v4/me/recovery-email | Get recovery email
+*RecoveryEmailAPI* | [**recoveryEmailSetRecoveryEmail**](docs/RecoveryEmailAPI.md#recoveryemailsetrecoveryemail) | **PUT** /api/v4/me/recovery-email | Set recovery email
+*RecoveryEmailPromptAPI* | [**recoveryEmailPromptGetRecoveryEmailPrompt**](docs/RecoveryEmailPromptAPI.md#recoveryemailpromptgetrecoveryemailprompt) | **GET** /api/v4/me/recovery-email-prompt | Get recovery email prompt
 *RejectedUploadsAPI* | [**rejectedUploadsClearRejectedUploads**](docs/RejectedUploadsAPI.md#rejecteduploadsclearrejecteduploads) | **POST** /api/v4/rejected-uploads/clear | Clear rejected uploads
 *RejectedUploadsAPI* | [**rejectedUploadsGetRejectedUploads**](docs/RejectedUploadsAPI.md#rejecteduploadsgetrejecteduploads) | **GET** /api/v4/rejected-uploads | Get rejected uploads
 *ReleasesAPI* | [**releasesGetReleaseStatus**](docs/ReleasesAPI.md#releasesgetreleasestatus) | **GET** /api/v4/releases/status | Get release status
@@ -501,16 +547,19 @@ Class | Method | HTTP request | Description
 *SensorGlucoseAPI* | [**sensorGlucoseRestore**](docs/SensorGlucoseAPI.md#sensorglucoserestore) | **POST** /api/v4/glucose/sensor/{id}/restore | Restore
 *SensorGlucoseAPI* | [**sensorGlucoseUpdate**](docs/SensorGlucoseAPI.md#sensorglucoseupdate) | **PUT** /api/v4/glucose/sensor/{id} | Update
 *SensorIntegrityAPI* | [**sensorIntegrityAnalyze**](docs/SensorIntegrityAPI.md#sensorintegrityanalyze) | **GET** /api/v4/sensor-integrity | Analyze
+*ServicesAPI* | [**servicesDeleteConnectionRecords**](docs/ServicesAPI.md#servicesdeleteconnectionrecords) | **POST** /api/v4/services/connections/delete-records | Delete connection records
 *ServicesAPI* | [**servicesDeleteConnectorData**](docs/ServicesAPI.md#servicesdeleteconnectordata) | **DELETE** /api/v4/services/connectors/{id}/data | Delete connector data
 *ServicesAPI* | [**servicesDeleteDataSourceData**](docs/ServicesAPI.md#servicesdeletedatasourcedata) | **DELETE** /api/v4/services/data-sources/{id} | Delete data source data
 *ServicesAPI* | [**servicesDeleteDemoData**](docs/ServicesAPI.md#servicesdeletedemodata) | **DELETE** /api/v4/services/data-sources/demo | Delete demo data
 *ServicesAPI* | [**servicesGetActiveDataSources**](docs/ServicesAPI.md#servicesgetactivedatasources) | **GET** /api/v4/services/data-sources | Get active data sources
 *ServicesAPI* | [**servicesGetApiInfo**](docs/ServicesAPI.md#servicesgetapiinfo) | **GET** /api/v4/services/api-info | Get api info
 *ServicesAPI* | [**servicesGetAvailableConnectors**](docs/ServicesAPI.md#servicesgetavailableconnectors) | **GET** /api/v4/services/connectors | Get available connectors
+*ServicesAPI* | [**servicesGetConnections**](docs/ServicesAPI.md#servicesgetconnections) | **GET** /api/v4/services/connections | Get connections
 *ServicesAPI* | [**servicesGetConnectorCapabilities**](docs/ServicesAPI.md#servicesgetconnectorcapabilities) | **GET** /api/v4/services/connectors/{id}/capabilities | Get connector capabilities
 *ServicesAPI* | [**servicesGetConnectorDataSummary**](docs/ServicesAPI.md#servicesgetconnectordatasummary) | **GET** /api/v4/services/connectors/{id}/data-summary | Get connector data summary
 *ServicesAPI* | [**servicesGetConnectorSyncStatus**](docs/ServicesAPI.md#servicesgetconnectorsyncstatus) | **GET** /api/v4/services/connectors/{id}/sync-status | Get connector sync status
 *ServicesAPI* | [**servicesGetDataSource**](docs/ServicesAPI.md#servicesgetdatasource) | **GET** /api/v4/services/data-sources/{id} | Get data source
+*ServicesAPI* | [**servicesGetDemoDataPresence**](docs/ServicesAPI.md#servicesgetdemodatapresence) | **GET** /api/v4/services/data-sources/demo | Get demo data presence
 *ServicesAPI* | [**servicesGetServicesOverview**](docs/ServicesAPI.md#servicesgetservicesoverview) | **GET** /api/v4/services | Get services overview
 *ServicesAPI* | [**servicesGetUploaderApps**](docs/ServicesAPI.md#servicesgetuploaderapps) | **GET** /api/v4/services/uploaders | Get uploader apps
 *ServicesAPI* | [**servicesGetUploaderSetup**](docs/ServicesAPI.md#servicesgetuploadersetup) | **GET** /api/v4/services/uploaders/{appId}/setup | Get uploader setup
@@ -626,11 +675,46 @@ Class | Method | HTTP request | Description
 *SystemEventsAPI* | [**systemEventsDeleteSystemEvent**](docs/SystemEventsAPI.md#systemeventsdeletesystemevent) | **DELETE** /api/v4/system-events/{id} | Delete system event
 *SystemEventsAPI* | [**systemEventsGetSystemEvent**](docs/SystemEventsAPI.md#systemeventsgetsystemevent) | **GET** /api/v4/system-events/{id} | Get system event
 *SystemEventsAPI* | [**systemEventsGetSystemEvents**](docs/SystemEventsAPI.md#systemeventsgetsystemevents) | **GET** /api/v4/system-events | Get system events
-*TempBasalAPI* | [**tempBasalCreateTempBasals**](docs/TempBasalAPI.md#tempbasalcreatetempbasals) | **POST** /api/v4/insulin/temp-basals | Create temp basals
+*TeamsAPI* | [**teamsAcceptInvite**](docs/TeamsAPI.md#teamsacceptinvite) | **POST** /api/v4/me/teams/invites/{token}/accept | Accept invite
+*TeamsAPI* | [**teamsAcceptStaffInvite**](docs/TeamsAPI.md#teamsacceptstaffinvite) | **POST** /api/v4/me/teams/staff-invites/{token}/accept | Accept staff invite
+*TeamsAPI* | [**teamsAddGroupPerson**](docs/TeamsAPI.md#teamsaddgroupperson) | **POST** /api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId} | Add group person
+*TeamsAPI* | [**teamsAddGroupStaff**](docs/TeamsAPI.md#teamsaddgroupstaff) | **POST** /api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId} | Add group staff
+*TeamsAPI* | [**teamsApproveAccessLink**](docs/TeamsAPI.md#teamsapproveaccesslink) | **POST** /api/v4/me/teams/access-links/{token}/approve | Approve access link
+*TeamsAPI* | [**teamsCreateAccessLink**](docs/TeamsAPI.md#teamscreateaccesslink) | **POST** /api/v4/me/teams/{teamId}/access-links | Create access link
+*TeamsAPI* | [**teamsCreateGroup**](docs/TeamsAPI.md#teamscreategroup) | **POST** /api/v4/me/teams/{teamId}/groups | Create group
+*TeamsAPI* | [**teamsCreateManagerInvite**](docs/TeamsAPI.md#teamscreatemanagerinvite) | **POST** /api/v4/me/teams/{teamId}/invites | Create manager invite
+*TeamsAPI* | [**teamsCreateStaffInvite**](docs/TeamsAPI.md#teamscreatestaffinvite) | **POST** /api/v4/me/teams/{teamId}/staff-invites | Create staff invite
+*TeamsAPI* | [**teamsCreateTeam**](docs/TeamsAPI.md#teamscreateteam) | **POST** /api/v4/me/teams | Create team
+*TeamsAPI* | [**teamsDeleteGroup**](docs/TeamsAPI.md#teamsdeletegroup) | **DELETE** /api/v4/me/teams/{teamId}/groups/{groupId} | Delete group
+*TeamsAPI* | [**teamsDeleteTeam**](docs/TeamsAPI.md#teamsdeleteteam) | **DELETE** /api/v4/me/teams/{teamId} | Delete team
+*TeamsAPI* | [**teamsGetAccessLinkInfo**](docs/TeamsAPI.md#teamsgetaccesslinkinfo) | **GET** /api/v4/me/teams/access-links/{token} | Get access link info
+*TeamsAPI* | [**teamsGetInviteInfo**](docs/TeamsAPI.md#teamsgetinviteinfo) | **GET** /api/v4/me/teams/invites/{token} | Get invite info
+*TeamsAPI* | [**teamsGetMyTeams**](docs/TeamsAPI.md#teamsgetmyteams) | **GET** /api/v4/me/teams | Get my teams
+*TeamsAPI* | [**teamsGetStaffInviteInfo**](docs/TeamsAPI.md#teamsgetstaffinviteinfo) | **GET** /api/v4/me/teams/staff-invites/{token} | Get staff invite info
+*TeamsAPI* | [**teamsGetTeam**](docs/TeamsAPI.md#teamsgetteam) | **GET** /api/v4/me/teams/{teamId} | Get team
+*TeamsAPI* | [**teamsRemoveGroupPerson**](docs/TeamsAPI.md#teamsremovegroupperson) | **DELETE** /api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId} | Remove group person
+*TeamsAPI* | [**teamsRemoveGroupStaff**](docs/TeamsAPI.md#teamsremovegroupstaff) | **DELETE** /api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId} | Remove group staff
+*TeamsAPI* | [**teamsRemoveManager**](docs/TeamsAPI.md#teamsremovemanager) | **DELETE** /api/v4/me/teams/{teamId}/managers/{subjectId} | Remove manager
+*TeamsAPI* | [**teamsRemoveStaff**](docs/TeamsAPI.md#teamsremovestaff) | **DELETE** /api/v4/me/teams/{teamId}/staff/{subjectId} | Remove staff
+*TeamsAPI* | [**teamsRenameGroup**](docs/TeamsAPI.md#teamsrenamegroup) | **PUT** /api/v4/me/teams/{teamId}/groups/{groupId}/name | Rename group
+*TeamsAPI* | [**teamsRenameTeam**](docs/TeamsAPI.md#teamsrenameteam) | **PUT** /api/v4/me/teams/{teamId}/name | Rename team
+*TeamsAPI* | [**teamsRevokeAccessLink**](docs/TeamsAPI.md#teamsrevokeaccesslink) | **DELETE** /api/v4/me/teams/{teamId}/access-links/{linkId} | Revoke access link
+*TeamsAPI* | [**teamsRevokeManagerInvite**](docs/TeamsAPI.md#teamsrevokemanagerinvite) | **DELETE** /api/v4/me/teams/{teamId}/invites/{inviteId} | Revoke manager invite
+*TeamsAPI* | [**teamsRevokeStaffInvite**](docs/TeamsAPI.md#teamsrevokestaffinvite) | **DELETE** /api/v4/me/teams/{teamId}/staff-invites/{inviteId} | Revoke staff invite
+*TeamsAPI* | [**teamsSetStaffReach**](docs/TeamsAPI.md#teamssetstaffreach) | **PUT** /api/v4/me/teams/{teamId}/staff-reach | Set staff reach
+*TeamsAPI* | [**teamsUpdateStaff**](docs/TeamsAPI.md#teamsupdatestaff) | **PUT** /api/v4/me/teams/{teamId}/staff/{subjectId} | Update staff
+*TempBasalAPI* | [**tempBasalBulkRestore**](docs/TempBasalAPI.md#tempbasalbulkrestore) | **POST** /api/v4/insulin/temp-basals/restore | Bulk restore
+*TempBasalAPI* | [**tempBasalCreate**](docs/TempBasalAPI.md#tempbasalcreate) | **POST** /api/v4/insulin/temp-basals | Create
+*TempBasalAPI* | [**tempBasalCreateBulk**](docs/TempBasalAPI.md#tempbasalcreatebulk) | **POST** /api/v4/insulin/temp-basals/bulk | Create bulk
+*TempBasalAPI* | [**tempBasalDelete**](docs/TempBasalAPI.md#tempbasaldelete) | **DELETE** /api/v4/insulin/temp-basals/{id} | Delete
 *TempBasalAPI* | [**tempBasalGetAll**](docs/TempBasalAPI.md#tempbasalgetall) | **GET** /api/v4/insulin/temp-basals | Get all
 *TempBasalAPI* | [**tempBasalGetById**](docs/TempBasalAPI.md#tempbasalgetbyid) | **GET** /api/v4/insulin/temp-basals/{id} | Get by id
+*TempBasalAPI* | [**tempBasalListDeleted**](docs/TempBasalAPI.md#tempbasallistdeleted) | **GET** /api/v4/insulin/temp-basals/deleted | List deleted
+*TempBasalAPI* | [**tempBasalRestore**](docs/TempBasalAPI.md#tempbasalrestore) | **POST** /api/v4/insulin/temp-basals/{id}/restore | Restore
+*TempBasalAPI* | [**tempBasalUpdate**](docs/TempBasalAPI.md#tempbasalupdate) | **PUT** /api/v4/insulin/temp-basals/{id} | Update
 *TenantAPI* | [**tenantAddMember**](docs/TenantAPI.md#tenantaddmember) | **POST** /api/v4/admin/tenants/{id}/members | Add member
 *TenantAPI* | [**tenantAttachOidcIdentity**](docs/TenantAPI.md#tenantattachoidcidentity) | **POST** /api/v4/admin/tenants/{id}/members/{subjectId}/credentials/oidc | Attach oidc identity
+*TenantAPI* | [**tenantConfirmMemberEmail**](docs/TenantAPI.md#tenantconfirmmemberemail) | **POST** /api/v4/admin/tenants/{id}/members/{subjectId}/email-confirmation | Confirm member email
 *TenantAPI* | [**tenantCreate**](docs/TenantAPI.md#tenantcreate) | **POST** /api/v4/admin/tenants | Create
 *TenantAPI* | [**tenantDelete**](docs/TenantAPI.md#tenantdelete) | **DELETE** /api/v4/admin/tenants/{id} | Delete
 *TenantAPI* | [**tenantGetAll**](docs/TenantAPI.md#tenantgetall) | **GET** /api/v4/admin/tenants | Get all
@@ -655,6 +739,8 @@ Class | Method | HTTP request | Description
 *TenantDirectGrantAPI* | [**tenantDirectGrantCreate**](docs/TenantDirectGrantAPI.md#tenantdirectgrantcreate) | **POST** /api/v4/admin/tenants/{tenantId}/direct-grants | Create
 *TenantDirectGrantAPI* | [**tenantDirectGrantList**](docs/TenantDirectGrantAPI.md#tenantdirectgrantlist) | **GET** /api/v4/admin/tenants/{tenantId}/direct-grants | List
 *TenantDirectGrantAPI* | [**tenantDirectGrantRevoke**](docs/TenantDirectGrantAPI.md#tenantdirectgrantrevoke) | **DELETE** /api/v4/admin/tenants/{tenantId}/direct-grants/{grantId} | Revoke
+*TenantNotificationsAPI* | [**tenantNotificationsSend**](docs/TenantNotificationsAPI.md#tenantnotificationssend) | **POST** /api/v4/admin/tenants/{tenantId}/notifications | Send
+*TenantNotificationsAPI* | [**tenantNotificationsWithdraw**](docs/TenantNotificationsAPI.md#tenantnotificationswithdraw) | **DELETE** /api/v4/admin/tenants/{tenantId}/notifications/{key} | Withdraw
 *TenantSettingsAPI* | [**tenantSettingsChangeSubdomain**](docs/TenantSettingsAPI.md#tenantsettingschangesubdomain) | **PUT** /api/v4/tenant-settings/subdomain | Change subdomain
 *TenantSettingsAPI* | [**tenantSettingsGetPatientRelationship**](docs/TenantSettingsAPI.md#tenantsettingsgetpatientrelationship) | **GET** /api/v4/tenant-settings/patient-relationship | Get patient relationship
 *TenantSettingsAPI* | [**tenantSettingsGetSubdomain**](docs/TenantSettingsAPI.md#tenantsettingsgetsubdomain) | **GET** /api/v4/tenant-settings/subdomain | Get subdomain
@@ -664,6 +750,7 @@ Class | Method | HTTP request | Description
 *TenantSettingsAPI* | [**tenantSettingsSetPatientRelationship**](docs/TenantSettingsAPI.md#tenantsettingssetpatientrelationship) | **PUT** /api/v4/tenant-settings/patient-relationship | Set patient relationship
 *TenantSettingsAPI* | [**tenantSettingsSetPublicDocs**](docs/TenantSettingsAPI.md#tenantsettingssetpublicdocs) | **PUT** /api/v4/tenant-settings/public-docs | Set public docs
 *TenantSettingsAPI* | [**tenantSettingsSetUnitsAndTimezone**](docs/TenantSettingsAPI.md#tenantsettingssetunitsandtimezone) | **PUT** /api/v4/tenant-settings/units-and-timezone | Set units and timezone
+*TenantUsageAPI* | [**tenantUsageGet**](docs/TenantUsageAPI.md#tenantusageget) | **GET** /api/v4/admin/tenants/usage-summary | Get
 *TimezoneTimelineAPI* | [**timezoneTimelineDelete**](docs/TimezoneTimelineAPI.md#timezonetimelinedelete) | **DELETE** /api/v4/timezone-timeline/{id} | Delete
 *TimezoneTimelineAPI* | [**timezoneTimelineGetDeviceClock**](docs/TimezoneTimelineAPI.md#timezonetimelinegetdeviceclock) | **GET** /api/v4/timezone-timeline/device-clock | Get device clock
 *TimezoneTimelineAPI* | [**timezoneTimelineGetTimeline**](docs/TimezoneTimelineAPI.md#timezonetimelinegettimeline) | **GET** /api/v4/timezone-timeline | Get timeline
@@ -687,6 +774,7 @@ Class | Method | HTTP request | Description
 *TrackersAPI* | [**trackersGetEndEventTypes**](docs/TrackersAPI.md#trackersgetendeventtypes) | **GET** /api/v4/trackers/end-event-types | Get end event types
 *TrackersAPI* | [**trackersGetInstanceHistory**](docs/TrackersAPI.md#trackersgetinstancehistory) | **GET** /api/v4/trackers/instances/history | Get instance history
 *TrackersAPI* | [**trackersGetPresets**](docs/TrackersAPI.md#trackersgetpresets) | **GET** /api/v4/trackers/presets | Get presets
+*TrackersAPI* | [**trackersGetTemplates**](docs/TrackersAPI.md#trackersgettemplates) | **GET** /api/v4/trackers/templates | Get templates
 *TrackersAPI* | [**trackersGetTriggerEventTypes**](docs/TrackersAPI.md#trackersgettriggereventtypes) | **GET** /api/v4/trackers/trigger-event-types | Get trigger event types
 *TrackersAPI* | [**trackersGetUpcomingInstances**](docs/TrackersAPI.md#trackersgetupcominginstances) | **GET** /api/v4/trackers/instances/upcoming | Get upcoming instances
 *TrackersAPI* | [**trackersStartInstance**](docs/TrackersAPI.md#trackersstartinstance) | **POST** /api/v4/trackers/instances | Start instance
@@ -697,6 +785,7 @@ Class | Method | HTTP request | Description
 *TranslationsAPI* | [**translationsSubmitContribution**](docs/TranslationsAPI.md#translationssubmitcontribution) | **POST** /api/v4/translations/contributions | Submit contribution
 *TranslationsAPI* | [**translationsSubmitDrafts**](docs/TranslationsAPI.md#translationssubmitdrafts) | **POST** /api/v4/translations/drafts/submit | Submit drafts
 *TranslationsAPI* | [**translationsUpsertDrafts**](docs/TranslationsAPI.md#translationsupsertdrafts) | **PUT** /api/v4/translations/drafts | Upsert drafts
+*TransmitterStatusAPI* | [**transmitterStatusGetTransmitterStatus**](docs/TransmitterStatusAPI.md#transmitterstatusgettransmitterstatus) | **GET** /api/v4/device-status/transmitter | Get transmitter status
 *TreatmentLogAPI* | [**treatmentLogGetStats**](docs/TreatmentLogAPI.md#treatmentloggetstats) | **GET** /api/v4/treatment-log/stats | Get stats
 *UISettingsAPI* | [**uISettingsAddOrUpdateAlarmProfile**](docs/UISettingsAPI.md#uisettingsaddorupdatealarmprofile) | **POST** /api/v4/ui-settings/notifications/alarms/profiles | Add or update alarm profile
 *UISettingsAPI* | [**uISettingsDeleteAlarmProfile**](docs/UISettingsAPI.md#uisettingsdeletealarmprofile) | **DELETE** /api/v4/ui-settings/notifications/alarms/profiles/{profileId} | Delete alarm profile
@@ -745,6 +834,7 @@ Class | Method | HTTP request | Description
  - [AddSetupInsulinRequest](docs/AddSetupInsulinRequest.md)
  - [AddSetupTrackerRequest](docs/AddSetupTrackerRequest.md)
  - [AdminAttachOidcRequest](docs/AdminAttachOidcRequest.md)
+ - [AdminConfirmEmailRequest](docs/AdminConfirmEmailRequest.md)
  - [AdminCreateDirectGrantRequest](docs/AdminCreateDirectGrantRequest.md)
  - [AdminResetCursorsRequest](docs/AdminResetCursorsRequest.md)
  - [AidAlgorithm](docs/AidAlgorithm.md)
@@ -761,10 +851,22 @@ Class | Method | HTTP request | Description
  - [AlarmVibrationSettings](docs/AlarmVibrationSettings.md)
  - [AlarmVisualSettings](docs/AlarmVisualSettings.md)
  - [AlertAcknowledgementOutcome](docs/AlertAcknowledgementOutcome.md)
+ - [AlertChannelNotSent](docs/AlertChannelNotSent.md)
+ - [AlertChannelState](docs/AlertChannelState.md)
  - [AlertConditionType](docs/AlertConditionType.md)
  - [AlertCustomSoundResponse](docs/AlertCustomSoundResponse.md)
+ - [AlertFiring](docs/AlertFiring.md)
+ - [AlertFiringSearchRequest](docs/AlertFiringSearchRequest.md)
+ - [AlertFiringSearchResult](docs/AlertFiringSearchResult.md)
  - [AlertHistoryResponse](docs/AlertHistoryResponse.md)
+ - [AlertHold](docs/AlertHold.md)
  - [AlertInviteResponse](docs/AlertInviteResponse.md)
+ - [AlertLimitFact](docs/AlertLimitFact.md)
+ - [AlertMetPoint](docs/AlertMetPoint.md)
+ - [AlertPayload](docs/AlertPayload.md)
+ - [AlertPayloadKind](docs/AlertPayloadKind.md)
+ - [AlertPresetGroup](docs/AlertPresetGroup.md)
+ - [AlertPresetResponse](docs/AlertPresetResponse.md)
  - [AlertReceiptActorKind](docs/AlertReceiptActorKind.md)
  - [AlertReceiptResponse](docs/AlertReceiptResponse.md)
  - [AlertReplayDryRunRequest](docs/AlertReplayDryRunRequest.md)
@@ -775,6 +877,7 @@ Class | Method | HTTP request | Description
  - [AlertRouting](docs/AlertRouting.md)
  - [AlertRuleChannelResponse](docs/AlertRuleChannelResponse.md)
  - [AlertRuleResponse](docs/AlertRuleResponse.md)
+ - [AlertRuleSettingOptionsResponse](docs/AlertRuleSettingOptionsResponse.md)
  - [AlertRuleSeverity](docs/AlertRuleSeverity.md)
  - [AlertSetupDelivery](docs/AlertSetupDelivery.md)
  - [AlertSetupMember](docs/AlertSetupMember.md)
@@ -794,8 +897,11 @@ Class | Method | HTTP request | Description
  - [ApplyPresetRequest](docs/ApplyPresetRequest.md)
  - [ApproveAccessRequestRequest](docs/ApproveAccessRequestRequest.md)
  - [ApproveMembershipRequestRequest](docs/ApproveMembershipRequestRequest.md)
+ - [ApproveTeamAccessRequest](docs/ApproveTeamAccessRequest.md)
  - [ApsSnapshot](docs/ApsSnapshot.md)
  - [AuditConfigDto](docs/AuditConfigDto.md)
+ - [AutoResolveSuggestionRequest](docs/AutoResolveSuggestionRequest.md)
+ - [AutoResolveSuggestionResponse](docs/AutoResolveSuggestionResponse.md)
  - [AutoUpdateMode](docs/AutoUpdateMode.md)
  - [AutoUpdateStatusDto](docs/AutoUpdateStatusDto.md)
  - [AutosensSettings](docs/AutosensSettings.md)
@@ -838,10 +944,12 @@ Class | Method | HTTP request | Description
  - [BulkRestoreResultOfBolus](docs/BulkRestoreResultOfBolus.md)
  - [BulkRestoreResultOfBolusCalculation](docs/BulkRestoreResultOfBolusCalculation.md)
  - [BulkRestoreResultOfCalibration](docs/BulkRestoreResultOfCalibration.md)
+ - [BulkRestoreResultOfCarbIntake](docs/BulkRestoreResultOfCarbIntake.md)
  - [BulkRestoreResultOfDeviceEvent](docs/BulkRestoreResultOfDeviceEvent.md)
  - [BulkRestoreResultOfMeterGlucose](docs/BulkRestoreResultOfMeterGlucose.md)
  - [BulkRestoreResultOfNote](docs/BulkRestoreResultOfNote.md)
  - [BulkRestoreResultOfSensorGlucose](docs/BulkRestoreResultOfSensorGlucose.md)
+ - [BulkRestoreResultOfTempBasal](docs/BulkRestoreResultOfTempBasal.md)
  - [CalculationType](docs/CalculationType.md)
  - [CalculationType2](docs/CalculationType2.md)
  - [Calibration](docs/Calibration.md)
@@ -882,6 +990,7 @@ Class | Method | HTTP request | Description
  - [ClaimChatIdentityLinkRequest](docs/ClaimChatIdentityLinkRequest.md)
  - [ClearRejectedUploadsRequest](docs/ClearRejectedUploadsRequest.md)
  - [ClientDeviceDto](docs/ClientDeviceDto.md)
+ - [ClientDeviceUsage](docs/ClientDeviceUsage.md)
  - [ClientRegistrationRequest](docs/ClientRegistrationRequest.md)
  - [ClientRegistrationResponse](docs/ClientRegistrationResponse.md)
  - [ClinicalAssessmentLevel](docs/ClinicalAssessmentLevel.md)
@@ -926,6 +1035,13 @@ Class | Method | HTTP request | Description
  - [ConnectedAppDto](docs/ConnectedAppDto.md)
  - [ConnectedDevice](docs/ConnectedDevice.md)
  - [ConnectedService](docs/ConnectedService.md)
+ - [Connection](docs/Connection.md)
+ - [ConnectionCredential](docs/ConnectionCredential.md)
+ - [ConnectionDirection](docs/ConnectionDirection.md)
+ - [ConnectionKind](docs/ConnectionKind.md)
+ - [ConnectionStatus](docs/ConnectionStatus.md)
+ - [ConnectionStream](docs/ConnectionStream.md)
+ - [ConnectionsOverview](docs/ConnectionsOverview.md)
  - [ConnectorCapabilities](docs/ConnectorCapabilities.md)
  - [ConnectorConfigField](docs/ConnectorConfigField.md)
  - [ConnectorConfigSnapshotDto](docs/ConnectorConfigSnapshotDto.md)
@@ -941,9 +1057,13 @@ Class | Method | HTTP request | Description
  - [ConnectorResetJobInfo](docs/ConnectorResetJobInfo.md)
  - [ConnectorResetJobState](docs/ConnectorResetJobState.md)
  - [ConnectorResetJobStatus](docs/ConnectorResetJobStatus.md)
+ - [ConnectorSecretsSaveResult](docs/ConnectorSecretsSaveResult.md)
  - [ConnectorStatusDto](docs/ConnectorStatusDto.md)
  - [ConnectorStatusInfo](docs/ConnectorStatusInfo.md)
  - [ConnectorSyncStatus](docs/ConnectorSyncStatus.md)
+ - [ConnectorTimeZone](docs/ConnectorTimeZone.md)
+ - [ConnectorTimeZoneSource](docs/ConnectorTimeZoneSource.md)
+ - [ConnectorUsage](docs/ConnectorUsage.md)
  - [ContentContributionRequest](docs/ContentContributionRequest.md)
  - [ContentContributionResponse](docs/ContentContributionResponse.md)
  - [ContributingDevice](docs/ContributingDevice.md)
@@ -964,6 +1084,7 @@ Class | Method | HTTP request | Description
  - [CreateMealRequest](docs/CreateMealRequest.md)
  - [CreateMealResponse](docs/CreateMealResponse.md)
  - [CreateMemberInviteRequest](docs/CreateMemberInviteRequest.md)
+ - [CreateMembershipRequestOutcome](docs/CreateMembershipRequestOutcome.md)
  - [CreateMembershipRequestRequest](docs/CreateMembershipRequestRequest.md)
  - [CreateMembershipRequestResult](docs/CreateMembershipRequestResult.md)
  - [CreateMyTenantRequest](docs/CreateMyTenantRequest.md)
@@ -977,6 +1098,9 @@ Class | Method | HTTP request | Description
  - [CreateRoleRequest](docs/CreateRoleRequest.md)
  - [CreateStateSpanRequest](docs/CreateStateSpanRequest.md)
  - [CreateSystemEventRequest](docs/CreateSystemEventRequest.md)
+ - [CreateTeamAccessLinkRequest](docs/CreateTeamAccessLinkRequest.md)
+ - [CreateTeamInviteRequest](docs/CreateTeamInviteRequest.md)
+ - [CreateTeamStaffInviteRequest](docs/CreateTeamStaffInviteRequest.md)
  - [CreateTempBasalRequest](docs/CreateTempBasalRequest.md)
  - [CreateTenantCreationInviteRequest](docs/CreateTenantCreationInviteRequest.md)
  - [CreateTenantRequest](docs/CreateTenantRequest.md)
@@ -985,6 +1109,47 @@ Class | Method | HTTP request | Description
  - [CreateTrackersFromLegacyRequest](docs/CreateTrackersFromLegacyRequest.md)
  - [CurrentBatteryStatus](docs/CurrentBatteryStatus.md)
  - [CurrentTherapyStateResponse](docs/CurrentTherapyStateResponse.md)
+ - [CustomReport](docs/CustomReport.md)
+ - [CustomReportBindingSlot](docs/CustomReportBindingSlot.md)
+ - [CustomReportCatalogue](docs/CustomReportCatalogue.md)
+ - [CustomReportChoice](docs/CustomReportChoice.md)
+ - [CustomReportCreateRequest](docs/CustomReportCreateRequest.md)
+ - [CustomReportDataset](docs/CustomReportDataset.md)
+ - [CustomReportDatasetMark](docs/CustomReportDatasetMark.md)
+ - [CustomReportDatasetPanelKind](docs/CustomReportDatasetPanelKind.md)
+ - [CustomReportField](docs/CustomReportField.md)
+ - [CustomReportFlagFact](docs/CustomReportFlagFact.md)
+ - [CustomReportLayerBindings](docs/CustomReportLayerBindings.md)
+ - [CustomReportMark](docs/CustomReportMark.md)
+ - [CustomReportMarkSlot](docs/CustomReportMarkSlot.md)
+ - [CustomReportOp](docs/CustomReportOp.md)
+ - [CustomReportOpMark](docs/CustomReportOpMark.md)
+ - [CustomReportPanelKind](docs/CustomReportPanelKind.md)
+ - [CustomReportRunRequest](docs/CustomReportRunRequest.md)
+ - [CustomReportRunResponse](docs/CustomReportRunResponse.md)
+ - [CustomReportSignalAvailability](docs/CustomReportSignalAvailability.md)
+ - [CustomReportSignalPresence](docs/CustomReportSignalPresence.md)
+ - [CustomReportSpecError](docs/CustomReportSpecError.md)
+ - [CustomReportSummary](docs/CustomReportSummary.md)
+ - [CustomReportTemplate](docs/CustomReportTemplate.md)
+ - [CustomReportUpdateRequest](docs/CustomReportUpdateRequest.md)
+ - [CustomReportValidateRequest](docs/CustomReportValidateRequest.md)
+ - [CustomReportValidateResponse](docs/CustomReportValidateResponse.md)
+ - [CustomReportWorkspace](docs/CustomReportWorkspace.md)
+ - [CustomReportWorkspaceAnchor](docs/CustomReportWorkspaceAnchor.md)
+ - [CustomReportWorkspaceCell](docs/CustomReportWorkspaceCell.md)
+ - [CustomReportWorkspaceDayGroupPreset](docs/CustomReportWorkspaceDayGroupPreset.md)
+ - [CustomReportWorkspaceDayKind](docs/CustomReportWorkspaceDayKind.md)
+ - [CustomReportWorkspaceEventShow](docs/CustomReportWorkspaceEventShow.md)
+ - [CustomReportWorkspaceEvents](docs/CustomReportWorkspaceEvents.md)
+ - [CustomReportWorkspaceFamily](docs/CustomReportWorkspaceFamily.md)
+ - [CustomReportWorkspaceLeaveOut](docs/CustomReportWorkspaceLeaveOut.md)
+ - [CustomReportWorkspaceMark](docs/CustomReportWorkspaceMark.md)
+ - [CustomReportWorkspaceOutcome](docs/CustomReportWorkspaceOutcome.md)
+ - [CustomReportWorkspaceRangePreset](docs/CustomReportWorkspaceRangePreset.md)
+ - [CustomReportWorkspaceSection](docs/CustomReportWorkspaceSection.md)
+ - [CustomReportWorkspaceSignal](docs/CustomReportWorkspaceSignal.md)
+ - [CustomReportWorkspaceSources](docs/CustomReportWorkspaceSources.md)
  - [CustomSoundReference](docs/CustomSoundReference.md)
  - [DailyBasalBolusRatioData](docs/DailyBasalBolusRatioData.md)
  - [DailyBasalBolusRatioResponse](docs/DailyBasalBolusRatioResponse.md)
@@ -1010,7 +1175,6 @@ Class | Method | HTTP request | Description
  - [DataSourceInfo](docs/DataSourceInfo.md)
  - [DataSufficiencyAssessment](docs/DataSufficiencyAssessment.md)
  - [DataSufficiencyRequest](docs/DataSufficiencyRequest.md)
- - [DataSufficiencyStatus](docs/DataSufficiencyStatus.md)
  - [DatabaseCapacityDto](docs/DatabaseCapacityDto.md)
  - [DayData](docs/DayData.md)
  - [DayOfWeek](docs/DayOfWeek.md)
@@ -1020,6 +1184,8 @@ Class | Method | HTTP request | Description
  - [DeduplicationJobStatus](docs/DeduplicationJobStatus.md)
  - [DeduplicationProgress](docs/DeduplicationProgress.md)
  - [DeduplicationResult](docs/DeduplicationResult.md)
+ - [DeleteConnectionRecordsRequest](docs/DeleteConnectionRecordsRequest.md)
+ - [DemoDataPresence](docs/DemoDataPresence.md)
  - [DetectionResult](docs/DetectionResult.md)
  - [DevConnectorSummaryDto](docs/DevConnectorSummaryDto.md)
  - [DevCreateTenantRequest](docs/DevCreateTenantRequest.md)
@@ -1077,6 +1243,8 @@ Class | Method | HTTP request | Description
  - [DndWindowResponse](docs/DndWindowResponse.md)
  - [EHbA1cPoint](docs/EHbA1cPoint.md)
  - [EHbA1cTimelineResponse](docs/EHbA1cTimelineResponse.md)
+ - [EditTeamAccessRequest](docs/EditTeamAccessRequest.md)
+ - [EmailConfirmedDto](docs/EmailConfirmedDto.md)
  - [EmergencyContactConfig](docs/EmergencyContactConfig.md)
  - [EndpointMetrics](docs/EndpointMetrics.md)
  - [EnterTherapySettingsRequest](docs/EnterTherapySettingsRequest.md)
@@ -1098,6 +1266,13 @@ Class | Method | HTTP request | Description
  - [ExtendedGlucoseAnalytics](docs/ExtendedGlucoseAnalytics.md)
  - [ExtendedGlucoseAnalyticsRequest](docs/ExtendedGlucoseAnalyticsRequest.md)
  - [ExtendedTimeInRangePercentages](docs/ExtendedTimeInRangePercentages.md)
+ - [ExternalNotificationAudience](docs/ExternalNotificationAudience.md)
+ - [ExternalNotificationDelivery](docs/ExternalNotificationDelivery.md)
+ - [ExternalNotificationLink](docs/ExternalNotificationLink.md)
+ - [ExternalNotificationRecipient](docs/ExternalNotificationRecipient.md)
+ - [ExternalNotificationRequest](docs/ExternalNotificationRequest.md)
+ - [ExternalNotificationSendResult](docs/ExternalNotificationSendResult.md)
+ - [ExternalNotificationWithdrawResult](docs/ExternalNotificationWithdrawResult.md)
  - [FactSnapshotPoint](docs/FactSnapshotPoint.md)
  - [FallbackUrlResponse](docs/FallbackUrlResponse.md)
  - [FeatureSettings](docs/FeatureSettings.md)
@@ -1105,6 +1280,7 @@ Class | Method | HTTP request | Description
  - [Food](docs/Food.md)
  - [FoodAttributionCount](docs/FoodAttributionCount.md)
  - [FoodTotals](docs/FoodTotals.md)
+ - [ForecastCurve](docs/ForecastCurve.md)
  - [ForwardedDiscrepancyDto](docs/ForwardedDiscrepancyDto.md)
  - [GRIZone](docs/GRIZone.md)
  - [GapAnalysis](docs/GapAnalysis.md)
@@ -1158,6 +1334,7 @@ Class | Method | HTTP request | Description
  - [HeartRate](docs/HeartRate.md)
  - [HeartRatePointDto](docs/HeartRatePointDto.md)
  - [HeartbeatRequest](docs/HeartbeatRequest.md)
+ - [HeldFact](docs/HeldFact.md)
  - [HistoryExcursionResponse](docs/HistoryExcursionResponse.md)
  - [HourlyBasalPercentileData](docs/HourlyBasalPercentileData.md)
  - [HourlyClockBasis](docs/HourlyClockBasis.md)
@@ -1246,8 +1423,19 @@ Class | Method | HTTP request | Description
  - [MarkFailedRequest](docs/MarkFailedRequest.md)
  - [MealEvent](docs/MealEvent.md)
  - [MealPeriod](docs/MealPeriod.md)
+ - [MemberHistoryActor](docs/MemberHistoryActor.md)
+ - [MemberHistoryActorKind](docs/MemberHistoryActorKind.md)
+ - [MemberHistoryEntry](docs/MemberHistoryEntry.md)
+ - [MemberHistoryKind](docs/MemberHistoryKind.md)
+ - [MemberHistoryLimit](docs/MemberHistoryLimit.md)
+ - [MemberHistoryPage](docs/MemberHistoryPage.md)
+ - [MemberHistoryPerson](docs/MemberHistoryPerson.md)
+ - [MemberHistoryTeam](docs/MemberHistoryTeam.md)
  - [MemberInviteInfo](docs/MemberInviteInfo.md)
  - [MemberInviteResult](docs/MemberInviteResult.md)
+ - [MemberReasonKind](docs/MemberReasonKind.md)
+ - [MembershipEndHow](docs/MembershipEndHow.md)
+ - [MembershipJoinHow](docs/MembershipJoinHow.md)
  - [MembershipRequestDto](docs/MembershipRequestDto.md)
  - [MembershipRequestSettingsDto](docs/MembershipRequestSettingsDto.md)
  - [MeterGlucose](docs/MeterGlucose.md)
@@ -1263,6 +1451,7 @@ Class | Method | HTTP request | Description
  - [MutationAuditDto](docs/MutationAuditDto.md)
  - [MyFitnessPalMatchingSettings](docs/MyFitnessPalMatchingSettings.md)
  - [MyPermissionsResponse](docs/MyPermissionsResponse.md)
+ - [MyTeamsResponse](docs/MyTeamsResponse.md)
  - [NetLoopCorrectionAggregate](docs/NetLoopCorrectionAggregate.md)
  - [NightDetectionResult](docs/NightDetectionResult.md)
  - [NightscoutDisplaySettings](docs/NightscoutDisplaySettings.md)
@@ -1287,7 +1476,13 @@ Class | Method | HTTP request | Description
  - [OidcProviderResponse](docs/OidcProviderResponse.md)
  - [OidcProviderTestResult](docs/OidcProviderTestResult.md)
  - [OidcProviderType](docs/OidcProviderType.md)
+ - [OuraImportPhase](docs/OuraImportPhase.md)
+ - [OuraImportState](docs/OuraImportState.md)
+ - [OuraImportStatus](docs/OuraImportStatus.md)
  - [OverallAverages](docs/OverallAverages.md)
+ - [OverviewAdmission](docs/OverviewAdmission.md)
+ - [PageViewCount](docs/PageViewCount.md)
+ - [PageViewRequest](docs/PageViewRequest.md)
  - [PaginatedResponseOfActivity](docs/PaginatedResponseOfActivity.md)
  - [PaginatedResponseOfApsSnapshot](docs/PaginatedResponseOfApsSnapshot.md)
  - [PaginatedResponseOfBGCheck](docs/PaginatedResponseOfBGCheck.md)
@@ -1297,6 +1492,7 @@ Class | Method | HTTP request | Description
  - [PaginatedResponseOfCalibration](docs/PaginatedResponseOfCalibration.md)
  - [PaginatedResponseOfCarbIntake](docs/PaginatedResponseOfCarbIntake.md)
  - [PaginatedResponseOfDeviceEvent](docs/PaginatedResponseOfDeviceEvent.md)
+ - [PaginatedResponseOfMemberHistoryEntry](docs/PaginatedResponseOfMemberHistoryEntry.md)
  - [PaginatedResponseOfMeterGlucose](docs/PaginatedResponseOfMeterGlucose.md)
  - [PaginatedResponseOfMutationAuditDto](docs/PaginatedResponseOfMutationAuditDto.md)
  - [PaginatedResponseOfNote](docs/PaginatedResponseOfNote.md)
@@ -1331,6 +1527,7 @@ Class | Method | HTTP request | Description
  - [PersonalRangeTimeInRange](docs/PersonalRangeTimeInRange.md)
  - [PlatformCredentials](docs/PlatformCredentials.md)
  - [PlatformPolicy](docs/PlatformPolicy.md)
+ - [PlatformPolicyUpdate](docs/PlatformPolicyUpdate.md)
  - [PlatformSettingsSummary](docs/PlatformSettingsSummary.md)
  - [PluginSettings](docs/PluginSettings.md)
  - [PredictionAccuracyRange](docs/PredictionAccuracyRange.md)
@@ -1385,11 +1582,18 @@ Class | Method | HTTP request | Description
  - [PunchCardResponse](docs/PunchCardResponse.md)
  - [QuickPickFood](docs/QuickPickFood.md)
  - [RailItemId](docs/RailItemId.md)
+ - [RawMmolReason](docs/RawMmolReason.md)
+ - [RawMmolSchedule](docs/RawMmolSchedule.md)
+ - [RawMmolScheduleEntry](docs/RawMmolScheduleEntry.md)
+ - [RawMmolScheduleKind](docs/RawMmolScheduleKind.md)
  - [ReadAccessAuditDto](docs/ReadAccessAuditDto.md)
  - [RealtimeAdmission](docs/RealtimeAdmission.md)
  - [RecordType](docs/RecordType.md)
  - [RecorrectRequest](docs/RecorrectRequest.md)
  - [RecorrectResult](docs/RecorrectResult.md)
+ - [RecoveryEmailPromptResponse](docs/RecoveryEmailPromptResponse.md)
+ - [RecoveryEmailResponse](docs/RecoveryEmailResponse.md)
+ - [RecoveryIssueRefusal](docs/RecoveryIssueRefusal.md)
  - [RedeemTenantCreationInviteRequest](docs/RedeemTenantCreationInviteRequest.md)
  - [ReferencingRulesResponse](docs/ReferencingRulesResponse.md)
  - [RegisterDeviceRequest](docs/RegisterDeviceRequest.md)
@@ -1433,16 +1637,21 @@ Class | Method | HTTP request | Description
  - [SetDisplayNameRequest](docs/SetDisplayNameRequest.md)
  - [SetGlucoseProcessingPreferenceRequest](docs/SetGlucoseProcessingPreferenceRequest.md)
  - [SetGlucoseProcessingSourceDefaultsRequest](docs/SetGlucoseProcessingSourceDefaultsRequest.md)
+ - [SetMemberAccessEndRequest](docs/SetMemberAccessEndRequest.md)
  - [SetMemberLimitTo24HoursRequest](docs/SetMemberLimitTo24HoursRequest.md)
  - [SetMemberPermissionsRequest](docs/SetMemberPermissionsRequest.md)
  - [SetMemberRolesRequest](docs/SetMemberRolesRequest.md)
  - [SetPatientRelationshipRequest](docs/SetPatientRelationshipRequest.md)
  - [SetPlatformAdminRequest](docs/SetPlatformAdminRequest.md)
  - [SetPublicDocsRequest](docs/SetPublicDocsRequest.md)
+ - [SetRecoveryEmailRequest](docs/SetRecoveryEmailRequest.md)
+ - [SetRecoveryEmailResponse](docs/SetRecoveryEmailResponse.md)
  - [SetSetupHubItemStateRequest](docs/SetSetupHubItemStateRequest.md)
  - [SetShareFullHistoryRequest](docs/SetShareFullHistoryRequest.md)
  - [SetShareScopesRequest](docs/SetShareScopesRequest.md)
  - [SetTakesNoInsulinRequest](docs/SetTakesNoInsulinRequest.md)
+ - [SetTeamStaffReachRequest](docs/SetTeamStaffReachRequest.md)
+ - [SetTeamStaffRuleRequest](docs/SetTeamStaffRuleRequest.md)
  - [SetUnitsAndTimezoneRequest](docs/SetUnitsAndTimezoneRequest.md)
  - [SetUrgentLowRecipientRequest](docs/SetUrgentLowRecipientRequest.md)
  - [SettingsEvidenceBlock](docs/SettingsEvidenceBlock.md)
@@ -1500,6 +1709,7 @@ Class | Method | HTTP request | Description
  - [SlugValidationResult](docs/SlugValidationResult.md)
  - [SnoozeRequest](docs/SnoozeRequest.md)
  - [SourceHandle](docs/SourceHandle.md)
+ - [StaffGroup](docs/StaffGroup.md)
  - [StartMigrationRequest](docs/StartMigrationRequest.md)
  - [StartTrackerInstanceRequest](docs/StartTrackerInstanceRequest.md)
  - [StarterAlertKind](docs/StarterAlertKind.md)
@@ -1535,6 +1745,33 @@ Class | Method | HTTP request | Description
  - [TargetRangeEntry](docs/TargetRangeEntry.md)
  - [TargetRangeSchedule](docs/TargetRangeSchedule.md)
  - [TargetStatus](docs/TargetStatus.md)
+ - [TeamAccessGiven](docs/TeamAccessGiven.md)
+ - [TeamAccessLinkCreated](docs/TeamAccessLinkCreated.md)
+ - [TeamAccessLinkDetails](docs/TeamAccessLinkDetails.md)
+ - [TeamAccessLinkSummary](docs/TeamAccessLinkSummary.md)
+ - [TeamAccessRoleOption](docs/TeamAccessRoleOption.md)
+ - [TeamAccessSiteOption](docs/TeamAccessSiteOption.md)
+ - [TeamAccessSuggestion](docs/TeamAccessSuggestion.md)
+ - [TeamDetail](docs/TeamDetail.md)
+ - [TeamGroup](docs/TeamGroup.md)
+ - [TeamGroupCreated](docs/TeamGroupCreated.md)
+ - [TeamGroupPerson](docs/TeamGroupPerson.md)
+ - [TeamGroupStaff](docs/TeamGroupStaff.md)
+ - [TeamInviteAccepted](docs/TeamInviteAccepted.md)
+ - [TeamInviteCreated](docs/TeamInviteCreated.md)
+ - [TeamInviteDetails](docs/TeamInviteDetails.md)
+ - [TeamManager](docs/TeamManager.md)
+ - [TeamManagerInvite](docs/TeamManagerInvite.md)
+ - [TeamNameRequest](docs/TeamNameRequest.md)
+ - [TeamSiteAccess](docs/TeamSiteAccess.md)
+ - [TeamStaffInviteCreated](docs/TeamStaffInviteCreated.md)
+ - [TeamStaffInviteDetails](docs/TeamStaffInviteDetails.md)
+ - [TeamStaffInviteSummary](docs/TeamStaffInviteSummary.md)
+ - [TeamStaffMember](docs/TeamStaffMember.md)
+ - [TeamStaffNarrowing](docs/TeamStaffNarrowing.md)
+ - [TeamStaffSelf](docs/TeamStaffSelf.md)
+ - [TeamSuggestableRole](docs/TeamSuggestableRole.md)
+ - [TeamSummary](docs/TeamSummary.md)
  - [TempBasal](docs/TempBasal.md)
  - [TempBasalInfo](docs/TempBasalInfo.md)
  - [TempBasalOrigin](docs/TempBasalOrigin.md)
@@ -1556,19 +1793,39 @@ Class | Method | HTTP request | Description
  - [TenantEntityDto](docs/TenantEntityDto.md)
  - [TenantMemberDto](docs/TenantMemberDto.md)
  - [TenantMemberEntityDto](docs/TenantMemberEntityDto.md)
+ - [TenantMemberReasonDto](docs/TenantMemberReasonDto.md)
  - [TenantMemberRoleDto](docs/TenantMemberRoleDto.md)
  - [TenantMemberRoleEntityDto](docs/TenantMemberRoleEntityDto.md)
+ - [TenantOverviewAttention](docs/TenantOverviewAttention.md)
+ - [TenantOverviewAttentionKind](docs/TenantOverviewAttentionKind.md)
+ - [TenantOverviewDevices](docs/TenantOverviewDevices.md)
  - [TenantOverviewItem](docs/TenantOverviewItem.md)
+ - [TenantOverviewPoint](docs/TenantOverviewPoint.md)
  - [TenantOverviewReading](docs/TenantOverviewReading.md)
  - [TenantOverviewResponse](docs/TenantOverviewResponse.md)
+ - [TenantOverviewTherapy](docs/TenantOverviewTherapy.md)
  - [TenantOverviewThresholds](docs/TenantOverviewThresholds.md)
+ - [TenantPersonDetail](docs/TenantPersonDetail.md)
+ - [TenantPersonEntry](docs/TenantPersonEntry.md)
+ - [TenantPersonEntryKind](docs/TenantPersonEntryKind.md)
+ - [TenantReviewPerson](docs/TenantReviewPerson.md)
+ - [TenantReviewResponse](docs/TenantReviewResponse.md)
+ - [TenantReviewStatistics](docs/TenantReviewStatistics.md)
+ - [TenantReviewUnavailable](docs/TenantReviewUnavailable.md)
  - [TenantRoleDto](docs/TenantRoleDto.md)
  - [TenantRoleEntityDto](docs/TenantRoleEntityDto.md)
  - [TenantSettingsDto](docs/TenantSettingsDto.md)
  - [TenantSnapshotDto](docs/TenantSnapshotDto.md)
  - [TenantStoreSizeDto](docs/TenantStoreSizeDto.md)
  - [TenantSubdomainDto](docs/TenantSubdomainDto.md)
+ - [TenantTeamAccess](docs/TenantTeamAccess.md)
+ - [TenantTeamAccessRole](docs/TenantTeamAccessRole.md)
+ - [TenantTeamStaff](docs/TenantTeamStaff.md)
+ - [TenantTeamStaffBlock](docs/TenantTeamStaffBlock.md)
+ - [TenantUsage](docs/TenantUsage.md)
+ - [TenantUsageSummary](docs/TenantUsageSummary.md)
  - [TestFireDryRunRequest](docs/TestFireDryRunRequest.md)
+ - [TestFireResponse](docs/TestFireResponse.md)
  - [TestMigrationConnectionRequest](docs/TestMigrationConnectionRequest.md)
  - [TestMigrationConnectionResult](docs/TestMigrationConnectionResult.md)
  - [TestProviderRequest](docs/TestProviderRequest.md)
@@ -1599,6 +1856,7 @@ Class | Method | HTTP request | Description
  - [TrackerOfferState](docs/TrackerOfferState.md)
  - [TrackerPillsSettings](docs/TrackerPillsSettings.md)
  - [TrackerPresetDto](docs/TrackerPresetDto.md)
+ - [TrackerTemplateDto](docs/TrackerTemplateDto.md)
  - [TrackerThresholdTimeDto](docs/TrackerThresholdTimeDto.md)
  - [TransitionStatusDto](docs/TransitionStatusDto.md)
  - [TranslationCatalogSourceResponse](docs/TranslationCatalogSourceResponse.md)
@@ -1608,6 +1866,7 @@ Class | Method | HTTP request | Description
  - [TranslationDraftSubmitResult](docs/TranslationDraftSubmitResult.md)
  - [TranslationEntryDto](docs/TranslationEntryDto.md)
  - [TranslationUnmatchedEntry](docs/TranslationUnmatchedEntry.md)
+ - [TransmitterStatus](docs/TransmitterStatus.md)
  - [Treatment](docs/Treatment.md)
  - [TreatmentFood](docs/TreatmentFood.md)
  - [TreatmentFoodBreakdown](docs/TreatmentFoodBreakdown.md)
@@ -1634,6 +1893,8 @@ Class | Method | HTTP request | Description
  - [UpdateOidcProviderRequest](docs/UpdateOidcProviderRequest.md)
  - [UpdateRoleRequest](docs/UpdateRoleRequest.md)
  - [UpdateStateSpanRequest](docs/UpdateStateSpanRequest.md)
+ - [UpdateTeamStaffRequest](docs/UpdateTeamStaffRequest.md)
+ - [UpdateTempBasalRequest](docs/UpdateTempBasalRequest.md)
  - [UpdateTenantAlertSettingsRequest](docs/UpdateTenantAlertSettingsRequest.md)
  - [UpdateTenantRequest](docs/UpdateTenantRequest.md)
  - [UpdateTrackerDefinitionRequest](docs/UpdateTrackerDefinitionRequest.md)
@@ -1664,6 +1925,7 @@ Class | Method | HTTP request | Description
  - [UserDisplayPreferences](docs/UserDisplayPreferences.md)
  - [UserPreferencesResponse](docs/UserPreferencesResponse.md)
  - [V4AlarmState](docs/V4AlarmState.md)
+ - [V4BasalInjectionStatus](docs/V4BasalInjectionStatus.md)
  - [V4GlucoseReading](docs/V4GlucoseReading.md)
  - [V4Predictions](docs/V4Predictions.md)
  - [V4SummaryResponse](docs/V4SummaryResponse.md)
@@ -1697,7 +1959,8 @@ Authentication schemes defined for the API:
 - **Authorization URL**: /api/oauth/authorize
 - **Scopes**: 
  - *****: Full access (read, write, delete)
- - **health.read**: Read all health data (glucose, treatments, devices, therapy settings)
+ - **health.read**: Read all health data (glucose, treatments, devices, therapy settings, heart rate, step counts, sleep, food)
+ - **health.readwrite**: Read and write all health data
  - **glucose.read**: Read glucose data
  - **glucose.readwrite**: Read and write glucose data
  - **treatments.read**: Read treatments
@@ -1706,12 +1969,25 @@ Authentication schemes defined for the API:
  - **devices.readwrite**: Read and write device status data
  - **therapy.read**: Read therapy settings
  - **therapy.readwrite**: Read and write therapy settings
+ - **heartrate.read**: Read heart rate data
+ - **heartrate.readwrite**: Read and write heart rate data
+ - **stepcount.read**: Read step counts
+ - **stepcount.readwrite**: Read and write step counts
+ - **sleep.read**: Read sleep sessions
+ - **sleep.readwrite**: Read and write sleep sessions
+ - **food.read**: Read food records
+ - **food.readwrite**: Read and write food records
+ - **connectors.read**: View which data sources are connected and whether they are syncing
+ - **connectors.readwrite**: Connect, change and remove data sources. Data from a connected source is added to your record
  - **alerts.read**: Read alert configuration
  - **alerts.readwrite**: Read and write alert configuration
  - **alerts.acknowledge**: Silence an alarm for everyone for a time
  - **reports.read**: Read reports
  - **identity.read**: Read identity information
  - **sharing.readwrite**: Manage sharing settings
+ - **device.notify**: Send alert notifications to a registered client device
+ - **device.actuate**: Start an alert action on a registered client device
+ - **notifications.send**: Put an informational notice in the notification tray of the member who granted it (or of the owners or members, when an owner or an administrator granted it)
 
 <a id="bearer"></a>
 ### bearer

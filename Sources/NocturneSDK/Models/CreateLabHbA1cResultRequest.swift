@@ -16,7 +16,7 @@ public struct CreateLabHbA1cResultRequest: Sendable, Codable, Hashable {
     public var valuePercent: Double?
     public var value: Double?
     public var unit: String?
-    /** Optional free-text note (e.g. lab name), at most MaxNoteLength characters. */
+    /** Optional free-text note (e.g. lab name), at most Note characters. */
     public var note: String?
 
     public init(measuredAt: Date? = nil, valuePercent: Double? = nil, value: Double? = nil, unit: String? = nil, note: String? = nil) {

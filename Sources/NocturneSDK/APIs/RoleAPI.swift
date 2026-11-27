@@ -66,7 +66,7 @@ open class RoleAPI {
     /**
      Delete role
      - DELETE /api/v4/roles/{id}
-     - Delete a role.
+     - Delete a role. Refused while a team's access gives it (400, role_held_by_team).
      - Bearer Token:
        - type: http
        - name: bearer
@@ -154,7 +154,7 @@ open class RoleAPI {
     /**
      Update role
      - PUT /api/v4/roles/{id}
-     - Update a role.
+     - Update a role. A role a team's access gives cannot be given a permission that runs the site (409, role_held_by_team), and only an owner may add a permission to it (409, role_held_by_team_owner_only).
      - Bearer Token:
        - type: http
        - name: bearer

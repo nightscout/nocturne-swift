@@ -10,13 +10,17 @@ import Foundation
 public struct MarkFailedRequest: Sendable, Codable, Hashable {
 
     public var error: String?
+    /** The message the platform failed after accepting it; see MarkSentMessageFailedAsync. */
+    public var platformMessageId: String?
 
-    public init(error: String? = nil) {
+    public init(error: String? = nil, platformMessageId: String? = nil) {
         self.error = error
+        self.platformMessageId = platformMessageId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case error
+        case platformMessageId
     }
 
     // Encodable protocol methods
@@ -24,6 +28,7 @@ public struct MarkFailedRequest: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(error, forKey: .error)
+        try container.encodeIfPresent(platformMessageId, forKey: .platformMessageId)
     }
 }
 

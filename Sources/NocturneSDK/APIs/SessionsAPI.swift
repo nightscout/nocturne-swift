@@ -109,7 +109,7 @@ open class SessionsAPI {
     /**
      Revoke others
      - POST /api/v4/account/sessions/revoke-others
-     - Revoke every session except the current one (log out everywhere else). The demo's shared visitor cannot call it (403).
+     - Revoke every session except the current one (log out everywhere else). Every trusted device except the current one stops being trusted. The demo's shared visitor cannot call it (403).
      - Bearer Token:
        - type: http
        - name: bearer

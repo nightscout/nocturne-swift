@@ -10,6 +10,49 @@ import Foundation
 open class AlertReplayAPI {
 
     /**
+     Find firings
+     
+     - parameter alertFiringSearchRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AlertFiringSearchResult
+     */
+    open class func alertReplayFindFirings(alertFiringSearchRequest: AlertFiringSearchRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> AlertFiringSearchResult {
+        return try await alertReplayFindFiringsWithRequestBuilder(alertFiringSearchRequest: alertFiringSearchRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Find firings
+     - POST /api/v4/alerts/replay/dry-run/firings
+     - The times an unsaved rule would have fired over the recent past, newest first. Answers \"when would this alert last have gone off?\" before the rule is saved.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter alertFiringSearchRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AlertFiringSearchResult> 
+     */
+    open class func alertReplayFindFiringsWithRequestBuilder(alertFiringSearchRequest: AlertFiringSearchRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<AlertFiringSearchResult> {
+        let localVariablePath = "/api/v4/alerts/replay/dry-run/firings"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: alertFiringSearchRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AlertFiringSearchResult>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Replay
      
      - parameter alertReplayRequest: (body)  

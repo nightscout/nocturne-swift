@@ -233,7 +233,7 @@ open class MigrationAPI {
     /**
      Start from connector
      - POST /api/v4/migration/start-from-connector/{connectorName}
-     - Start a migration using saved connector credentials (e.g., after Nightscout connector setup).
+     - Start a migration using saved connector credentials (e.g., after Nightscout connector setup), over the history the connector is set to import.
      - Bearer Token:
        - type: http
        - name: bearer

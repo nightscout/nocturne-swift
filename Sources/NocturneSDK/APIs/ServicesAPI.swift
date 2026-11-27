@@ -10,6 +10,49 @@ import Foundation
 open class ServicesAPI {
 
     /**
+     Delete connection records
+     
+     - parameter deleteConnectionRecordsRequest: (body) Credentials of one connection, and whether they may send the records again. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: DataSourceDeleteResult
+     */
+    open class func servicesDeleteConnectionRecords(deleteConnectionRecordsRequest: DeleteConnectionRecordsRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DataSourceDeleteResult {
+        return try await servicesDeleteConnectionRecordsWithRequestBuilder(deleteConnectionRecordsRequest: deleteConnectionRecordsRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Delete connection records
+     - POST /api/v4/services/connections/delete-records
+     - Delete every record a connection's credentials wrote, whatever device or data source it names. WARNING: This is a destructive operation that cannot be undone.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter deleteConnectionRecordsRequest: (body) Credentials of one connection, and whether they may send the records again. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<DataSourceDeleteResult> 
+     */
+    open class func servicesDeleteConnectionRecordsWithRequestBuilder(deleteConnectionRecordsRequest: DeleteConnectionRecordsRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DataSourceDeleteResult> {
+        let localVariablePath = "/api/v4/services/connections/delete-records"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: deleteConnectionRecordsRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DataSourceDeleteResult>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Delete connector data
      
      - parameter id: (path) Connector ID (e.g., \&quot;dexcom\&quot;) 
@@ -276,6 +319,47 @@ open class ServicesAPI {
     }
 
     /**
+     Get connections
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ConnectionsOverview
+     */
+    open class func servicesGetConnections(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ConnectionsOverview {
+        return try await servicesGetConnectionsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get connections
+     - GET /api/v4/services/connections
+     - List the tenant's connections: every authorized app, API token and configured connector, with the records each wrote in the last 30 days, and the records none of them wrote.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ConnectionsOverview> 
+     */
+    open class func servicesGetConnectionsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ConnectionsOverview> {
+        let localVariablePath = "/api/v4/services/connections"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ConnectionsOverview>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get connector capabilities
      
      - parameter id: (path) The connector ID (e.g., \&quot;dexcom\&quot;, \&quot;libre\&quot;) 
@@ -289,7 +373,7 @@ open class ServicesAPI {
     /**
      Get connector capabilities
      - GET /api/v4/services/connectors/{id}/capabilities
-     - Get capabilities for a specific connector.
+     - Get capabilities for a specific connector, and when an API secret the caller saves on it stops.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -455,6 +539,47 @@ open class ServicesAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<DataSourceInfo>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Get demo data presence
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: DemoDataPresence
+     */
+    open class func servicesGetDemoDataPresence(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DemoDataPresence {
+        return try await servicesGetDemoDataPresenceWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get demo data presence
+     - GET /api/v4/services/data-sources/demo
+     - Whether the tenant holds demo data, which DeleteDemoData would delete.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<DemoDataPresence> 
+     */
+    open class func servicesGetDemoDataPresenceWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DemoDataPresence> {
+        let localVariablePath = "/api/v4/services/data-sources/demo"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DemoDataPresence>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

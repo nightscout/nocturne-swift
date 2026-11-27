@@ -14,14 +14,17 @@ public struct StarterAlertRule: Sendable, Codable, Hashable {
     public var ruleId: String?
     /** Whether the rule is on; before the rules are saved, whether it starts on. */
     public var isEnabled: Bool?
-    /** In GlucoseUnits; null for NoReadings. */
+    /** In GlucoseUnits; null for NoReadings and when SetInRuleEditor. */
     public var threshold: Double?
+    /** The rule editor made the saved rule into more than a glucose threshold with a number, such as a limit read from a target or a condition held for a time. The setup step has no level to offer for it, a level sent for it is ignored, and a save leaves its conditions and resolve condition as they are. */
+    public var setInRuleEditor: Bool?
 
-    public init(kind: StarterAlertKind? = nil, ruleId: String? = nil, isEnabled: Bool? = nil, threshold: Double? = nil) {
+    public init(kind: StarterAlertKind? = nil, ruleId: String? = nil, isEnabled: Bool? = nil, threshold: Double? = nil, setInRuleEditor: Bool? = nil) {
         self.kind = kind
         self.ruleId = ruleId
         self.isEnabled = isEnabled
         self.threshold = threshold
+        self.setInRuleEditor = setInRuleEditor
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -29,6 +32,7 @@ public struct StarterAlertRule: Sendable, Codable, Hashable {
         case ruleId
         case isEnabled
         case threshold
+        case setInRuleEditor
     }
 
     // Encodable protocol methods
@@ -39,6 +43,7 @@ public struct StarterAlertRule: Sendable, Codable, Hashable {
         try container.encodeIfPresent(ruleId, forKey: .ruleId)
         try container.encodeIfPresent(isEnabled, forKey: .isEnabled)
         try container.encodeIfPresent(threshold, forKey: .threshold)
+        try container.encodeIfPresent(setInRuleEditor, forKey: .setInRuleEditor)
     }
 }
 

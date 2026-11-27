@@ -20,8 +20,15 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
     public var lastUsedAt: Date?
     public var sysCreatedAt: Date?
     public var isPlatformAdmin: Bool?
+    public var accessEndsAt: Date?
+    public var hasEnded: Bool?
+    public var hasConfirmedRecoveryEmail: Bool?
+    public var hasDirect: Bool?
+    public var reasons: [TenantMemberReasonDto]?
+    public var directLiftsTeamLimit: Bool?
+    public var outlastsCaller: Bool?
 
-    public init(id: String? = nil, subjectId: String? = nil, name: String? = nil, isSystemSubject: Bool? = nil, roles: [TenantMemberRoleDto]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, lastUsedAt: Date? = nil, sysCreatedAt: Date? = nil, isPlatformAdmin: Bool? = nil) {
+    public init(id: String? = nil, subjectId: String? = nil, name: String? = nil, isSystemSubject: Bool? = nil, roles: [TenantMemberRoleDto]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, lastUsedAt: Date? = nil, sysCreatedAt: Date? = nil, isPlatformAdmin: Bool? = nil, accessEndsAt: Date? = nil, hasEnded: Bool? = nil, hasConfirmedRecoveryEmail: Bool? = nil, hasDirect: Bool? = nil, reasons: [TenantMemberReasonDto]? = nil, directLiftsTeamLimit: Bool? = nil, outlastsCaller: Bool? = nil) {
         self.id = id
         self.subjectId = subjectId
         self.name = name
@@ -33,6 +40,13 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         self.lastUsedAt = lastUsedAt
         self.sysCreatedAt = sysCreatedAt
         self.isPlatformAdmin = isPlatformAdmin
+        self.accessEndsAt = accessEndsAt
+        self.hasEnded = hasEnded
+        self.hasConfirmedRecoveryEmail = hasConfirmedRecoveryEmail
+        self.hasDirect = hasDirect
+        self.reasons = reasons
+        self.directLiftsTeamLimit = directLiftsTeamLimit
+        self.outlastsCaller = outlastsCaller
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -47,6 +61,13 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         case lastUsedAt
         case sysCreatedAt
         case isPlatformAdmin
+        case accessEndsAt
+        case hasEnded
+        case hasConfirmedRecoveryEmail
+        case hasDirect
+        case reasons
+        case directLiftsTeamLimit
+        case outlastsCaller
     }
 
     // Encodable protocol methods
@@ -64,6 +85,13 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(lastUsedAt, forKey: .lastUsedAt)
         try container.encodeIfPresent(sysCreatedAt, forKey: .sysCreatedAt)
         try container.encodeIfPresent(isPlatformAdmin, forKey: .isPlatformAdmin)
+        try container.encodeIfPresent(accessEndsAt, forKey: .accessEndsAt)
+        try container.encodeIfPresent(hasEnded, forKey: .hasEnded)
+        try container.encodeIfPresent(hasConfirmedRecoveryEmail, forKey: .hasConfirmedRecoveryEmail)
+        try container.encodeIfPresent(hasDirect, forKey: .hasDirect)
+        try container.encodeIfPresent(reasons, forKey: .reasons)
+        try container.encodeIfPresent(directLiftsTeamLimit, forKey: .directLiftsTeamLimit)
+        try container.encodeIfPresent(outlastsCaller, forKey: .outlastsCaller)
     }
 }
 

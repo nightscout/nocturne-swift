@@ -11,7 +11,6 @@ import Foundation
 public enum TimeZoneUnavailableReason: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case notConfigured = "NotConfigured"
     case unrecognised = "Unrecognised"
-    case share = "Share"
     case lookupFailed = "LookupFailed"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

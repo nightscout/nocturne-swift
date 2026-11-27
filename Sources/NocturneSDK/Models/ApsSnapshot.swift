@@ -41,6 +41,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
     public var enactedBolusVolume: Double?
     public var suggestedJson: String?
     public var enactedJson: String?
+    public var reason: String?
     public var predictedDefaultJson: String?
     public var predictedIobJson: String?
     public var predictedZtJson: String?
@@ -49,9 +50,10 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
     public var predictedStartTimestamp: Date?
     public var predictedStartMills: Int64?
     public var loopJson: String?
+    public var overrideJson: String?
     public var aidVersion: String?
 
-    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, deviceId: String? = nil, patientDeviceId: String? = nil, syncIdentifier: String? = nil, aidAlgorithm: AidAlgorithm? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, closedLoop: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, predictedStartMills: Int64? = nil, loopJson: String? = nil, aidVersion: String? = nil) {
+    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, deviceId: String? = nil, patientDeviceId: String? = nil, syncIdentifier: String? = nil, aidAlgorithm: AidAlgorithm? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, closedLoop: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, reason: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, predictedStartMills: Int64? = nil, loopJson: String? = nil, overrideJson: String? = nil, aidVersion: String? = nil) {
         self.id = id
         self.timestamp = timestamp
         self.mills = mills
@@ -84,6 +86,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         self.enactedBolusVolume = enactedBolusVolume
         self.suggestedJson = suggestedJson
         self.enactedJson = enactedJson
+        self.reason = reason
         self.predictedDefaultJson = predictedDefaultJson
         self.predictedIobJson = predictedIobJson
         self.predictedZtJson = predictedZtJson
@@ -92,6 +95,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         self.predictedStartTimestamp = predictedStartTimestamp
         self.predictedStartMills = predictedStartMills
         self.loopJson = loopJson
+        self.overrideJson = overrideJson
         self.aidVersion = aidVersion
     }
 
@@ -128,6 +132,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         case enactedBolusVolume
         case suggestedJson
         case enactedJson
+        case reason
         case predictedDefaultJson
         case predictedIobJson
         case predictedZtJson
@@ -136,6 +141,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         case predictedStartTimestamp
         case predictedStartMills
         case loopJson
+        case overrideJson
         case aidVersion
     }
 
@@ -175,6 +181,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         try container.encodeIfPresent(enactedBolusVolume, forKey: .enactedBolusVolume)
         try container.encodeIfPresent(suggestedJson, forKey: .suggestedJson)
         try container.encodeIfPresent(enactedJson, forKey: .enactedJson)
+        try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(predictedDefaultJson, forKey: .predictedDefaultJson)
         try container.encodeIfPresent(predictedIobJson, forKey: .predictedIobJson)
         try container.encodeIfPresent(predictedZtJson, forKey: .predictedZtJson)
@@ -183,6 +190,7 @@ public struct ApsSnapshot: Sendable, Codable, Hashable {
         try container.encodeIfPresent(predictedStartTimestamp, forKey: .predictedStartTimestamp)
         try container.encodeIfPresent(predictedStartMills, forKey: .predictedStartMills)
         try container.encodeIfPresent(loopJson, forKey: .loopJson)
+        try container.encodeIfPresent(overrideJson, forKey: .overrideJson)
         try container.encodeIfPresent(aidVersion, forKey: .aidVersion)
     }
 }

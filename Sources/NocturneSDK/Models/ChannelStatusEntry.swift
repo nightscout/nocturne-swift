@@ -19,14 +19,16 @@ public struct ChannelStatusEntry: Sendable, Codable, Hashable {
     public var requiresDestination: Bool?
     /** Whether this channel's destination comes from the caller's linked chat identity. */
     public var requiresLink: Bool?
+    public var deliversWhileClosed: Bool?
 
-    public init(channelType: ChannelType? = nil, status: ChannelStatus? = nil, reason: ChannelUnavailableReason? = nil, offered: Bool? = nil, requiresDestination: Bool? = nil, requiresLink: Bool? = nil) {
+    public init(channelType: ChannelType? = nil, status: ChannelStatus? = nil, reason: ChannelUnavailableReason? = nil, offered: Bool? = nil, requiresDestination: Bool? = nil, requiresLink: Bool? = nil, deliversWhileClosed: Bool? = nil) {
         self.channelType = channelType
         self.status = status
         self.reason = reason
         self.offered = offered
         self.requiresDestination = requiresDestination
         self.requiresLink = requiresLink
+        self.deliversWhileClosed = deliversWhileClosed
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -36,6 +38,7 @@ public struct ChannelStatusEntry: Sendable, Codable, Hashable {
         case offered
         case requiresDestination
         case requiresLink
+        case deliversWhileClosed
     }
 
     // Encodable protocol methods
@@ -48,6 +51,7 @@ public struct ChannelStatusEntry: Sendable, Codable, Hashable {
         try container.encodeIfPresent(offered, forKey: .offered)
         try container.encodeIfPresent(requiresDestination, forKey: .requiresDestination)
         try container.encodeIfPresent(requiresLink, forKey: .requiresLink)
+        try container.encodeIfPresent(deliversWhileClosed, forKey: .deliversWhileClosed)
     }
 }
 

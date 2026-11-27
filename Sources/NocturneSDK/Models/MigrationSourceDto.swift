@@ -13,7 +13,7 @@ public struct MigrationSourceDto: Sendable, Codable, Hashable {
     /** Unique identifier for this source */
     public var id: String?
     public var mode: MigrationMode?
-    /** Nightscout URL (for API mode) */
+    /** The Nightscout URL in its NightscoutAddress.Shown form (for API mode) */
     public var nightscoutUrl: String?
     /** MongoDB database name (for MongoDB mode) */
     public var mongoDatabaseName: String?

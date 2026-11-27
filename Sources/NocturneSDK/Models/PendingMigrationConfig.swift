@@ -13,7 +13,7 @@ public struct PendingMigrationConfig: Sendable, Codable, Hashable {
     /** Whether there is a pending migration configuration in env vars */
     public var hasPendingConfig: Bool?
     public var mode: MigrationMode?
-    /** Nightscout URL from MIGRATION_NS_URL env var */
+    /** MIGRATION_NS_URL in its NightscoutAddress.Shown form, never the URL itself: its path or query can be the credential. An API-mode request that sends no URL reads the configured one (ResolveNightscoutUrl). */
     public var nightscoutUrl: String?
     /** Whether MIGRATION_NS_API_SECRET is set (never returns the actual secret) */
     public var hasApiSecret: Bool?

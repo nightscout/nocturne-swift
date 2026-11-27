@@ -18,9 +18,16 @@ public struct TenantRoleDto: Sendable, Codable, Hashable {
     public var memberCount: Int?
     public var sysCreatedAt: Date?
     public var canGrant: Bool?
+    public var outlastsCaller: Bool?
+    public var inviteOutlastsCaller: Bool?
     public var accessLevel: RoleAccessLevel?
+    public var heldByTeam: Bool?
+    public var onlyOwnersMayWiden: Bool?
+    public var teamRefusedPermissions: [String]?
+    public var coveredPermissions: [String]?
+    public var canGiveToTeam: Bool?
 
-    public init(id: String? = nil, name: String? = nil, slug: String? = nil, description: String? = nil, permissions: [String]? = nil, isSystem: Bool? = nil, memberCount: Int? = nil, sysCreatedAt: Date? = nil, canGrant: Bool? = nil, accessLevel: RoleAccessLevel? = nil) {
+    public init(id: String? = nil, name: String? = nil, slug: String? = nil, description: String? = nil, permissions: [String]? = nil, isSystem: Bool? = nil, memberCount: Int? = nil, sysCreatedAt: Date? = nil, canGrant: Bool? = nil, outlastsCaller: Bool? = nil, inviteOutlastsCaller: Bool? = nil, accessLevel: RoleAccessLevel? = nil, heldByTeam: Bool? = nil, onlyOwnersMayWiden: Bool? = nil, teamRefusedPermissions: [String]? = nil, coveredPermissions: [String]? = nil, canGiveToTeam: Bool? = nil) {
         self.id = id
         self.name = name
         self.slug = slug
@@ -30,7 +37,14 @@ public struct TenantRoleDto: Sendable, Codable, Hashable {
         self.memberCount = memberCount
         self.sysCreatedAt = sysCreatedAt
         self.canGrant = canGrant
+        self.outlastsCaller = outlastsCaller
+        self.inviteOutlastsCaller = inviteOutlastsCaller
         self.accessLevel = accessLevel
+        self.heldByTeam = heldByTeam
+        self.onlyOwnersMayWiden = onlyOwnersMayWiden
+        self.teamRefusedPermissions = teamRefusedPermissions
+        self.coveredPermissions = coveredPermissions
+        self.canGiveToTeam = canGiveToTeam
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,7 +57,14 @@ public struct TenantRoleDto: Sendable, Codable, Hashable {
         case memberCount
         case sysCreatedAt
         case canGrant
+        case outlastsCaller
+        case inviteOutlastsCaller
         case accessLevel
+        case heldByTeam
+        case onlyOwnersMayWiden
+        case teamRefusedPermissions
+        case coveredPermissions
+        case canGiveToTeam
     }
 
     // Encodable protocol methods
@@ -59,7 +80,14 @@ public struct TenantRoleDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(memberCount, forKey: .memberCount)
         try container.encodeIfPresent(sysCreatedAt, forKey: .sysCreatedAt)
         try container.encodeIfPresent(canGrant, forKey: .canGrant)
+        try container.encodeIfPresent(outlastsCaller, forKey: .outlastsCaller)
+        try container.encodeIfPresent(inviteOutlastsCaller, forKey: .inviteOutlastsCaller)
         try container.encodeIfPresent(accessLevel, forKey: .accessLevel)
+        try container.encodeIfPresent(heldByTeam, forKey: .heldByTeam)
+        try container.encodeIfPresent(onlyOwnersMayWiden, forKey: .onlyOwnersMayWiden)
+        try container.encodeIfPresent(teamRefusedPermissions, forKey: .teamRefusedPermissions)
+        try container.encodeIfPresent(coveredPermissions, forKey: .coveredPermissions)
+        try container.encodeIfPresent(canGiveToTeam, forKey: .canGiveToTeam)
     }
 }
 

@@ -18,8 +18,14 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
     public var thresholds: TenantOverviewThresholds?
     public var activeAlertCount: Int?
     public var highestActiveSeverity: AlertRuleSeverity?
+    public var recentReadings: [TenantOverviewPoint]?
+    public var therapy: TenantOverviewTherapy?
+    public var devices: TenantOverviewDevices?
+    public var trackers: [V4TrackerStatus]?
+    public var attention: [TenantOverviewAttention]?
+    public var firstGroupId: String?
 
-    public init(tenantId: String? = nil, slug: String? = nil, displayName: String? = nil, lastReadingAt: Date? = nil, latest: TenantOverviewReading? = nil, status: GlucoseStatus? = nil, thresholds: TenantOverviewThresholds? = nil, activeAlertCount: Int? = nil, highestActiveSeverity: AlertRuleSeverity? = nil) {
+    public init(tenantId: String? = nil, slug: String? = nil, displayName: String? = nil, lastReadingAt: Date? = nil, latest: TenantOverviewReading? = nil, status: GlucoseStatus? = nil, thresholds: TenantOverviewThresholds? = nil, activeAlertCount: Int? = nil, highestActiveSeverity: AlertRuleSeverity? = nil, recentReadings: [TenantOverviewPoint]? = nil, therapy: TenantOverviewTherapy? = nil, devices: TenantOverviewDevices? = nil, trackers: [V4TrackerStatus]? = nil, attention: [TenantOverviewAttention]? = nil, firstGroupId: String? = nil) {
         self.tenantId = tenantId
         self.slug = slug
         self.displayName = displayName
@@ -29,6 +35,12 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         self.thresholds = thresholds
         self.activeAlertCount = activeAlertCount
         self.highestActiveSeverity = highestActiveSeverity
+        self.recentReadings = recentReadings
+        self.therapy = therapy
+        self.devices = devices
+        self.trackers = trackers
+        self.attention = attention
+        self.firstGroupId = firstGroupId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +53,12 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         case thresholds
         case activeAlertCount
         case highestActiveSeverity
+        case recentReadings
+        case therapy
+        case devices
+        case trackers
+        case attention
+        case firstGroupId
     }
 
     // Encodable protocol methods
@@ -56,6 +74,12 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         try container.encodeIfPresent(thresholds, forKey: .thresholds)
         try container.encodeIfPresent(activeAlertCount, forKey: .activeAlertCount)
         try container.encodeIfPresent(highestActiveSeverity, forKey: .highestActiveSeverity)
+        try container.encodeIfPresent(recentReadings, forKey: .recentReadings)
+        try container.encodeIfPresent(therapy, forKey: .therapy)
+        try container.encodeIfPresent(devices, forKey: .devices)
+        try container.encodeIfPresent(trackers, forKey: .trackers)
+        try container.encodeIfPresent(attention, forKey: .attention)
+        try container.encodeIfPresent(firstGroupId, forKey: .firstGroupId)
     }
 }
 

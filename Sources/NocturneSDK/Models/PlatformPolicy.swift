@@ -10,13 +10,16 @@ import Foundation
 public struct PlatformPolicy: Sendable, Codable, Hashable {
 
     public var allowOwnerSlugChange: Bool?
+    public var restrictTeamCreationToAdmins: Bool?
 
-    public init(allowOwnerSlugChange: Bool? = nil) {
+    public init(allowOwnerSlugChange: Bool? = nil, restrictTeamCreationToAdmins: Bool? = nil) {
         self.allowOwnerSlugChange = allowOwnerSlugChange
+        self.restrictTeamCreationToAdmins = restrictTeamCreationToAdmins
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case allowOwnerSlugChange
+        case restrictTeamCreationToAdmins
     }
 
     // Encodable protocol methods
@@ -24,6 +27,7 @@ public struct PlatformPolicy: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowOwnerSlugChange, forKey: .allowOwnerSlugChange)
+        try container.encodeIfPresent(restrictTeamCreationToAdmins, forKey: .restrictTeamCreationToAdmins)
     }
 }
 

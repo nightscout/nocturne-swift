@@ -18,8 +18,9 @@ public struct JoinInviteInfo: Sendable, Codable, Hashable {
     public var grantsAccess: Bool?
     public var isViewOnlyForRecordsAndAccess: Bool?
     public var viewer: InviteViewer?
+    public var accessEndsAt: Date?
 
-    public init(tenantName: String? = nil, createdByName: String? = nil, roleNames: [String]? = nil, permissions: [String]? = nil, limitTo24Hours: Bool? = nil, expiresAt: Date? = nil, grantsAccess: Bool? = nil, isViewOnlyForRecordsAndAccess: Bool? = nil, viewer: InviteViewer? = nil) {
+    public init(tenantName: String? = nil, createdByName: String? = nil, roleNames: [String]? = nil, permissions: [String]? = nil, limitTo24Hours: Bool? = nil, expiresAt: Date? = nil, grantsAccess: Bool? = nil, isViewOnlyForRecordsAndAccess: Bool? = nil, viewer: InviteViewer? = nil, accessEndsAt: Date? = nil) {
         self.tenantName = tenantName
         self.createdByName = createdByName
         self.roleNames = roleNames
@@ -29,6 +30,7 @@ public struct JoinInviteInfo: Sendable, Codable, Hashable {
         self.grantsAccess = grantsAccess
         self.isViewOnlyForRecordsAndAccess = isViewOnlyForRecordsAndAccess
         self.viewer = viewer
+        self.accessEndsAt = accessEndsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +43,7 @@ public struct JoinInviteInfo: Sendable, Codable, Hashable {
         case grantsAccess
         case isViewOnlyForRecordsAndAccess
         case viewer
+        case accessEndsAt
     }
 
     // Encodable protocol methods
@@ -56,6 +59,7 @@ public struct JoinInviteInfo: Sendable, Codable, Hashable {
         try container.encodeIfPresent(grantsAccess, forKey: .grantsAccess)
         try container.encodeIfPresent(isViewOnlyForRecordsAndAccess, forKey: .isViewOnlyForRecordsAndAccess)
         try container.encodeIfPresent(viewer, forKey: .viewer)
+        try container.encodeIfPresent(accessEndsAt, forKey: .accessEndsAt)
     }
 }
 

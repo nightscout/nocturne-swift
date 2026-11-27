@@ -18,12 +18,11 @@ public struct DataSufficiencyAssessment: Sendable, Codable, Hashable {
     public var minimumRequiredCompleteness: Double?
     public var averageReadingsPerDay: Double?
     public var longestGapHours: Double?
-    public var status: DataSufficiencyStatus?
     public var warningMessage: String?
     public var recommendation: String?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(isSufficient: Bool? = nil, totalDays: Int? = nil, daysWithData: Int? = nil, expectedReadings: Int? = nil, actualReadings: Int? = nil, completenessPercentage: Double? = nil, minimumRequiredCompleteness: Double? = nil, averageReadingsPerDay: Double? = nil, longestGapHours: Double? = nil, status: DataSufficiencyStatus? = nil, warningMessage: String? = nil, recommendation: String? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(isSufficient: Bool? = nil, totalDays: Int? = nil, daysWithData: Int? = nil, expectedReadings: Int? = nil, actualReadings: Int? = nil, completenessPercentage: Double? = nil, minimumRequiredCompleteness: Double? = nil, averageReadingsPerDay: Double? = nil, longestGapHours: Double? = nil, warningMessage: String? = nil, recommendation: String? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.isSufficient = isSufficient
         self.totalDays = totalDays
         self.daysWithData = daysWithData
@@ -33,7 +32,6 @@ public struct DataSufficiencyAssessment: Sendable, Codable, Hashable {
         self.minimumRequiredCompleteness = minimumRequiredCompleteness
         self.averageReadingsPerDay = averageReadingsPerDay
         self.longestGapHours = longestGapHours
-        self.status = status
         self.warningMessage = warningMessage
         self.recommendation = recommendation
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
@@ -49,7 +47,6 @@ public struct DataSufficiencyAssessment: Sendable, Codable, Hashable {
         case minimumRequiredCompleteness
         case averageReadingsPerDay
         case longestGapHours
-        case status
         case warningMessage
         case recommendation
         case timeZoneUnavailableReason
@@ -68,7 +65,6 @@ public struct DataSufficiencyAssessment: Sendable, Codable, Hashable {
         try container.encodeIfPresent(minimumRequiredCompleteness, forKey: .minimumRequiredCompleteness)
         try container.encodeIfPresent(averageReadingsPerDay, forKey: .averageReadingsPerDay)
         try container.encodeIfPresent(longestGapHours, forKey: .longestGapHours)
-        try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(warningMessage, forKey: .warningMessage)
         try container.encodeIfPresent(recommendation, forKey: .recommendation)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)

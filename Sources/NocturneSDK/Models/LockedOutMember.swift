@@ -17,15 +17,14 @@ public struct LockedOutMember: Sendable, Codable, Hashable {
     public var username: String?
     /** Whether the member can still sign in with a recovery code of their own. */
     public var hasRecoveryCodes: Bool?
-    /** Whether only the operator can issue this member's recovery code. */
-    public var operatorOnly: Bool?
+    public var refusal: RecoveryIssueRefusal?
 
-    public init(subjectId: String? = nil, name: String? = nil, username: String? = nil, hasRecoveryCodes: Bool? = nil, operatorOnly: Bool? = nil) {
+    public init(subjectId: String? = nil, name: String? = nil, username: String? = nil, hasRecoveryCodes: Bool? = nil, refusal: RecoveryIssueRefusal? = nil) {
         self.subjectId = subjectId
         self.name = name
         self.username = username
         self.hasRecoveryCodes = hasRecoveryCodes
-        self.operatorOnly = operatorOnly
+        self.refusal = refusal
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -33,7 +32,7 @@ public struct LockedOutMember: Sendable, Codable, Hashable {
         case name
         case username
         case hasRecoveryCodes
-        case operatorOnly
+        case refusal
     }
 
     // Encodable protocol methods
@@ -44,7 +43,7 @@ public struct LockedOutMember: Sendable, Codable, Hashable {
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(username, forKey: .username)
         try container.encodeIfPresent(hasRecoveryCodes, forKey: .hasRecoveryCodes)
-        try container.encodeIfPresent(operatorOnly, forKey: .operatorOnly)
+        try container.encodeIfPresent(refusal, forKey: .refusal)
     }
 }
 

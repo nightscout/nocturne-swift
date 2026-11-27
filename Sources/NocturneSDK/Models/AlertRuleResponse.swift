@@ -15,6 +15,8 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
     public var conditionType: AlertConditionType?
     public var conditionParams: JSONValue?
     public var isEnabled: Bool?
+    /** When the rule was last enabled; null when not recorded. Read-only. */
+    public var enabledAt: Date?
     public var sortOrder: Int?
     public var severity: AlertRuleSeverity?
     /** When true, this rule still fires while the tenant is in Do not disturb mode.             Critical rules implicitly bypass DND regardless of this flag. */
@@ -26,19 +28,29 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
     public var reviewReason: String?
     /** Every problem that keeps one of the rule's stored condition trees from being             evaluated: with one in its body the rule is skipped, in its auto-resolve tree it never             resolves, and in its smart-snooze conditions the snooze clears. */
     public var conditionIssues: [RustValidationIssue]?
+    /** True when this rule alerts for low glucose: it is on, evaluates, is a low or             composite rule (ScopeClass), and has a channel that delivers (LowCoverage). */
+    public var coversLow: Bool?
+    /** True when this is the only rule that covers low glucose, so turning it off or             deleting it leaves the tenant with no low alert. */
+    public var isLastLowCover: Bool?
+    public var hold: AlertHold?
     public var autoResolveEnabled: Bool?
     public var autoResolveParams: JSONValue?
+    /** What an unknown condition means to the rule's alert: hold keeps it as it             is, met reads it as true, not_met as false (AlertRuleOnUnknown). */
+    public var onUnknown: String?
+    /** How many minutes old a reading may be before the rule's glucose conditions read it             unknown; null is the engine's default (docs/alerts/engine-semantics.md §3). */
+    public var glucoseFreshnessMinutes: Int?
     public var clientConfiguration: JSONValue?
     /** Flat list of delivery channels. Dispatched in parallel when the rule fires. */
     public var channels: [AlertRuleChannelResponse]?
 
-    public init(id: String? = nil, name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, scopeClass: RuleScopeClass? = nil, managedBy: String? = nil, reviewReason: String? = nil, conditionIssues: [RustValidationIssue]? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, clientConfiguration: JSONValue? = nil, channels: [AlertRuleChannelResponse]? = nil) {
+    public init(id: String? = nil, name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, enabledAt: Date? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, scopeClass: RuleScopeClass? = nil, managedBy: String? = nil, reviewReason: String? = nil, conditionIssues: [RustValidationIssue]? = nil, coversLow: Bool? = nil, isLastLowCover: Bool? = nil, hold: AlertHold? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clientConfiguration: JSONValue? = nil, channels: [AlertRuleChannelResponse]? = nil) {
         self.id = id
         self.name = name
         self.description = description
         self.conditionType = conditionType
         self.conditionParams = conditionParams
         self.isEnabled = isEnabled
+        self.enabledAt = enabledAt
         self.sortOrder = sortOrder
         self.severity = severity
         self.allowThroughDnd = allowThroughDnd
@@ -46,8 +58,13 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         self.managedBy = managedBy
         self.reviewReason = reviewReason
         self.conditionIssues = conditionIssues
+        self.coversLow = coversLow
+        self.isLastLowCover = isLastLowCover
+        self.hold = hold
         self.autoResolveEnabled = autoResolveEnabled
         self.autoResolveParams = autoResolveParams
+        self.onUnknown = onUnknown
+        self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
         self.clientConfiguration = clientConfiguration
         self.channels = channels
     }
@@ -59,6 +76,7 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         case conditionType
         case conditionParams
         case isEnabled
+        case enabledAt
         case sortOrder
         case severity
         case allowThroughDnd
@@ -66,8 +84,13 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         case managedBy
         case reviewReason
         case conditionIssues
+        case coversLow
+        case isLastLowCover
+        case hold
         case autoResolveEnabled
         case autoResolveParams
+        case onUnknown
+        case glucoseFreshnessMinutes
         case clientConfiguration
         case channels
     }
@@ -82,6 +105,7 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(conditionType, forKey: .conditionType)
         try container.encodeIfPresent(conditionParams, forKey: .conditionParams)
         try container.encodeIfPresent(isEnabled, forKey: .isEnabled)
+        try container.encodeIfPresent(enabledAt, forKey: .enabledAt)
         try container.encodeIfPresent(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(severity, forKey: .severity)
         try container.encodeIfPresent(allowThroughDnd, forKey: .allowThroughDnd)
@@ -89,8 +113,13 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(managedBy, forKey: .managedBy)
         try container.encodeIfPresent(reviewReason, forKey: .reviewReason)
         try container.encodeIfPresent(conditionIssues, forKey: .conditionIssues)
+        try container.encodeIfPresent(coversLow, forKey: .coversLow)
+        try container.encodeIfPresent(isLastLowCover, forKey: .isLastLowCover)
+        try container.encodeIfPresent(hold, forKey: .hold)
         try container.encodeIfPresent(autoResolveEnabled, forKey: .autoResolveEnabled)
         try container.encodeIfPresent(autoResolveParams, forKey: .autoResolveParams)
+        try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
+        try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
         try container.encodeIfPresent(clientConfiguration, forKey: .clientConfiguration)
         try container.encodeIfPresent(channels, forKey: .channels)
     }

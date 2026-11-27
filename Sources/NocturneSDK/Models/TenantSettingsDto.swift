@@ -13,12 +13,14 @@ public struct TenantSettingsDto: Sendable, Codable, Hashable {
     public var slug: String?
     public var displayName: String?
     public var sysCreatedAt: Date?
+    public var nextSlugChangeAt: Date?
 
-    public init(allowPublicDocs: Bool? = nil, slug: String? = nil, displayName: String? = nil, sysCreatedAt: Date? = nil) {
+    public init(allowPublicDocs: Bool? = nil, slug: String? = nil, displayName: String? = nil, sysCreatedAt: Date? = nil, nextSlugChangeAt: Date? = nil) {
         self.allowPublicDocs = allowPublicDocs
         self.slug = slug
         self.displayName = displayName
         self.sysCreatedAt = sysCreatedAt
+        self.nextSlugChangeAt = nextSlugChangeAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +28,7 @@ public struct TenantSettingsDto: Sendable, Codable, Hashable {
         case slug
         case displayName
         case sysCreatedAt
+        case nextSlugChangeAt
     }
 
     // Encodable protocol methods
@@ -36,6 +39,7 @@ public struct TenantSettingsDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(slug, forKey: .slug)
         try container.encodeIfPresent(displayName, forKey: .displayName)
         try container.encodeIfPresent(sysCreatedAt, forKey: .sysCreatedAt)
+        try container.encodeIfPresent(nextSlugChangeAt, forKey: .nextSlugChangeAt)
     }
 }
 

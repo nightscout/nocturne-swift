@@ -20,9 +20,11 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
     public var acknowledgedBy: String?
     /** True when every instance of this excursion was a test fire. */
     public var isTest: Bool?
+    /** Why it closed, as ToWireString writes it: hysteresis, auto, manual, rule-disabled or hold-bound (its data had been missing for 24 hours); null when none was recorded. */
+    public var resolutionReason: String?
     public var receipts: [AlertReceiptResponse]?
 
-    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, endedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, isTest: Bool? = nil, receipts: [AlertReceiptResponse]? = nil) {
+    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, endedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, isTest: Bool? = nil, resolutionReason: String? = nil, receipts: [AlertReceiptResponse]? = nil) {
         self.id = id
         self.alertRuleId = alertRuleId
         self.ruleName = ruleName
@@ -33,6 +35,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         self.acknowledgedAt = acknowledgedAt
         self.acknowledgedBy = acknowledgedBy
         self.isTest = isTest
+        self.resolutionReason = resolutionReason
         self.receipts = receipts
     }
 
@@ -47,6 +50,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         case acknowledgedAt
         case acknowledgedBy
         case isTest
+        case resolutionReason
         case receipts
     }
 
@@ -64,6 +68,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(acknowledgedAt, forKey: .acknowledgedAt)
         try container.encodeIfPresent(acknowledgedBy, forKey: .acknowledgedBy)
         try container.encodeIfPresent(isTest, forKey: .isTest)
+        try container.encodeIfPresent(resolutionReason, forKey: .resolutionReason)
         try container.encodeIfPresent(receipts, forKey: .receipts)
     }
 }

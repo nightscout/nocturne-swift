@@ -140,6 +140,47 @@ open class AlertRulesAPI {
     }
 
     /**
+     Get presets
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: [AlertPresetResponse]
+     */
+    open class func alertRulesGetPresets(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [AlertPresetResponse] {
+        return try await alertRulesGetPresetsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get presets
+     - GET /api/v4/alert-rules/presets
+     - The ready-made alerts, in the order they are offered: what the alert wizard lists and what the setup hub starts a tenant with.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<[AlertPresetResponse]> 
+     */
+    open class func alertRulesGetPresetsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[AlertPresetResponse]> {
+        let localVariablePath = "/api/v4/alert-rules/presets"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[AlertPresetResponse]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get rule
      
      - parameter id: (path)  
@@ -227,20 +268,155 @@ open class AlertRulesAPI {
     }
 
     /**
+     Get setting options
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AlertRuleSettingOptionsResponse
+     */
+    open class func alertRulesGetSettingOptions(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> AlertRuleSettingOptionsResponse {
+        return try await alertRulesGetSettingOptionsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get setting options
+     - GET /api/v4/alert-rules/setting-options
+     - The values a rule's missing-data behaviour and glucose freshness bound may take.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AlertRuleSettingOptionsResponse> 
+     */
+    open class func alertRulesGetSettingOptionsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<AlertRuleSettingOptionsResponse> {
+        let localVariablePath = "/api/v4/alert-rules/setting-options"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AlertRuleSettingOptionsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Keep channel
+     
+     - parameter ruleId: (path)  
+     - parameter channelId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AlertRuleResponse
+     */
+    open class func alertRulesKeepChannel(ruleId: String, channelId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> AlertRuleResponse {
+        return try await alertRulesKeepChannelWithRequestBuilder(ruleId: ruleId, channelId: channelId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Keep channel
+     - POST /api/v4/alert-rules/{ruleId}/channels/{channelId}/keep
+     - Keep a channel that stops when the access of the member who added it ends: the caller becomes the member who added it, so it stops when the caller's own access ends, or never when the caller's access has no end. Only a channel whose destination was typed in can be kept; a channel that goes to a member sends again once that member has access.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter ruleId: (path)  
+     - parameter channelId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AlertRuleResponse> 
+     */
+    open class func alertRulesKeepChannelWithRequestBuilder(ruleId: String, channelId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<AlertRuleResponse> {
+        var localVariablePath = "/api/v4/alert-rules/{ruleId}/channels/{channelId}/keep"
+        let ruleIdPreEscape = "\(APIHelper.mapValueToPathItem(ruleId))"
+        let ruleIdPostEscape = ruleIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{ruleId}", with: ruleIdPostEscape, options: .literal, range: nil)
+        let channelIdPreEscape = "\(APIHelper.mapValueToPathItem(channelId))"
+        let channelIdPostEscape = channelIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{channelId}", with: channelIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AlertRuleResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Suggest auto resolve
+     
+     - parameter autoResolveSuggestionRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AutoResolveSuggestionResponse
+     */
+    open class func alertRulesSuggestAutoResolve(autoResolveSuggestionRequest: AutoResolveSuggestionRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> AutoResolveSuggestionResponse {
+        return try await alertRulesSuggestAutoResolveWithRequestBuilder(autoResolveSuggestionRequest: autoResolveSuggestionRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Suggest auto resolve
+     - POST /api/v4/alert-rules/auto-resolve-suggestion
+     - The condition that closes an alert at once: the opposite of the given condition tree. The answer has no condition when the tree has no opposite.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter autoResolveSuggestionRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AutoResolveSuggestionResponse> 
+     */
+    open class func alertRulesSuggestAutoResolveWithRequestBuilder(autoResolveSuggestionRequest: AutoResolveSuggestionRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<AutoResolveSuggestionResponse> {
+        let localVariablePath = "/api/v4/alert-rules/auto-resolve-suggestion"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: autoResolveSuggestionRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AutoResolveSuggestionResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Test fire
      
      - parameter id: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: Void
+     - returns: TestFireResponse
      */
-    open class func alertRulesTestFire(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func alertRulesTestFire(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TestFireResponse {
         return try await alertRulesTestFireWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Test fire
      - POST /api/v4/alert-rules/{id}/test-fire
-     - Fire a saved rule through its real channel list as a test. Writes a is_test=true instance + delivery rows so the user can verify their channels without polluting the active-alerts surface.
+     - Fire a saved rule through its real channel list as a test. Writes a is_test=true instance + delivery rows so the user can verify their channels without polluting the active-alerts surface. The answer lists the channels it did not send because they do not deliver, with their state, by position in the rule's channels in sortOrder order.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -249,9 +425,9 @@ open class AlertRulesAPI {
        - name: oauth2
      - parameter id: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
+     - returns: RequestBuilder<TestFireResponse> 
      */
-    open class func alertRulesTestFireWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func alertRulesTestFireWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TestFireResponse> {
         var localVariablePath = "/api/v4/alert-rules/{id}/test-fire"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -267,7 +443,7 @@ open class AlertRulesAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TestFireResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -277,16 +453,16 @@ open class AlertRulesAPI {
      
      - parameter testFireDryRunRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: Void
+     - returns: TestFireResponse
      */
-    open class func alertRulesTestFireDryRun(testFireDryRunRequest: TestFireDryRunRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func alertRulesTestFireDryRun(testFireDryRunRequest: TestFireDryRunRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TestFireResponse {
         return try await alertRulesTestFireDryRunWithRequestBuilder(testFireDryRunRequest: testFireDryRunRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Test fire dry run
      - POST /api/v4/alert-rules/test-fire-dry-run
-     - Test-fire variant for the editor on an unsaved rule. Same provider chain, no rule lookup — channels and metadata come straight from the request body.
+     - Test-fire variant for the editor on an unsaved rule. Same provider chain, no rule lookup — channels and metadata come straight from the request body. The answer lists the channels it did not send because they do not deliver, with their state.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -295,9 +471,9 @@ open class AlertRulesAPI {
        - name: oauth2
      - parameter testFireDryRunRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
+     - returns: RequestBuilder<TestFireResponse> 
      */
-    open class func alertRulesTestFireDryRunWithRequestBuilder(testFireDryRunRequest: TestFireDryRunRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func alertRulesTestFireDryRunWithRequestBuilder(testFireDryRunRequest: TestFireDryRunRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TestFireResponse> {
         let localVariablePath = "/api/v4/alert-rules/test-fire-dry-run"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: testFireDryRunRequest, codableHelper: apiConfiguration.codableHelper)
@@ -310,7 +486,7 @@ open class AlertRulesAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TestFireResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

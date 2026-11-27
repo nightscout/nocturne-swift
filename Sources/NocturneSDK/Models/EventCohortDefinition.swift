@@ -15,14 +15,22 @@ public struct EventCohortDefinition: Sendable, Codable, Hashable {
     public var toMinute: Int?
     public var minGrams: Double?
     public var maxGrams: Double?
+    public var foodIds: [String]?
+    public var foodCategory: String?
+    public var daysOfWeek: [DayOfWeek]?
+    public var foodFilterWithheld: Bool?
 
-    public init(cohort: Int? = nil, anchor: EventAnchorKind? = nil, fromMinute: Int? = nil, toMinute: Int? = nil, minGrams: Double? = nil, maxGrams: Double? = nil) {
+    public init(cohort: Int? = nil, anchor: EventAnchorKind? = nil, fromMinute: Int? = nil, toMinute: Int? = nil, minGrams: Double? = nil, maxGrams: Double? = nil, foodIds: [String]? = nil, foodCategory: String? = nil, daysOfWeek: [DayOfWeek]? = nil, foodFilterWithheld: Bool? = nil) {
         self.cohort = cohort
         self.anchor = anchor
         self.fromMinute = fromMinute
         self.toMinute = toMinute
         self.minGrams = minGrams
         self.maxGrams = maxGrams
+        self.foodIds = foodIds
+        self.foodCategory = foodCategory
+        self.daysOfWeek = daysOfWeek
+        self.foodFilterWithheld = foodFilterWithheld
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +40,10 @@ public struct EventCohortDefinition: Sendable, Codable, Hashable {
         case toMinute
         case minGrams
         case maxGrams
+        case foodIds
+        case foodCategory
+        case daysOfWeek
+        case foodFilterWithheld
     }
 
     // Encodable protocol methods
@@ -44,6 +56,10 @@ public struct EventCohortDefinition: Sendable, Codable, Hashable {
         try container.encodeIfPresent(toMinute, forKey: .toMinute)
         try container.encodeIfPresent(minGrams, forKey: .minGrams)
         try container.encodeIfPresent(maxGrams, forKey: .maxGrams)
+        try container.encodeIfPresent(foodIds, forKey: .foodIds)
+        try container.encodeIfPresent(foodCategory, forKey: .foodCategory)
+        try container.encodeIfPresent(daysOfWeek, forKey: .daysOfWeek)
+        try container.encodeIfPresent(foodFilterWithheld, forKey: .foodFilterWithheld)
     }
 }
 

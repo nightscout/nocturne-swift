@@ -19,8 +19,17 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
     /** Whether a webhook signing secret is stored for this channel. The secret itself is             never returned. */
     public var hasSecret: Bool?
     public var recipient: InAppRecipientResponse?
+    public var state: AlertChannelState?
+    /** The name of the member a channel in NoRecipient             goes to, when known. */
+    public var memberName: String?
+    /** Whether the channel's destination is typed in, so it stops with the access of the             member who added it and can be kept by another. A WhatsApp number a member has linked since             it was typed in goes to that member, and is not. */
+    public var typedIn: Bool?
+    /** The name of the member who added a channel whose destination was typed in, when             known. */
+    public var addedByName: String?
+    /** When a channel whose destination was typed in stops: the end of the access of the             member who added it, or of the member who kept it. Null when it does not stop. */
+    public var stopsAt: Date?
 
-    public init(id: String? = nil, channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, sortOrder: Int? = nil, metadata: JSONValue? = nil, hasSecret: Bool? = nil, recipient: InAppRecipientResponse? = nil) {
+    public init(id: String? = nil, channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, sortOrder: Int? = nil, metadata: JSONValue? = nil, hasSecret: Bool? = nil, recipient: InAppRecipientResponse? = nil, state: AlertChannelState? = nil, memberName: String? = nil, typedIn: Bool? = nil, addedByName: String? = nil, stopsAt: Date? = nil) {
         self.id = id
         self.channelType = channelType
         self.destination = destination
@@ -29,6 +38,11 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
         self.metadata = metadata
         self.hasSecret = hasSecret
         self.recipient = recipient
+        self.state = state
+        self.memberName = memberName
+        self.typedIn = typedIn
+        self.addedByName = addedByName
+        self.stopsAt = stopsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -40,6 +54,11 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
         case metadata
         case hasSecret
         case recipient
+        case state
+        case memberName
+        case typedIn
+        case addedByName
+        case stopsAt
     }
 
     // Encodable protocol methods
@@ -54,6 +73,11 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(hasSecret, forKey: .hasSecret)
         try container.encodeIfPresent(recipient, forKey: .recipient)
+        try container.encodeIfPresent(state, forKey: .state)
+        try container.encodeIfPresent(memberName, forKey: .memberName)
+        try container.encodeIfPresent(typedIn, forKey: .typedIn)
+        try container.encodeIfPresent(addedByName, forKey: .addedByName)
+        try container.encodeIfPresent(stopsAt, forKey: .stopsAt)
     }
 }
 

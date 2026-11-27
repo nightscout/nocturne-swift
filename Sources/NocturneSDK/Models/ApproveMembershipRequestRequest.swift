@@ -9,14 +9,19 @@ import Foundation
 
 public struct ApproveMembershipRequestRequest: Sendable, Codable, Hashable {
 
+    /** The roles the new membership holds. */
     public var roleIds: [String]?
+    /** When the new membership ends; none when omitted, unless the approver's own access ends. */
+    public var accessEndsAt: Date?
 
-    public init(roleIds: [String]? = nil) {
+    public init(roleIds: [String]? = nil, accessEndsAt: Date? = nil) {
         self.roleIds = roleIds
+        self.accessEndsAt = accessEndsAt
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case roleIds
+        case accessEndsAt
     }
 
     // Encodable protocol methods
@@ -24,6 +29,7 @@ public struct ApproveMembershipRequestRequest: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(roleIds, forKey: .roleIds)
+        try container.encodeIfPresent(accessEndsAt, forKey: .accessEndsAt)
     }
 }
 

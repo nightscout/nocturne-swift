@@ -199,6 +199,15 @@ open class LoopAnalysisAPI {
      - parameter maxGrams1: (query) Largest meal in cohort 1, g; for a meal cohort only. Outside 0 to MaxGrams, ignored. (optional)
      - parameter maxGrams2: (query)  (optional)
      - parameter maxGrams3: (query)  (optional)
+     - parameter foodIds1: (query) Foods a meal of cohort 1 must carry a food record of, any one of them; for a meal cohort only. A meal with only carbs, no food record, is counted apart and never matched. (optional)
+     - parameter foodIds2: (query)  (optional)
+     - parameter foodIds3: (query)  (optional)
+     - parameter foodCategory1: (query) The food category a meal of cohort 1 must carry a food record of; for a meal cohort only. Ignored without food.read. (optional)
+     - parameter foodCategory2: (query)  (optional)
+     - parameter foodCategory3: (query)  (optional)
+     - parameter dayOfWeek1: (query) Local weekdays cohort 1&#39;s anchors must fall on; every day when empty. (optional)
+     - parameter dayOfWeek2: (query)  (optional)
+     - parameter dayOfWeek3: (query)  (optional)
      - parameter isolatedOnly: (query) Drop events with another meal, correction bolus or rise in their window; ignored without treatments.read. (optional)
      - parameter requireCorroboration: (query) Count an unannounced rise only where the loop answered it with its own correction; ignored without treatments.read. (optional)
      - parameter minutesBefore: (query) Minutes of window before the anchor, one of MinutesBeforeChoices; any other is ignored. (optional)
@@ -206,8 +215,8 @@ open class LoopAnalysisAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: EventResponseReport
      */
-    open class func loopAnalysisGetEventResponse(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, anchor1: EventAnchorKind? = nil, anchor2: EventAnchorKind? = nil, anchor3: EventAnchorKind? = nil, fromMinute1: Int? = nil, fromMinute2: Int? = nil, fromMinute3: Int? = nil, toMinute1: Int? = nil, toMinute2: Int? = nil, toMinute3: Int? = nil, minGrams1: Double? = nil, minGrams2: Double? = nil, minGrams3: Double? = nil, maxGrams1: Double? = nil, maxGrams2: Double? = nil, maxGrams3: Double? = nil, isolatedOnly: Bool? = nil, requireCorroboration: Bool? = nil, minutesBefore: Int? = nil, minutesAfter: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> EventResponseReport {
-        return try await loopAnalysisGetEventResponseWithRequestBuilder(startDate: startDate, endDate: endDate, compare: compare, compareStartDate: compareStartDate, compareEndDate: compareEndDate, days: days, excludeOverrides: excludeOverrides, excludeTemporaryTargets: excludeTemporaryTargets, excludeExercise: excludeExercise, excludeIllness: excludeIllness, excludeOpenLoop: excludeOpenLoop, profileName: profileName, anchor1: anchor1, anchor2: anchor2, anchor3: anchor3, fromMinute1: fromMinute1, fromMinute2: fromMinute2, fromMinute3: fromMinute3, toMinute1: toMinute1, toMinute2: toMinute2, toMinute3: toMinute3, minGrams1: minGrams1, minGrams2: minGrams2, minGrams3: minGrams3, maxGrams1: maxGrams1, maxGrams2: maxGrams2, maxGrams3: maxGrams3, isolatedOnly: isolatedOnly, requireCorroboration: requireCorroboration, minutesBefore: minutesBefore, minutesAfter: minutesAfter, apiConfiguration: apiConfiguration).execute().body
+    open class func loopAnalysisGetEventResponse(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, anchor1: EventAnchorKind? = nil, anchor2: EventAnchorKind? = nil, anchor3: EventAnchorKind? = nil, fromMinute1: Int? = nil, fromMinute2: Int? = nil, fromMinute3: Int? = nil, toMinute1: Int? = nil, toMinute2: Int? = nil, toMinute3: Int? = nil, minGrams1: Double? = nil, minGrams2: Double? = nil, minGrams3: Double? = nil, maxGrams1: Double? = nil, maxGrams2: Double? = nil, maxGrams3: Double? = nil, foodIds1: [String]? = nil, foodIds2: [String]? = nil, foodIds3: [String]? = nil, foodCategory1: String? = nil, foodCategory2: String? = nil, foodCategory3: String? = nil, dayOfWeek1: [DayOfWeek]? = nil, dayOfWeek2: [DayOfWeek]? = nil, dayOfWeek3: [DayOfWeek]? = nil, isolatedOnly: Bool? = nil, requireCorroboration: Bool? = nil, minutesBefore: Int? = nil, minutesAfter: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> EventResponseReport {
+        return try await loopAnalysisGetEventResponseWithRequestBuilder(startDate: startDate, endDate: endDate, compare: compare, compareStartDate: compareStartDate, compareEndDate: compareEndDate, days: days, excludeOverrides: excludeOverrides, excludeTemporaryTargets: excludeTemporaryTargets, excludeExercise: excludeExercise, excludeIllness: excludeIllness, excludeOpenLoop: excludeOpenLoop, profileName: profileName, anchor1: anchor1, anchor2: anchor2, anchor3: anchor3, fromMinute1: fromMinute1, fromMinute2: fromMinute2, fromMinute3: fromMinute3, toMinute1: toMinute1, toMinute2: toMinute2, toMinute3: toMinute3, minGrams1: minGrams1, minGrams2: minGrams2, minGrams3: minGrams3, maxGrams1: maxGrams1, maxGrams2: maxGrams2, maxGrams3: maxGrams3, foodIds1: foodIds1, foodIds2: foodIds2, foodIds3: foodIds3, foodCategory1: foodCategory1, foodCategory2: foodCategory2, foodCategory3: foodCategory3, dayOfWeek1: dayOfWeek1, dayOfWeek2: dayOfWeek2, dayOfWeek3: dayOfWeek3, isolatedOnly: isolatedOnly, requireCorroboration: requireCorroboration, minutesBefore: minutesBefore, minutesAfter: minutesAfter, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -247,6 +256,15 @@ open class LoopAnalysisAPI {
      - parameter maxGrams1: (query) Largest meal in cohort 1, g; for a meal cohort only. Outside 0 to MaxGrams, ignored. (optional)
      - parameter maxGrams2: (query)  (optional)
      - parameter maxGrams3: (query)  (optional)
+     - parameter foodIds1: (query) Foods a meal of cohort 1 must carry a food record of, any one of them; for a meal cohort only. A meal with only carbs, no food record, is counted apart and never matched. (optional)
+     - parameter foodIds2: (query)  (optional)
+     - parameter foodIds3: (query)  (optional)
+     - parameter foodCategory1: (query) The food category a meal of cohort 1 must carry a food record of; for a meal cohort only. Ignored without food.read. (optional)
+     - parameter foodCategory2: (query)  (optional)
+     - parameter foodCategory3: (query)  (optional)
+     - parameter dayOfWeek1: (query) Local weekdays cohort 1&#39;s anchors must fall on; every day when empty. (optional)
+     - parameter dayOfWeek2: (query)  (optional)
+     - parameter dayOfWeek3: (query)  (optional)
      - parameter isolatedOnly: (query) Drop events with another meal, correction bolus or rise in their window; ignored without treatments.read. (optional)
      - parameter requireCorroboration: (query) Count an unannounced rise only where the loop answered it with its own correction; ignored without treatments.read. (optional)
      - parameter minutesBefore: (query) Minutes of window before the anchor, one of MinutesBeforeChoices; any other is ignored. (optional)
@@ -254,7 +272,7 @@ open class LoopAnalysisAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<EventResponseReport> 
      */
-    open class func loopAnalysisGetEventResponseWithRequestBuilder(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, anchor1: EventAnchorKind? = nil, anchor2: EventAnchorKind? = nil, anchor3: EventAnchorKind? = nil, fromMinute1: Int? = nil, fromMinute2: Int? = nil, fromMinute3: Int? = nil, toMinute1: Int? = nil, toMinute2: Int? = nil, toMinute3: Int? = nil, minGrams1: Double? = nil, minGrams2: Double? = nil, minGrams3: Double? = nil, maxGrams1: Double? = nil, maxGrams2: Double? = nil, maxGrams3: Double? = nil, isolatedOnly: Bool? = nil, requireCorroboration: Bool? = nil, minutesBefore: Int? = nil, minutesAfter: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<EventResponseReport> {
+    open class func loopAnalysisGetEventResponseWithRequestBuilder(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, anchor1: EventAnchorKind? = nil, anchor2: EventAnchorKind? = nil, anchor3: EventAnchorKind? = nil, fromMinute1: Int? = nil, fromMinute2: Int? = nil, fromMinute3: Int? = nil, toMinute1: Int? = nil, toMinute2: Int? = nil, toMinute3: Int? = nil, minGrams1: Double? = nil, minGrams2: Double? = nil, minGrams3: Double? = nil, maxGrams1: Double? = nil, maxGrams2: Double? = nil, maxGrams3: Double? = nil, foodIds1: [String]? = nil, foodIds2: [String]? = nil, foodIds3: [String]? = nil, foodCategory1: String? = nil, foodCategory2: String? = nil, foodCategory3: String? = nil, dayOfWeek1: [DayOfWeek]? = nil, dayOfWeek2: [DayOfWeek]? = nil, dayOfWeek3: [DayOfWeek]? = nil, isolatedOnly: Bool? = nil, requireCorroboration: Bool? = nil, minutesBefore: Int? = nil, minutesAfter: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<EventResponseReport> {
         let localVariablePath = "/api/v4/loop-analysis/event-response"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -288,6 +306,15 @@ open class LoopAnalysisAPI {
             "maxGrams1": (wrappedValue: maxGrams1?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "maxGrams2": (wrappedValue: maxGrams2?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "maxGrams3": (wrappedValue: maxGrams3?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodIds1": (wrappedValue: foodIds1?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodIds2": (wrappedValue: foodIds2?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodIds3": (wrappedValue: foodIds3?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodCategory1": (wrappedValue: foodCategory1?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodCategory2": (wrappedValue: foodCategory2?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "foodCategory3": (wrappedValue: foodCategory3?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dayOfWeek1": (wrappedValue: dayOfWeek1?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dayOfWeek2": (wrappedValue: dayOfWeek2?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dayOfWeek3": (wrappedValue: dayOfWeek3?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "isolatedOnly": (wrappedValue: isolatedOnly?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "requireCorroboration": (wrappedValue: requireCorroboration?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "minutesBefore": (wrappedValue: minutesBefore?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),

@@ -103,17 +103,19 @@ open class ActivityAPI {
      
      - parameter limit: (query)  (optional, default to 100)
      - parameter offset: (query)  (optional, default to 0)
+     - parameter from: (query) Earliest start time to include, inclusive. Applies to every source. (optional)
+     - parameter to: (query) Latest start time to include, inclusive. Applies to every source. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PaginatedResponseOfActivity
      */
-    open class func activityGetActivities(limit: Int? = nil, offset: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfActivity {
-        return try await activityGetActivitiesWithRequestBuilder(limit: limit, offset: offset, apiConfiguration: apiConfiguration).execute().body
+    open class func activityGetActivities(limit: Int? = nil, offset: Int? = nil, from: Date? = nil, to: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfActivity {
+        return try await activityGetActivitiesWithRequestBuilder(limit: limit, offset: offset, from: from, to: to, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Get activities
      - GET /api/v4/Activity
-     - Get activity records with pagination. The page size is clamped. Records in categories the caller cannot read are left out after paging, so a page can hold fewer than limit records; the total counts only categories the caller can read.
+     - Get activity records with pagination, newest first, optionally within a window of start times. A window wider than the V4 date span limit is refused. The page size is clamped. Records in categories the caller cannot read are left out after paging, so a page can hold fewer than limit records; the total counts only categories the caller can read.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -122,10 +124,12 @@ open class ActivityAPI {
        - name: oauth2
      - parameter limit: (query)  (optional, default to 100)
      - parameter offset: (query)  (optional, default to 0)
+     - parameter from: (query) Earliest start time to include, inclusive. Applies to every source. (optional)
+     - parameter to: (query) Latest start time to include, inclusive. Applies to every source. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PaginatedResponseOfActivity> 
      */
-    open class func activityGetActivitiesWithRequestBuilder(limit: Int? = nil, offset: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfActivity> {
+    open class func activityGetActivitiesWithRequestBuilder(limit: Int? = nil, offset: Int? = nil, from: Date? = nil, to: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfActivity> {
         let localVariablePath = "/api/v4/Activity"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -134,6 +138,8 @@ open class ActivityAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "offset": (wrappedValue: offset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

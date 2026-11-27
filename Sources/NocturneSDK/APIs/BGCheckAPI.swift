@@ -194,7 +194,7 @@ open class BGCheckAPI {
      - parameter sort: (query) Sort order for results by timestamp. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
      - parameter device: (query) Optional filter to restrict results to a specific device. (optional)
      - parameter source: (query) Optional filter to restrict results to a specific data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PaginatedResponseOfBGCheck
      */
@@ -205,7 +205,7 @@ open class BGCheckAPI {
     /**
      Get all
      - GET /api/v4/observations/bg-checks
-     - Lists records with pagination, optional date range, device, and source filtering. `sort` is `timestamp_asc` (oldest first) or `timestamp_desc` (newest first, the default). `limit` is capped at a maximum page size, and a `from`/`to` range wider than the maximum span is rejected with `400 Bad Request`. `pagination.total` is returned only when `includeTotal` is `true`, or when a first page shorter than `limit` carries its own length; `includeTotal` counts the date range only, not `device` or `source`.
+     - Lists records with pagination, optional date range, device, and source filtering. `sort` is `timestamp_asc` (oldest first) or `timestamp_desc` (newest first, the default). `limit` is capped at a maximum page size, and a `from`/`to` range wider than the maximum span is rejected with `400 Bad Request`. `pagination.total` is returned only when `includeTotal` is `true`, or when a first page shorter than `limit` carries its own length; `includeTotal` counts the records the same filters match.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -219,7 +219,7 @@ open class BGCheckAPI {
      - parameter sort: (query) Sort order for results by timestamp. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
      - parameter device: (query) Optional filter to restrict results to a specific device. (optional)
      - parameter source: (query) Optional filter to restrict results to a specific data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter includeTotal: (query) Count every record the filters match and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PaginatedResponseOfBGCheck> 
      */

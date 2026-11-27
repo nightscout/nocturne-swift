@@ -14,6 +14,7 @@ public enum RailItemId: String, Sendable, Codable, CaseIterable, CaseIterableDef
     case iob = "Iob"
     case loop = "Loop"
     case reservoir = "Reservoir"
+    case linkBattery = "LinkBattery"
     case trackers = "Trackers"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

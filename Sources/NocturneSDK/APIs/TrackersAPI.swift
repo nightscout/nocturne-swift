@@ -680,6 +680,47 @@ open class TrackersAPI {
     }
 
     /**
+     Get templates
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: [TrackerTemplateDto]
+     */
+    open class func trackersGetTemplates(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [TrackerTemplateDto] {
+        return try await trackersGetTemplatesWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get templates
+     - GET /api/v4/trackers/templates
+     - The ready-made trackers the tracker wizard offers, each an unsaved definition for the tenant's registered devices (TrackerTemplates). Empty for a caller that ReadsNoTrackers. A caller without DevicesRead gets the templates of a tenant with no devices, since a template names the device it is for.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<[TrackerTemplateDto]> 
+     */
+    open class func trackersGetTemplatesWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[TrackerTemplateDto]> {
+        let localVariablePath = "/api/v4/trackers/templates"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[TrackerTemplateDto]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get trigger event types
      
      - parameter apiConfiguration: The configuration for the http request.

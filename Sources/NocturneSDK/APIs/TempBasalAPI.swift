@@ -10,32 +10,118 @@ import Foundation
 open class TempBasalAPI {
 
     /**
-     Create temp basals
+     Bulk restore
      
-     - parameter createTempBasalRequest: (body)  
+     - parameter requestBody: (body) The unique identifiers of the soft-deleted records. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: [TempBasal]
+     - returns: BulkRestoreResultOfTempBasal
      */
-    open class func tempBasalCreateTempBasals(createTempBasalRequest: [CreateTempBasalRequest], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [TempBasal] {
-        return try await tempBasalCreateTempBasalsWithRequestBuilder(createTempBasalRequest: createTempBasalRequest, apiConfiguration: apiConfiguration).execute().body
+    open class func tempBasalBulkRestore(requestBody: [String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> BulkRestoreResultOfTempBasal {
+        return try await tempBasalBulkRestoreWithRequestBuilder(requestBody: requestBody, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
-     Create temp basals
-     - POST /api/v4/insulin/temp-basals
-     - Write temp basal spans and cancels in bulk (max 1000). Items are processed in timestamp order, so a batch may start a temp basal and cancel it later in the same request. Processing is per item, not all-or-nothing. A regular item with both `dataSource` and `syncIdentifier` updates the existing row matching that pair; any other item is inserted. A regular item whose pair belongs to a span the owner deleted is skipped and left out of the response, even in a one-item array, which returns `201 Created` with an empty array. A cancel (`isCancel: true`) ends the temp basal active at its timestamp at that instant; with none active it does nothing. A validation failure rejects the whole request with `400 Bad Request` and stores nothing. The response lists every record written or truncated, in processing order.
+     Bulk restore
+     - POST /api/v4/insulin/temp-basals/restore
+     - Restores multiple soft-deleted records by their IDs. IDs that match no soft-deleted record are ignored. A record left deleted because a live record holds its key is listed in `conflicts`; the rest of the batch is still restored. If a live record takes one of those keys while the batch is saving, nothing is restored and the request is refused with `409 Conflict`.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter createTempBasalRequest: (body)  
+     - parameter requestBody: (body) The unique identifiers of the soft-deleted records. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<BulkRestoreResultOfTempBasal> 
+     */
+    open class func tempBasalBulkRestoreWithRequestBuilder(requestBody: [String], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<BulkRestoreResultOfTempBasal> {
+        let localVariablePath = "/api/v4/insulin/temp-basals/restore"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<BulkRestoreResultOfTempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Create
+     
+     - parameter createTempBasalRequest: (body) The data used to create the record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TempBasal
+     */
+    open class func tempBasalCreate(createTempBasalRequest: CreateTempBasalRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TempBasal {
+        return try await tempBasalCreateWithRequestBuilder(createTempBasalRequest: createTempBasalRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Create
+     - POST /api/v4/insulin/temp-basals
+     - Creates a new record and returns it with a `Location` header pointing to the created resource. A request with no `Timestamp` is rejected with `400 Bad Request`. A record whose `(dataSource, syncIdentifier)` is held by a record the owner deleted is refused with `409 Conflict`; restore the deleted record instead.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter createTempBasalRequest: (body) The data used to create the record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TempBasal> 
+     */
+    open class func tempBasalCreateWithRequestBuilder(createTempBasalRequest: CreateTempBasalRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TempBasal> {
+        let localVariablePath = "/api/v4/insulin/temp-basals"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTempBasalRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Create bulk
+     
+     - parameter createTempBasalRequest: (body) The spans and cancels to write, at most 1000 of them. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: [TempBasal]
+     */
+    open class func tempBasalCreateBulk(createTempBasalRequest: [CreateTempBasalRequest], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [TempBasal] {
+        return try await tempBasalCreateBulkWithRequestBuilder(createTempBasalRequest: createTempBasalRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Create bulk
+     - POST /api/v4/insulin/temp-basals/bulk
+     - Writes temp basal spans and cancels in bulk (max 1000).
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter createTempBasalRequest: (body) The spans and cancels to write, at most 1000 of them. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[TempBasal]> 
      */
-    open class func tempBasalCreateTempBasalsWithRequestBuilder(createTempBasalRequest: [CreateTempBasalRequest], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[TempBasal]> {
-        let localVariablePath = "/api/v4/insulin/temp-basals"
+    open class func tempBasalCreateBulkWithRequestBuilder(createTempBasalRequest: [CreateTempBasalRequest], apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[TempBasal]> {
+        let localVariablePath = "/api/v4/insulin/temp-basals/bulk"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: createTempBasalRequest, codableHelper: apiConfiguration.codableHelper)
 
@@ -53,16 +139,62 @@ open class TempBasalAPI {
     }
 
     /**
+     Delete
+     
+     - parameter id: (path) The unique identifier of the record to delete. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func tempBasalDelete(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await tempBasalDeleteWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Delete
+     - DELETE /api/v4/insulin/temp-basals/{id}
+     - Deletes a record by ID.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path) The unique identifier of the record to delete. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func tempBasalDeleteWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/api/v4/insulin/temp-basals/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get all
      
-     - parameter from: (query) Start of the time range to list. Unbounded when omitted. (optional)
-     - parameter to: (query) End of the time range to list. Unbounded when omitted. (optional)
-     - parameter limit: (query) Maximum number of spans to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
-     - parameter offset: (query) Number of spans to skip before the first one returned. Defaults to &#x60;0&#x60;. (optional, default to 0)
-     - parameter sort: (query) Order by span time: &#x60;timestamp_desc&#x60; or &#x60;timestamp_asc&#x60;. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
-     - parameter device: (query) Return only spans from this device. (optional)
-     - parameter source: (query) Return only spans from this data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 100)
+     - parameter offset: (query)  (optional, default to 0)
+     - parameter sort: (query)  (optional, default to "timestamp_desc")
+     - parameter device: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - parameter includeTotal: (query)  (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: PaginatedResponseOfTempBasal
      */
@@ -73,21 +205,20 @@ open class TempBasalAPI {
     /**
      Get all
      - GET /api/v4/insulin/temp-basals
-     - Lists temp basal spans, newest-first by default. Responses are never cached, so a just-started or just-cancelled span appears at once.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter from: (query) Start of the time range to list. Unbounded when omitted. (optional)
-     - parameter to: (query) End of the time range to list. Unbounded when omitted. (optional)
-     - parameter limit: (query) Maximum number of spans to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
-     - parameter offset: (query) Number of spans to skip before the first one returned. Defaults to &#x60;0&#x60;. (optional, default to 0)
-     - parameter sort: (query) Order by span time: &#x60;timestamp_desc&#x60; or &#x60;timestamp_asc&#x60;. Defaults to &#x60;timestamp_desc&#x60;. (optional, default to "timestamp_desc")
-     - parameter device: (query) Return only spans from this device. (optional)
-     - parameter source: (query) Return only spans from this data source. (optional)
-     - parameter includeTotal: (query) Count every record in the range and return it as &#x60;pagination.total&#x60;. Defaults to &#x60;false&#x60;. (optional, default to false)
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 100)
+     - parameter offset: (query)  (optional, default to 0)
+     - parameter sort: (query)  (optional, default to "timestamp_desc")
+     - parameter device: (query)  (optional)
+     - parameter source: (query)  (optional)
+     - parameter includeTotal: (query)  (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<PaginatedResponseOfTempBasal> 
      */
@@ -123,7 +254,7 @@ open class TempBasalAPI {
     /**
      Get by id
      
-     - parameter id: (path)  
+     - parameter id: (path) The unique identifier of the record. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TempBasal
      */
@@ -134,14 +265,14 @@ open class TempBasalAPI {
     /**
      Get by id
      - GET /api/v4/insulin/temp-basals/{id}
-     - Returns a single temp basal span by ID.
+     - Retrieves a single record by its unique identifier.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter id: (path)  
+     - parameter id: (path) The unique identifier of the record. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TempBasal> 
      */
@@ -164,5 +295,148 @@ open class TempBasalAPI {
         let localVariableRequestBuilder: RequestBuilder<TempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     List deleted
+     
+     - parameter limit: (query) Maximum number of records to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
+     - parameter offset: (query) Number of records to skip for pagination. Defaults to &#x60;0&#x60;. (optional, default to 0)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: PaginatedResponseOfTempBasal
+     */
+    open class func tempBasalListDeleted(limit: Int? = nil, offset: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfTempBasal {
+        return try await tempBasalListDeletedWithRequestBuilder(limit: limit, offset: offset, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     List deleted
+     - GET /api/v4/insulin/temp-basals/deleted
+     - Lists soft-deleted records available for restoration, ordered by deletion date (newest first). Needs write access, not only read access, and is refused to read-only credentials such as a public share link.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter limit: (query) Maximum number of records to return. Defaults to &#x60;100&#x60;. (optional, default to 100)
+     - parameter offset: (query) Number of records to skip for pagination. Defaults to &#x60;0&#x60;. (optional, default to 0)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<PaginatedResponseOfTempBasal> 
+     */
+    open class func tempBasalListDeletedWithRequestBuilder(limit: Int? = nil, offset: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfTempBasal> {
+        let localVariablePath = "/api/v4/insulin/temp-basals/deleted"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "offset": (wrappedValue: offset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PaginatedResponseOfTempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Restore
+     
+     - parameter id: (path) The unique identifier of the soft-deleted record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TempBasal
+     */
+    open class func tempBasalRestore(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TempBasal {
+        return try await tempBasalRestoreWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Restore
+     - POST /api/v4/insulin/temp-basals/{id}/restore
+     - Restores a soft-deleted record by ID. Returns `404 Not Found` if no soft-deleted record has the ID. A record whose legacy id or `(dataSource, syncIdentifier)` is now held by a live record is refused with `409 Conflict` and stays deleted.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path) The unique identifier of the soft-deleted record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TempBasal> 
+     */
+    open class func tempBasalRestoreWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TempBasal> {
+        var localVariablePath = "/api/v4/insulin/temp-basals/{id}/restore"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Update
+     
+     - parameter id: (path) The unique identifier of the record to update. 
+     - parameter updateTempBasalRequest: (body) The data to apply to the existing record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TempBasal
+     */
+    open class func tempBasalUpdate(id: String, updateTempBasalRequest: UpdateTempBasalRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TempBasal {
+        return try await tempBasalUpdateWithRequestBuilder(id: id, updateTempBasalRequest: updateTempBasalRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Update
+     - PUT /api/v4/insulin/temp-basals/{id}
+     - Updates an existing record by ID and returns the updated record. Returns `404 Not Found` if the record does not exist, and `400 Bad Request` if the request has no `Timestamp`.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path) The unique identifier of the record to update. 
+     - parameter updateTempBasalRequest: (body) The data to apply to the existing record. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TempBasal> 
+     */
+    open class func tempBasalUpdateWithRequestBuilder(id: String, updateTempBasalRequest: UpdateTempBasalRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TempBasal> {
+        var localVariablePath = "/api/v4/insulin/temp-basals/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: updateTempBasalRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TempBasal>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

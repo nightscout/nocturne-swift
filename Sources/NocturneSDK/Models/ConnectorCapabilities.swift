@@ -13,12 +13,16 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
     public var supportsHistoricalSync: Bool?
     public var maxHistoricalDays: Int?
     public var supportsManualSync: Bool?
+    public var savedSecretStopsAt: Date?
+    public var savedSecretMakesNoCredential: Bool?
 
-    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, maxHistoricalDays: Int? = nil, supportsManualSync: Bool? = nil) {
+    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, maxHistoricalDays: Int? = nil, supportsManualSync: Bool? = nil, savedSecretStopsAt: Date? = nil, savedSecretMakesNoCredential: Bool? = nil) {
         self.supportedDataTypes = supportedDataTypes
         self.supportsHistoricalSync = supportsHistoricalSync
         self.maxHistoricalDays = maxHistoricalDays
         self.supportsManualSync = supportsManualSync
+        self.savedSecretStopsAt = savedSecretStopsAt
+        self.savedSecretMakesNoCredential = savedSecretMakesNoCredential
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +30,8 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
         case supportsHistoricalSync
         case maxHistoricalDays
         case supportsManualSync
+        case savedSecretStopsAt
+        case savedSecretMakesNoCredential
     }
 
     // Encodable protocol methods
@@ -36,6 +42,8 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
         try container.encodeIfPresent(supportsHistoricalSync, forKey: .supportsHistoricalSync)
         try container.encodeIfPresent(maxHistoricalDays, forKey: .maxHistoricalDays)
         try container.encodeIfPresent(supportsManualSync, forKey: .supportsManualSync)
+        try container.encodeIfPresent(savedSecretStopsAt, forKey: .savedSecretStopsAt)
+        try container.encodeIfPresent(savedSecretMakesNoCredential, forKey: .savedSecretMakesNoCredential)
     }
 }
 

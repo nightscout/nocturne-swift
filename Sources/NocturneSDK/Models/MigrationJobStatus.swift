@@ -23,9 +23,11 @@ public struct MigrationJobStatus: Sendable, Codable, Hashable {
     public var estimatedTimeRemaining: String?
     /** Whether ErrorMessage reports a fault. A run that completed carrying only a skip — a read-only API secret cannot list sign-ins, which is the ordinary setup — has a message to show and nothing to warn about, and history has no per-collection detail of its own to tell the two apart with. */
     public var hasFailures: Bool?
+    /** Whether the newest part of the range has been read from every collection, so the app has current data to show while a live run reads the older history. A Nightscout API run reads that part first; a MongoDB run reads each collection whole, so it says this only once it has completed. */
+    public var recentDataReady: Bool?
     public var collectionProgress: [String: CollectionProgress]?
 
-    public init(jobId: String? = nil, state: MigrationJobState? = nil, progressPercentage: Double? = nil, currentOperation: String? = nil, phase: MigrationPhase? = nil, currentCollection: String? = nil, errorMessage: String? = nil, startedAt: Date? = nil, completedAt: Date? = nil, estimatedTimeRemaining: String? = nil, hasFailures: Bool? = nil, collectionProgress: [String: CollectionProgress]? = nil) {
+    public init(jobId: String? = nil, state: MigrationJobState? = nil, progressPercentage: Double? = nil, currentOperation: String? = nil, phase: MigrationPhase? = nil, currentCollection: String? = nil, errorMessage: String? = nil, startedAt: Date? = nil, completedAt: Date? = nil, estimatedTimeRemaining: String? = nil, hasFailures: Bool? = nil, recentDataReady: Bool? = nil, collectionProgress: [String: CollectionProgress]? = nil) {
         self.jobId = jobId
         self.state = state
         self.progressPercentage = progressPercentage
@@ -37,6 +39,7 @@ public struct MigrationJobStatus: Sendable, Codable, Hashable {
         self.completedAt = completedAt
         self.estimatedTimeRemaining = estimatedTimeRemaining
         self.hasFailures = hasFailures
+        self.recentDataReady = recentDataReady
         self.collectionProgress = collectionProgress
     }
 
@@ -52,6 +55,7 @@ public struct MigrationJobStatus: Sendable, Codable, Hashable {
         case completedAt
         case estimatedTimeRemaining
         case hasFailures
+        case recentDataReady
         case collectionProgress
     }
 
@@ -70,6 +74,7 @@ public struct MigrationJobStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(completedAt, forKey: .completedAt)
         try container.encodeIfPresent(estimatedTimeRemaining, forKey: .estimatedTimeRemaining)
         try container.encodeIfPresent(hasFailures, forKey: .hasFailures)
+        try container.encodeIfPresent(recentDataReady, forKey: .recentDataReady)
         try container.encodeIfPresent(collectionProgress, forKey: .collectionProgress)
     }
 }

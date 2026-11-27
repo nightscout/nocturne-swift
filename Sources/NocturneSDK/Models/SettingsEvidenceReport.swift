@@ -10,6 +10,8 @@ import Foundation
 public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
 
     public var historyClamped: Bool?
+    public var rangeOutsideHistory: Bool?
+    public var narrowerThanHistoryWindow: Bool?
     public var historyWindowHours: Int?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
     public var primaryRange: LoopAnalysisResolvedRange?
@@ -24,8 +26,10 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
     public var withheldReason: SettingsEvidenceWithheldReason?
     public var rules: SettingsEvidenceRules?
 
-    public init(historyClamped: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: SettingsEvidenceRange? = nil, comparison: SettingsEvidenceRange? = nil, withheldReason: SettingsEvidenceWithheldReason? = nil, rules: SettingsEvidenceRules? = nil) {
+    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: SettingsEvidenceRange? = nil, comparison: SettingsEvidenceRange? = nil, withheldReason: SettingsEvidenceWithheldReason? = nil, rules: SettingsEvidenceRules? = nil) {
         self.historyClamped = historyClamped
+        self.rangeOutsideHistory = rangeOutsideHistory
+        self.narrowerThanHistoryWindow = narrowerThanHistoryWindow
         self.historyWindowHours = historyWindowHours
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
         self.primaryRange = primaryRange
@@ -43,6 +47,8 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case historyClamped
+        case rangeOutsideHistory
+        case narrowerThanHistoryWindow
         case historyWindowHours
         case timeZoneUnavailableReason
         case primaryRange
@@ -63,6 +69,8 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(historyClamped, forKey: .historyClamped)
+        try container.encodeIfPresent(rangeOutsideHistory, forKey: .rangeOutsideHistory)
+        try container.encodeIfPresent(narrowerThanHistoryWindow, forKey: .narrowerThanHistoryWindow)
         try container.encodeIfPresent(historyWindowHours, forKey: .historyWindowHours)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
         try container.encodeIfPresent(primaryRange, forKey: .primaryRange)

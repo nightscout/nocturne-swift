@@ -19,10 +19,14 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
     public var allowThroughDnd: Bool?
     public var autoResolveEnabled: Bool?
     public var autoResolveParams: JSONValue?
+    /** One of AlertRuleOnUnknown; null is hold. */
+    public var onUnknown: String?
+    /** In AlertRuleGlucoseFreshness's range; null is the engine's default. */
+    public var glucoseFreshnessMinutes: Int?
     public var clientConfiguration: JSONValue?
     public var channels: [CreateAlertRuleChannelRequest]?
 
-    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil) {
+    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil) {
         self.name = name
         self.description = description
         self.conditionType = conditionType
@@ -33,6 +37,8 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         self.allowThroughDnd = allowThroughDnd
         self.autoResolveEnabled = autoResolveEnabled
         self.autoResolveParams = autoResolveParams
+        self.onUnknown = onUnknown
+        self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
         self.clientConfiguration = clientConfiguration
         self.channels = channels
     }
@@ -48,6 +54,8 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         case allowThroughDnd
         case autoResolveEnabled
         case autoResolveParams
+        case onUnknown
+        case glucoseFreshnessMinutes
         case clientConfiguration
         case channels
     }
@@ -66,6 +74,8 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(allowThroughDnd, forKey: .allowThroughDnd)
         try container.encodeIfPresent(autoResolveEnabled, forKey: .autoResolveEnabled)
         try container.encodeIfPresent(autoResolveParams, forKey: .autoResolveParams)
+        try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
+        try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
         try container.encodeIfPresent(clientConfiguration, forKey: .clientConfiguration)
         try container.encodeIfPresent(channels, forKey: .channels)
     }

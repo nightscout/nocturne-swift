@@ -16,5 +16,12 @@ public enum EventAnchorKind: String, Sendable, Codable, CaseIterable, CaseIterab
     case overrideStart = "OverrideStart"
     case temporaryTargetStart = "TemporaryTargetStart"
     case unannouncedRise = "UnannouncedRise"
+    case lowStart = "LowStart"
+    case highStart = "HighStart"
+    case siteChange = "SiteChange"
+    case sleepStart = "SleepStart"
+    case wake = "Wake"
+    case lowTreatment = "LowTreatment"
+    case anyBolus = "AnyBolus"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

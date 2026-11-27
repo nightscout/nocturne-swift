@@ -27,8 +27,9 @@ public struct CarbIntake: Sendable, Codable, Hashable {
     public var absorptionTime: Int?
     public var fatGrams: Double?
     public var proteinGrams: Double?
+    public var foodType: String?
 
-    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, carbs: Double? = nil, syncIdentifier: String? = nil, carbTime: Double? = nil, absorptionTime: Int? = nil, fatGrams: Double? = nil, proteinGrams: Double? = nil) {
+    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, carbs: Double? = nil, syncIdentifier: String? = nil, carbTime: Double? = nil, absorptionTime: Int? = nil, fatGrams: Double? = nil, proteinGrams: Double? = nil, foodType: String? = nil) {
         self.id = id
         self.timestamp = timestamp
         self.mills = mills
@@ -47,6 +48,7 @@ public struct CarbIntake: Sendable, Codable, Hashable {
         self.absorptionTime = absorptionTime
         self.fatGrams = fatGrams
         self.proteinGrams = proteinGrams
+        self.foodType = foodType
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -68,6 +70,7 @@ public struct CarbIntake: Sendable, Codable, Hashable {
         case absorptionTime
         case fatGrams
         case proteinGrams
+        case foodType
     }
 
     // Encodable protocol methods
@@ -92,6 +95,7 @@ public struct CarbIntake: Sendable, Codable, Hashable {
         try container.encodeIfPresent(absorptionTime, forKey: .absorptionTime)
         try container.encodeIfPresent(fatGrams, forKey: .fatGrams)
         try container.encodeIfPresent(proteinGrams, forKey: .proteinGrams)
+        try container.encodeIfPresent(foodType, forKey: .foodType)
     }
 }
 

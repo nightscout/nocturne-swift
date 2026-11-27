@@ -27,8 +27,9 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
     /** Prediction interval in minutes */
     public var intervalMinutes: Int?
     public var predictions: PredictionCurves?
+    public var algorithm: AidAlgorithm?
 
-    public init(timestamp: Date? = nil, currentBg: Double? = nil, delta: Double? = nil, eventualBg: Double? = nil, iob: Double? = nil, cob: Double? = nil, sensitivityRatio: Double? = nil, intervalMinutes: Int? = nil, predictions: PredictionCurves? = nil) {
+    public init(timestamp: Date? = nil, currentBg: Double? = nil, delta: Double? = nil, eventualBg: Double? = nil, iob: Double? = nil, cob: Double? = nil, sensitivityRatio: Double? = nil, intervalMinutes: Int? = nil, predictions: PredictionCurves? = nil, algorithm: AidAlgorithm? = nil) {
         self.timestamp = timestamp
         self.currentBg = currentBg
         self.delta = delta
@@ -38,6 +39,7 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
         self.sensitivityRatio = sensitivityRatio
         self.intervalMinutes = intervalMinutes
         self.predictions = predictions
+        self.algorithm = algorithm
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -50,6 +52,7 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
         case sensitivityRatio
         case intervalMinutes
         case predictions
+        case algorithm
     }
 
     // Encodable protocol methods
@@ -65,6 +68,7 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(sensitivityRatio, forKey: .sensitivityRatio)
         try container.encodeIfPresent(intervalMinutes, forKey: .intervalMinutes)
         try container.encodeIfPresent(predictions, forKey: .predictions)
+        try container.encodeIfPresent(algorithm, forKey: .algorithm)
     }
 }
 
