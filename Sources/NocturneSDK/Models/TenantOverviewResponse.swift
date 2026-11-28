@@ -11,15 +11,21 @@ public struct TenantOverviewResponse: Sendable, Codable, Hashable {
 
     public var tenants: [TenantOverviewItem]?
     public var hiddenCount: Int?
+    public var peopleWithRulesPending: Int?
+    public var ruleTeams: [TenantOverviewRuleTeam]?
 
-    public init(tenants: [TenantOverviewItem]? = nil, hiddenCount: Int? = nil) {
+    public init(tenants: [TenantOverviewItem]? = nil, hiddenCount: Int? = nil, peopleWithRulesPending: Int? = nil, ruleTeams: [TenantOverviewRuleTeam]? = nil) {
         self.tenants = tenants
         self.hiddenCount = hiddenCount
+        self.peopleWithRulesPending = peopleWithRulesPending
+        self.ruleTeams = ruleTeams
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case tenants
         case hiddenCount
+        case peopleWithRulesPending
+        case ruleTeams
     }
 
     // Encodable protocol methods
@@ -28,6 +34,8 @@ public struct TenantOverviewResponse: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(tenants, forKey: .tenants)
         try container.encodeIfPresent(hiddenCount, forKey: .hiddenCount)
+        try container.encodeIfPresent(peopleWithRulesPending, forKey: .peopleWithRulesPending)
+        try container.encodeIfPresent(ruleTeams, forKey: .ruleTeams)
     }
 }
 

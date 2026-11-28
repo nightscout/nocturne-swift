@@ -373,7 +373,7 @@ open class ServicesAPI {
     /**
      Get connector capabilities
      - GET /api/v4/services/connectors/{id}/capabilities
-     - Get capabilities for a specific connector, and when an API secret the caller saves on it stops.
+     - Get capabilities for a specific connector, and when an API secret the caller saves on it stops. The history reach is the one the tenant's connector configuration has for a caller holding connectors.read, else the one the connector declares.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -716,7 +716,7 @@ open class ServicesAPI {
      Reset connector cursor
      
      - parameter id: (path) Connector ID (e.g., \&quot;nightscout\&quot;, \&quot;dexcom\&quot;). 
-     - parameter resetCursorRequest: (body) Optional lower bound and data-type filter. Omit from to re-pull all available history; omit dataTypes to reset every supported type. 
+     - parameter resetCursorRequest: (body) Optional lower bound and data-type filter. Omit from to re-pull from the beginning (From); omit dataTypes to reset every supported type. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SyncResult
      */
@@ -735,7 +735,7 @@ open class ServicesAPI {
        - type: oauth2
        - name: oauth2
      - parameter id: (path) Connector ID (e.g., \&quot;nightscout\&quot;, \&quot;dexcom\&quot;). 
-     - parameter resetCursorRequest: (body) Optional lower bound and data-type filter. Omit from to re-pull all available history; omit dataTypes to reset every supported type. 
+     - parameter resetCursorRequest: (body) Optional lower bound and data-type filter. Omit from to re-pull from the beginning (From); omit dataTypes to reset every supported type. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SyncResult> 
      */
@@ -764,7 +764,7 @@ open class ServicesAPI {
      Trigger connector sync
      
      - parameter id: (path) Connector ID (e.g., \&quot;dexcom\&quot;, \&quot;tidepool\&quot;) 
-     - parameter syncRequest: (body) Sync request parameters (date range and data types) 
+     - parameter syncRequest: (body) Sync request parameters (date range and data types). A null from with a to syncs from the beginning; see From. A request with neither runs the scheduled catch-up; see IsCatchUp. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SyncResult
      */
@@ -783,7 +783,7 @@ open class ServicesAPI {
        - type: oauth2
        - name: oauth2
      - parameter id: (path) Connector ID (e.g., \&quot;dexcom\&quot;, \&quot;tidepool\&quot;) 
-     - parameter syncRequest: (body) Sync request parameters (date range and data types) 
+     - parameter syncRequest: (body) Sync request parameters (date range and data types). A null from with a to syncs from the beginning; see From. A request with neither runs the scheduled catch-up; see IsCatchUp. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SyncResult> 
      */

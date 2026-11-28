@@ -14,13 +14,15 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
     public var previousFrom: Date?
     public var previousTo: Date?
     public var people: [TenantReviewPerson]?
+    public var peopleWithRulesPending: Int?
 
-    public init(from: Date? = nil, to: Date? = nil, previousFrom: Date? = nil, previousTo: Date? = nil, people: [TenantReviewPerson]? = nil) {
+    public init(from: Date? = nil, to: Date? = nil, previousFrom: Date? = nil, previousTo: Date? = nil, people: [TenantReviewPerson]? = nil, peopleWithRulesPending: Int? = nil) {
         self.from = from
         self.to = to
         self.previousFrom = previousFrom
         self.previousTo = previousTo
         self.people = people
+        self.peopleWithRulesPending = peopleWithRulesPending
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -29,6 +31,7 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
         case previousFrom
         case previousTo
         case people
+        case peopleWithRulesPending
     }
 
     // Encodable protocol methods
@@ -40,6 +43,7 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(previousFrom, forKey: .previousFrom)
         try container.encodeIfPresent(previousTo, forKey: .previousTo)
         try container.encodeIfPresent(people, forKey: .people)
+        try container.encodeIfPresent(peopleWithRulesPending, forKey: .peopleWithRulesPending)
     }
 }
 

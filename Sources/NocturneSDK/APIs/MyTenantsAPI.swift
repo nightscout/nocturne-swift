@@ -140,58 +140,56 @@ open class MyTenantsAPI {
     /**
      Get overview
      
-     - parameter group: (query) One of the caller&#39;s groups (GetGroups); 404 for any other. (optional)
+     - parameter peopleOverviewRequest: (body) The group, the flag rules and the query. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TenantOverviewResponse
      */
-    open class func myTenantsGetOverview(group: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantOverviewResponse {
-        return try await myTenantsGetOverviewWithRequestBuilder(group: group, apiConfiguration: apiConfiguration).execute().body
+    open class func myTenantsGetOverview(peopleOverviewRequest: PeopleOverviewRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantOverviewResponse {
+        return try await myTenantsGetOverviewWithRequestBuilder(peopleOverviewRequest: peopleOverviewRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Get overview
-     - GET /api/v4/me/tenants/overview
-     - Returns every person the caller may read glucose for, as GetOverviewAsync orders them, or with group only that group's (GetGroupOverviewAsync).
+     - POST /api/v4/me/tenants/overview
+     - Returns the people the caller may read glucose for that the query keeps, in its order: everyone, as GetOverviewAsync orders them, or with a group only that group's (GetGroupOverviewAsync). A read: a POST only so the query travels in the body.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter group: (query) One of the caller&#39;s groups (GetGroups); 404 for any other. (optional)
+     - parameter peopleOverviewRequest: (body) The group, the flag rules and the query. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TenantOverviewResponse> 
      */
-    open class func myTenantsGetOverviewWithRequestBuilder(group: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantOverviewResponse> {
+    open class func myTenantsGetOverviewWithRequestBuilder(peopleOverviewRequest: PeopleOverviewRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantOverviewResponse> {
         let localVariablePath = "/api/v4/me/tenants/overview"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters: [String: any Sendable]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: peopleOverviewRequest, codableHelper: apiConfiguration.codableHelper)
 
-        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "group": (wrappedValue: group?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-        ])
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<TenantOverviewResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
      Get person
      
      - parameter tenantId: (query) The person&#39;s tenant. 
+     - parameter rules: (query) The flag rules judged beside the fixed reasons; the fixed reasons only when not given. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TenantPersonDetail
      */
-    open class func myTenantsGetPerson(tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantPersonDetail {
-        return try await myTenantsGetPersonWithRequestBuilder(tenantId: tenantId, apiConfiguration: apiConfiguration).execute().body
+    open class func myTenantsGetPerson(tenantId: String, rules: OverviewRuleSet? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantPersonDetail {
+        return try await myTenantsGetPersonWithRequestBuilder(tenantId: tenantId, rules: rules, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -204,10 +202,11 @@ open class MyTenantsAPI {
        - type: oauth2
        - name: oauth2
      - parameter tenantId: (query) The person&#39;s tenant. 
+     - parameter rules: (query) The flag rules judged beside the fixed reasons; the fixed reasons only when not given. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TenantPersonDetail> 
      */
-    open class func myTenantsGetPersonWithRequestBuilder(tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantPersonDetail> {
+    open class func myTenantsGetPersonWithRequestBuilder(tenantId: String, rules: OverviewRuleSet? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantPersonDetail> {
         let localVariablePath = "/api/v4/me/tenants/overview/person"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -215,6 +214,7 @@ open class MyTenantsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "tenantId": (wrappedValue: tenantId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "rules": (wrappedValue: rules?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
@@ -231,50 +231,44 @@ open class MyTenantsAPI {
     /**
      Get review
      
-     - parameter group: (query) One of the caller&#39;s groups (GetGroups); 404 for any other. (optional)
-     - parameter days: (query) The length of the period: 14, 30 or 90. (optional, default to 14)
+     - parameter peopleReviewRequest: (body) The group, the period, the flag rules and the query. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TenantReviewResponse
      */
-    open class func myTenantsGetReview(group: String? = nil, days: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantReviewResponse {
-        return try await myTenantsGetReviewWithRequestBuilder(group: group, days: days, apiConfiguration: apiConfiguration).execute().body
+    open class func myTenantsGetReview(peopleReviewRequest: PeopleReviewRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantReviewResponse {
+        return try await myTenantsGetReviewWithRequestBuilder(peopleReviewRequest: peopleReviewRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Get review
-     - GET /api/v4/me/tenants/overview/review
-     - Returns the period statistics of every person GetOverview lists for the same group (GetReviewAsync).
+     - POST /api/v4/me/tenants/overview/review
+     - Returns the period statistics of every person GetOverview lists for the same group, rules and query (GetReviewAsync). A read: a POST only so the query travels in the body.
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter group: (query) One of the caller&#39;s groups (GetGroups); 404 for any other. (optional)
-     - parameter days: (query) The length of the period: 14, 30 or 90. (optional, default to 14)
+     - parameter peopleReviewRequest: (body) The group, the period, the flag rules and the query. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TenantReviewResponse> 
      */
-    open class func myTenantsGetReviewWithRequestBuilder(group: String? = nil, days: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantReviewResponse> {
+    open class func myTenantsGetReviewWithRequestBuilder(peopleReviewRequest: PeopleReviewRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantReviewResponse> {
         let localVariablePath = "/api/v4/me/tenants/overview/review"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters: [String: any Sendable]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: peopleReviewRequest, codableHelper: apiConfiguration.codableHelper)
 
-        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "group": (wrappedValue: group?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "days": (wrappedValue: days?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-        ])
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<TenantReviewResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
-        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

@@ -46,5 +46,8 @@ public enum AlertConditionType: String, Sendable, Codable, CaseIterable, CaseIte
     case sensorState = "sensor_state"
     case eventualGlucose = "eventual_glucose"
     case carbsRequired = "carbs_required"
+    case glucoseChange = "glucose_change"
+    case glucoseCount = "glucose_count"
+    case glucoseExtreme = "glucose_extreme"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

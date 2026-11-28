@@ -442,7 +442,7 @@ open class AlertsAPI {
     /**
      Snooze instance
      - POST /api/v4/alerts/instances/{instanceId}/snooze
-     - Snooze an alert instance: no notification is sent for it, on any channel, until Minutes from now. The alert stays active and unacknowledged, and re-notifies when the snooze lapses if it is still firing. Snoozing again replaces the window. Returns 409 when the instance is already resolved or has used the rule's snooze.maxCount (SmartSnoozeConfig), a count shared with the sweep's smart-snooze extensions. Also accepts alerts.acknowledge, which a Nightscout token holding notifications:*:ack carries.
+     - Snooze an alert instance: no notification is sent for it, on any channel, until Minutes from now. The alert stays active and unacknowledged, and re-notifies when the snooze lapses if it is still firing. Snoozing again replaces the window. Returns 409 when the instance is already resolved or has used the rule's snooze.maxCount (docs/alerts/engine-semantics.md §6.5), a count shared with the sweep's smart-snooze extensions. Also accepts alerts.acknowledge, which a Nightscout token holding notifications:*:ack carries.
      - Bearer Token:
        - type: http
        - name: bearer

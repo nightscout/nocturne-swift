@@ -10,7 +10,7 @@ import Foundation
 /** Request body for a cross-tenant cursor reset. Mirrors the per-tenant ResetCursorRequest shape. */
 public struct AdminResetCursorsRequest: Sendable, Codable, Hashable {
 
-    /** Optional lower bound for the re-pull. When null, all available history is re-ingested. */
+    /** Optional lower bound for the re-pull. When null, it re-pulls from the beginning (From). */
     public var from: Date?
     /** Optional set of data types to reset. When null or empty, every supported data type is reset. */
     public var dataTypes: [SyncDataType]?

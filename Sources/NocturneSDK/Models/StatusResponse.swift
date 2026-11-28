@@ -29,10 +29,12 @@ public struct StatusResponse: Sendable, Codable, Hashable {
     public var build: String?
     public var isDemo: Bool?
     public var nextResetAt: Date?
+    public var nextVisitorResetAt: Date?
+    public var demoKind: String?
     public var anonymousReadAccess: Bool?
     public var tenantSlug: String?
 
-    public init(status: String? = nil, name: String? = nil, version: String? = nil, nocturneVersion: String? = nil, apiVersion: String? = nil, serverTime: Date? = nil, serverTimeEpoch: Int64? = nil, enabled: [String]? = nil, apiEnabled: Bool? = nil, roles: [String]? = nil, settings: [String: JSONValue]? = nil, extendedSettings: [String: JSONValue]? = nil, careportalEnabled: Bool? = nil, boluscalcEnabled: Bool? = nil, authorized: JSONValue? = nil, runtimeState: String? = nil, head: String? = nil, build: String? = nil, isDemo: Bool? = nil, nextResetAt: Date? = nil, anonymousReadAccess: Bool? = nil, tenantSlug: String? = nil) {
+    public init(status: String? = nil, name: String? = nil, version: String? = nil, nocturneVersion: String? = nil, apiVersion: String? = nil, serverTime: Date? = nil, serverTimeEpoch: Int64? = nil, enabled: [String]? = nil, apiEnabled: Bool? = nil, roles: [String]? = nil, settings: [String: JSONValue]? = nil, extendedSettings: [String: JSONValue]? = nil, careportalEnabled: Bool? = nil, boluscalcEnabled: Bool? = nil, authorized: JSONValue? = nil, runtimeState: String? = nil, head: String? = nil, build: String? = nil, isDemo: Bool? = nil, nextResetAt: Date? = nil, nextVisitorResetAt: Date? = nil, demoKind: String? = nil, anonymousReadAccess: Bool? = nil, tenantSlug: String? = nil) {
         self.status = status
         self.name = name
         self.version = version
@@ -53,6 +55,8 @@ public struct StatusResponse: Sendable, Codable, Hashable {
         self.build = build
         self.isDemo = isDemo
         self.nextResetAt = nextResetAt
+        self.nextVisitorResetAt = nextVisitorResetAt
+        self.demoKind = demoKind
         self.anonymousReadAccess = anonymousReadAccess
         self.tenantSlug = tenantSlug
     }
@@ -78,6 +82,8 @@ public struct StatusResponse: Sendable, Codable, Hashable {
         case build
         case isDemo
         case nextResetAt
+        case nextVisitorResetAt
+        case demoKind
         case anonymousReadAccess
         case tenantSlug
     }
@@ -106,6 +112,8 @@ public struct StatusResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(build, forKey: .build)
         try container.encodeIfPresent(isDemo, forKey: .isDemo)
         try container.encodeIfPresent(nextResetAt, forKey: .nextResetAt)
+        try container.encodeIfPresent(nextVisitorResetAt, forKey: .nextVisitorResetAt)
+        try container.encodeIfPresent(demoKind, forKey: .demoKind)
         try container.encodeIfPresent(anonymousReadAccess, forKey: .anonymousReadAccess)
         try container.encodeIfPresent(tenantSlug, forKey: .tenantSlug)
     }

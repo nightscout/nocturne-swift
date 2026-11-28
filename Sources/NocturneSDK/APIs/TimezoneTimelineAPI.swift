@@ -140,7 +140,7 @@ open class TimezoneTimelineAPI {
     /**
      Recorrect
      
-     - parameter recorrectRequest: (body) Optional lower bound (UTC). When null, the connector&#39;s default window is used. 
+     - parameter recorrectRequest: (body) Optional lower bound (UTC). When null, a Glooko full walk (FullWalkStart). 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RecorrectResult
      */
@@ -158,7 +158,7 @@ open class TimezoneTimelineAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter recorrectRequest: (body) Optional lower bound (UTC). When null, the connector&#39;s default window is used. 
+     - parameter recorrectRequest: (body) Optional lower bound (UTC). When null, a Glooko full walk (FullWalkStart). 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<RecorrectResult> 
      */

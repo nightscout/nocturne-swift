@@ -16,17 +16,25 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
     public var limitTo24Hours: Bool?
     /** True when the caller is the demo tenant's shared visitor account, which every DenyDemoSubjectAttribute endpoint refuses whatever Scopes grants. */
     public var refusedAsDemoSubject: Bool?
+    /** True when the caller is a demo subject the gate also refuses the StaffWrite writes: their saved views and their own flag rules. */
+    public var refusedStaffWritesAsDemoSubject: Bool?
+    /** The demo persona the caller was signed in as, a SessionPersona value, or null for any other caller, the demo's personal member included. */
+    public var demoPersona: String?
 
-    public init(scopes: [String]? = nil, limitTo24Hours: Bool? = nil, refusedAsDemoSubject: Bool? = nil) {
+    public init(scopes: [String]? = nil, limitTo24Hours: Bool? = nil, refusedAsDemoSubject: Bool? = nil, refusedStaffWritesAsDemoSubject: Bool? = nil, demoPersona: String? = nil) {
         self.scopes = scopes
         self.limitTo24Hours = limitTo24Hours
         self.refusedAsDemoSubject = refusedAsDemoSubject
+        self.refusedStaffWritesAsDemoSubject = refusedStaffWritesAsDemoSubject
+        self.demoPersona = demoPersona
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case scopes
         case limitTo24Hours
         case refusedAsDemoSubject
+        case refusedStaffWritesAsDemoSubject
+        case demoPersona
     }
 
     // Encodable protocol methods
@@ -36,6 +44,8 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(scopes, forKey: .scopes)
         try container.encodeIfPresent(limitTo24Hours, forKey: .limitTo24Hours)
         try container.encodeIfPresent(refusedAsDemoSubject, forKey: .refusedAsDemoSubject)
+        try container.encodeIfPresent(refusedStaffWritesAsDemoSubject, forKey: .refusedStaffWritesAsDemoSubject)
+        try container.encodeIfPresent(demoPersona, forKey: .demoPersona)
     }
 }
 

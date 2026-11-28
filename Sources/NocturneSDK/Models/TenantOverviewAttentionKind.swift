@@ -13,5 +13,6 @@ public enum TenantOverviewAttentionKind: String, Sendable, Codable, CaseIterable
     case noRecentReading = "NoRecentReading"
     case activeAlert = "ActiveAlert"
     case trackerDue = "TrackerDue"
+    case flagRule = "FlagRule"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

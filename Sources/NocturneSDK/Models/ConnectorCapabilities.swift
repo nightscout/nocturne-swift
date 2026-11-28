@@ -11,15 +11,15 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
 
     public var supportedDataTypes: [String]?
     public var supportsHistoricalSync: Bool?
-    public var maxHistoricalDays: Int?
+    public var historyReach: ConnectorHistoryReach?
     public var supportsManualSync: Bool?
     public var savedSecretStopsAt: Date?
     public var savedSecretMakesNoCredential: Bool?
 
-    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, maxHistoricalDays: Int? = nil, supportsManualSync: Bool? = nil, savedSecretStopsAt: Date? = nil, savedSecretMakesNoCredential: Bool? = nil) {
+    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, historyReach: ConnectorHistoryReach? = nil, supportsManualSync: Bool? = nil, savedSecretStopsAt: Date? = nil, savedSecretMakesNoCredential: Bool? = nil) {
         self.supportedDataTypes = supportedDataTypes
         self.supportsHistoricalSync = supportsHistoricalSync
-        self.maxHistoricalDays = maxHistoricalDays
+        self.historyReach = historyReach
         self.supportsManualSync = supportsManualSync
         self.savedSecretStopsAt = savedSecretStopsAt
         self.savedSecretMakesNoCredential = savedSecretMakesNoCredential
@@ -28,7 +28,7 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case supportedDataTypes
         case supportsHistoricalSync
-        case maxHistoricalDays
+        case historyReach
         case supportsManualSync
         case savedSecretStopsAt
         case savedSecretMakesNoCredential
@@ -40,7 +40,7 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(supportedDataTypes, forKey: .supportedDataTypes)
         try container.encodeIfPresent(supportsHistoricalSync, forKey: .supportsHistoricalSync)
-        try container.encodeIfPresent(maxHistoricalDays, forKey: .maxHistoricalDays)
+        try container.encodeIfPresent(historyReach, forKey: .historyReach)
         try container.encodeIfPresent(supportsManualSync, forKey: .supportsManualSync)
         try container.encodeIfPresent(savedSecretStopsAt, forKey: .savedSecretStopsAt)
         try container.encodeIfPresent(savedSecretMakesNoCredential, forKey: .savedSecretMakesNoCredential)

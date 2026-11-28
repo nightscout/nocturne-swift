@@ -26,12 +26,14 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
     public var minBg: Double?
     /** High BG target (mg/dL). */
     public var maxBg: Double?
+    /** True when min_bg and max_bg are the fallback defaults, not a stored target schedule; a client sends no targets to its alert engine for the segment, as the server leaves them absent. */
+    public var defaultTargets: Bool?
     /** Insulin activity peak (minutes). */
     public var peak: Int?
     /** Insulin activity curve model name (e.g. \"rapid-acting\"). */
     public var curve: String?
 
-    public init(startMills: Int64? = nil, endMills: Int64? = nil, dia: Double? = nil, basal: Double? = nil, sens: Double? = nil, carbRatio: Double? = nil, minBg: Double? = nil, maxBg: Double? = nil, peak: Int? = nil, curve: String? = nil) {
+    public init(startMills: Int64? = nil, endMills: Int64? = nil, dia: Double? = nil, basal: Double? = nil, sens: Double? = nil, carbRatio: Double? = nil, minBg: Double? = nil, maxBg: Double? = nil, defaultTargets: Bool? = nil, peak: Int? = nil, curve: String? = nil) {
         self.startMills = startMills
         self.endMills = endMills
         self.dia = dia
@@ -40,6 +42,7 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
         self.carbRatio = carbRatio
         self.minBg = minBg
         self.maxBg = maxBg
+        self.defaultTargets = defaultTargets
         self.peak = peak
         self.curve = curve
     }
@@ -53,6 +56,7 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
         case carbRatio = "carb_ratio"
         case minBg = "min_bg"
         case maxBg = "max_bg"
+        case defaultTargets = "default_targets"
         case peak
         case curve
     }
@@ -69,6 +73,7 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
         try container.encodeIfPresent(carbRatio, forKey: .carbRatio)
         try container.encodeIfPresent(minBg, forKey: .minBg)
         try container.encodeIfPresent(maxBg, forKey: .maxBg)
+        try container.encodeIfPresent(defaultTargets, forKey: .defaultTargets)
         try container.encodeIfPresent(peak, forKey: .peak)
         try container.encodeIfPresent(curve, forKey: .curve)
     }

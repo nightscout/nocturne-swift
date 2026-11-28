@@ -14,15 +14,19 @@ public struct ProfileSnapshotResponse: Sendable, Codable, Hashable {
     public var fetchedAtMills: Int64?
     /** Ascending, contiguous, gap/overlap-free segments covering [now, now+24h). */
     public var segments: [ProfileSnapshotSegment]?
+    /** True when the tenant has no therapy data, so basal, sensitivity, carb ratio and targets are defaults; a client sends no targets to its alert engine for it, as the server leaves them absent. */
+    public var usesDefaults: Bool?
 
-    public init(fetchedAtMills: Int64? = nil, segments: [ProfileSnapshotSegment]? = nil) {
+    public init(fetchedAtMills: Int64? = nil, segments: [ProfileSnapshotSegment]? = nil, usesDefaults: Bool? = nil) {
         self.fetchedAtMills = fetchedAtMills
         self.segments = segments
+        self.usesDefaults = usesDefaults
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case fetchedAtMills = "fetched_at_mills"
         case segments
+        case usesDefaults = "uses_defaults"
     }
 
     // Encodable protocol methods
@@ -31,6 +35,7 @@ public struct ProfileSnapshotResponse: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(fetchedAtMills, forKey: .fetchedAtMills)
         try container.encodeIfPresent(segments, forKey: .segments)
+        try container.encodeIfPresent(usesDefaults, forKey: .usesDefaults)
     }
 }
 

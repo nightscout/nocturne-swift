@@ -11,6 +11,7 @@ import Foundation
 public enum AlertPayloadKind: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case excursion = "excursion"
     case unevaluable = "unevaluable"
+    case partlyUnevaluable = "partly_unevaluable"
     case held = "held"
     case heldClosed = "held_closed"
     case unknownDefaultOpenApi = "unknown_default_open_api"

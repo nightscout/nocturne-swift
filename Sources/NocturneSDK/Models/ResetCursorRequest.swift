@@ -10,7 +10,7 @@ import Foundation
 /** Request body for resetting a connector&#39;s sync cursor and re-pulling history. */
 public struct ResetCursorRequest: Sendable, Codable, Hashable {
 
-    /** Optional lower bound for the re-pull. When null, no lower bound is applied and all available history is re-ingested. */
+    /** Optional lower bound for the re-pull. When null, it re-pulls from the beginning (From). */
     public var from: Date?
     /** Optional set of data types to reset. When null or empty, every data type the connector supports is re-pulled. */
     public var dataTypes: [SyncDataType]?

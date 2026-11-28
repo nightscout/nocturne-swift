@@ -17,18 +17,18 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
     public var field: CustomReportField
     /** period: over the last N days, kept for up to 15 minutes; live: as it is now, read every time, with no range. */
     public var kind: String
-    /** Measured against each person's own target range, whose bound the judgement states. */
-    public var ownRange: Bool
+    /** For a glucose time figure, the target range it is measured against: consensus (one range for everyone) or own (each person's own target range, whose bound the judgement states). Null for any other fact. */
+    public var range: String?
     /** Every scope a caller needs to judge it for a person: the dataset's, the field's own, and reports.read for a period fact. */
     public var scopes: [String]
     /** The longest range a condition on it takes, in days; null for a live fact. */
     public var maxDays: Int?
 
-    public init(dataset: String, field: CustomReportField, kind: String, ownRange: Bool, scopes: [String], maxDays: Int? = nil) {
+    public init(dataset: String, field: CustomReportField, kind: String, range: String? = nil, scopes: [String], maxDays: Int? = nil) {
         self.dataset = dataset
         self.field = field
         self.kind = kind
-        self.ownRange = ownRange
+        self.range = range
         self.scopes = scopes
         self.maxDays = maxDays
     }
@@ -37,7 +37,7 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
         case dataset
         case field
         case kind
-        case ownRange
+        case range
         case scopes
         case maxDays
     }
@@ -49,7 +49,7 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
         try container.encode(dataset, forKey: .dataset)
         try container.encode(field, forKey: .field)
         try container.encode(kind, forKey: .kind)
-        try container.encode(ownRange, forKey: .ownRange)
+        try container.encodeIfPresent(range, forKey: .range)
         try container.encode(scopes, forKey: .scopes)
         try container.encodeIfPresent(maxDays, forKey: .maxDays)
     }

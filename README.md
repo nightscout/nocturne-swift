@@ -181,6 +181,10 @@ Class | Method | HTTP request | Description
 *ClientDevicesAPI* | [**clientDevicesRevoke**](docs/ClientDevicesAPI.md#clientdevicesrevoke) | **DELETE** /api/v4/client-devices/{id} | Revoke
 *ClockFaceAlertsAPI* | [**clockFaceAlertsGetClockAlerts**](docs/ClockFaceAlertsAPI.md#clockfacealertsgetclockalerts) | **GET** /api/v4/clockfaces/{id}/alerts | Get clock alerts
 *ClockFaceAlertsAPI* | [**clockFaceAlertsMarkClockAlertSeen**](docs/ClockFaceAlertsAPI.md#clockfacealertsmarkclockalertseen) | **POST** /api/v4/clockfaces/{id}/alerts/{excursionId}/seen | Mark clock alert seen
+*ClockFaceDataAPI* | [**clockFaceDataGetClockFaceChart**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfacechart) | **GET** /api/v4/clockfaces/{id}/chart | Get clock face chart
+*ClockFaceDataAPI* | [**clockFaceDataGetClockFaceData**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfacedata) | **GET** /api/v4/clockfaces/{id}/data | Get clock face data
+*ClockFaceDataAPI* | [**clockFaceDataGetClockFaceParts**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfaceparts) | **GET** /api/v4/clockfaces/parts | Get clock face parts
+*ClockFaceDataAPI* | [**clockFaceDataPreviewClockFaceData**](docs/ClockFaceDataAPI.md#clockfacedatapreviewclockfacedata) | **POST** /api/v4/clockfaces/preview/data | Preview clock face data
 *ClockFacesAPI* | [**clockFacesCreate**](docs/ClockFacesAPI.md#clockfacescreate) | **POST** /api/v4/clockfaces | Create
 *ClockFacesAPI* | [**clockFacesDelete**](docs/ClockFacesAPI.md#clockfacesdelete) | **DELETE** /api/v4/clockfaces/{id} | Delete
 *ClockFacesAPI* | [**clockFacesGetById**](docs/ClockFacesAPI.md#clockfacesgetbyid) | **GET** /api/v4/clockfaces/{id} | Get by id
@@ -286,6 +290,15 @@ Class | Method | HTTP request | Description
 *DndWindowsAPI* | [**dndWindowsGetActive**](docs/DndWindowsAPI.md#dndwindowsgetactive) | **GET** /api/v4/alerts/dnd/windows/active | Get active
 *ExternalNotificationsAPI* | [**externalNotificationsSend**](docs/ExternalNotificationsAPI.md#externalnotificationssend) | **POST** /api/v4/notifications/external | Send
 *ExternalNotificationsAPI* | [**externalNotificationsWithdraw**](docs/ExternalNotificationsAPI.md#externalnotificationswithdraw) | **DELETE** /api/v4/notifications/external/{key} | Withdraw
+*FlagRulesAPI* | [**flagRulesCreateFlagRule**](docs/FlagRulesAPI.md#flagrulescreateflagrule) | **POST** /api/v4/me/flag-rules | Create flag rule
+*FlagRulesAPI* | [**flagRulesCreateTeamFlagRule**](docs/FlagRulesAPI.md#flagrulescreateteamflagrule) | **POST** /api/v4/me/teams/{teamId}/flag-rules | Create team flag rule
+*FlagRulesAPI* | [**flagRulesDeleteFlagRule**](docs/FlagRulesAPI.md#flagrulesdeleteflagrule) | **DELETE** /api/v4/me/flag-rules/{ruleId} | Delete flag rule
+*FlagRulesAPI* | [**flagRulesDeleteTeamFlagRule**](docs/FlagRulesAPI.md#flagrulesdeleteteamflagrule) | **DELETE** /api/v4/me/teams/{teamId}/flag-rules/{ruleId} | Delete team flag rule
+*FlagRulesAPI* | [**flagRulesGetFlagRuleFacts**](docs/FlagRulesAPI.md#flagrulesgetflagrulefacts) | **GET** /api/v4/me/flag-rules/facts | Get flag rule facts
+*FlagRulesAPI* | [**flagRulesGetFlagRules**](docs/FlagRulesAPI.md#flagrulesgetflagrules) | **GET** /api/v4/me/flag-rules | Get flag rules
+*FlagRulesAPI* | [**flagRulesGetTeamFlagRules**](docs/FlagRulesAPI.md#flagrulesgetteamflagrules) | **GET** /api/v4/me/teams/{teamId}/flag-rules | Get team flag rules
+*FlagRulesAPI* | [**flagRulesUpdateFlagRule**](docs/FlagRulesAPI.md#flagrulesupdateflagrule) | **PUT** /api/v4/me/flag-rules/{ruleId} | Update flag rule
+*FlagRulesAPI* | [**flagRulesUpdateTeamFlagRule**](docs/FlagRulesAPI.md#flagrulesupdateteamflagrule) | **PUT** /api/v4/me/teams/{teamId}/flag-rules/{ruleId} | Update team flag rule
 *FoodsAPI* | [**foodsAddFavorite**](docs/FoodsAPI.md#foodsaddfavorite) | **POST** /api/v4/foods/{foodId}/favorite | Add favorite
 *FoodsAPI* | [**foodsCreateFood**](docs/FoodsAPI.md#foodscreatefood) | **POST** /api/v4/foods | Create food
 *FoodsAPI* | [**foodsDeleteFood**](docs/FoodsAPI.md#foodsdeletefood) | **DELETE** /api/v4/foods/{foodId} | Delete food
@@ -392,9 +405,9 @@ Class | Method | HTTP request | Description
 *MyTenantsAPI* | [**myTenantsCreateTenant**](docs/MyTenantsAPI.md#mytenantscreatetenant) | **POST** /api/v4/me/tenants | Create tenant
 *MyTenantsAPI* | [**myTenantsGetGroups**](docs/MyTenantsAPI.md#mytenantsgetgroups) | **GET** /api/v4/me/tenants/overview/groups | Get groups
 *MyTenantsAPI* | [**myTenantsGetMyTenants**](docs/MyTenantsAPI.md#mytenantsgetmytenants) | **GET** /api/v4/me/tenants | Get my tenants
-*MyTenantsAPI* | [**myTenantsGetOverview**](docs/MyTenantsAPI.md#mytenantsgetoverview) | **GET** /api/v4/me/tenants/overview | Get overview
+*MyTenantsAPI* | [**myTenantsGetOverview**](docs/MyTenantsAPI.md#mytenantsgetoverview) | **POST** /api/v4/me/tenants/overview | Get overview
 *MyTenantsAPI* | [**myTenantsGetPerson**](docs/MyTenantsAPI.md#mytenantsgetperson) | **GET** /api/v4/me/tenants/overview/person | Get person
-*MyTenantsAPI* | [**myTenantsGetReview**](docs/MyTenantsAPI.md#mytenantsgetreview) | **GET** /api/v4/me/tenants/overview/review | Get review
+*MyTenantsAPI* | [**myTenantsGetReview**](docs/MyTenantsAPI.md#mytenantsgetreview) | **POST** /api/v4/me/tenants/overview/review | Get review
 *MyTenantsAPI* | [**myTenantsValidateSlug**](docs/MyTenantsAPI.md#mytenantsvalidateslug) | **GET** /api/v4/me/tenants/validate-slug | Validate slug
 *NightscoutTransitionAPI* | [**nightscoutTransitionGetTransitionStatus**](docs/NightscoutTransitionAPI.md#nightscouttransitiongettransitionstatus) | **GET** /api/v4/nightscout-transition/status | Get transition status
 *NoteAPI* | [**noteBulkRestore**](docs/NoteAPI.md#notebulkrestore) | **POST** /api/v4/observations/notes/restore | Bulk restore
@@ -446,6 +459,7 @@ Class | Method | HTTP request | Description
 *OuraAPI* | [**ouraImportOuraExport**](docs/OuraAPI.md#ouraimportouraexport) | **POST** /api/v4/oura/import | Import oura export
 *OverviewAdmissionAPI* | [**overviewAdmissionGetOverviewAdmission**](docs/OverviewAdmissionAPI.md#overviewadmissiongetoverviewadmission) | **GET** /api/v4/me/overview-admission | Get overview admission
 *PageCountsAdminAPI* | [**pageCountsAdminGetPageCounts**](docs/PageCountsAdminAPI.md#pagecountsadmingetpagecounts) | **GET** /api/v4/admin/telemetry/page-counts | Get page counts
+*PageCountsAdminAPI* | [**pageCountsAdminGetPageRoutes**](docs/PageCountsAdminAPI.md#pagecountsadmingetpageroutes) | **GET** /api/v4/admin/telemetry/page-routes | Get page routes
 *PageViewAPI* | [**pageViewRecordPageView**](docs/PageViewAPI.md#pageviewrecordpageview) | **POST** /api/v4/telemetry/page-view | Record page view
 *PatientRecordAPI* | [**patientRecordCreateDevice**](docs/PatientRecordAPI.md#patientrecordcreatedevice) | **POST** /api/v4/patient-record/devices | Create device
 *PatientRecordAPI* | [**patientRecordCreateInsulin**](docs/PatientRecordAPI.md#patientrecordcreateinsulin) | **POST** /api/v4/patient-record/insulins | Create insulin
@@ -460,6 +474,11 @@ Class | Method | HTTP request | Description
 *PatientRecordAPI* | [**patientRecordUpdateInsulin**](docs/PatientRecordAPI.md#patientrecordupdateinsulin) | **PUT** /api/v4/patient-record/insulins/{id} | Update insulin
 *PatientRecordAPI* | [**patientRecordUpdatePatientRecord**](docs/PatientRecordAPI.md#patientrecordupdatepatientrecord) | **PUT** /api/v4/patient-record | Update patient record
 *PatientTimezoneAPI* | [**patientTimezoneGetPatientTimezone**](docs/PatientTimezoneAPI.md#patienttimezonegetpatienttimezone) | **GET** /api/v4/patient-record/timezone | Get patient timezone
+*PeopleViewsAPI* | [**peopleViewsCreatePeopleView**](docs/PeopleViewsAPI.md#peopleviewscreatepeopleview) | **POST** /api/v4/me/people-views | Create people view
+*PeopleViewsAPI* | [**peopleViewsDeletePeopleView**](docs/PeopleViewsAPI.md#peopleviewsdeletepeopleview) | **DELETE** /api/v4/me/people-views/{viewId} | Delete people view
+*PeopleViewsAPI* | [**peopleViewsGetPeopleViews**](docs/PeopleViewsAPI.md#peopleviewsgetpeopleviews) | **GET** /api/v4/me/people-views | Get people views
+*PeopleViewsAPI* | [**peopleViewsReorderPeopleViews**](docs/PeopleViewsAPI.md#peopleviewsreorderpeopleviews) | **POST** /api/v4/me/people-views/reorder | Reorder people views
+*PeopleViewsAPI* | [**peopleViewsUpdatePeopleView**](docs/PeopleViewsAPI.md#peopleviewsupdatepeopleview) | **PUT** /api/v4/me/people-views/{viewId} | Update people view
 *PlatformAPI* | [**platformCreateTenant**](docs/PlatformAPI.md#platformcreatetenant) | **POST** /api/v4/platform/tenants | Create tenant
 *PlatformAPI* | [**platformGetTenants**](docs/PlatformAPI.md#platformgettenants) | **GET** /api/v4/platform/tenants | Get tenants
 *PlatformAPI* | [**platformGetTransitionStatus**](docs/PlatformAPI.md#platformgettransitionstatus) | **GET** /api/v4/platform/transition-status | Get transition status
@@ -998,16 +1017,23 @@ Class | Method | HTTP request | Description
  - [ClinicalTargetAssessment](docs/ClinicalTargetAssessment.md)
  - [ClinicalTargets](docs/ClinicalTargets.md)
  - [ClockAlertDto](docs/ClockAlertDto.md)
+ - [ClockBasalDto](docs/ClockBasalDto.md)
  - [ClockChartConfig](docs/ClockChartConfig.md)
  - [ClockElement](docs/ClockElement.md)
  - [ClockElementStyle](docs/ClockElementStyle.md)
  - [ClockFace](docs/ClockFace.md)
+ - [ClockFaceChart](docs/ClockFaceChart.md)
  - [ClockFaceConfig](docs/ClockFaceConfig.md)
+ - [ClockFaceData](docs/ClockFaceData.md)
  - [ClockFaceListItem](docs/ClockFaceListItem.md)
  - [ClockFacePublicDto](docs/ClockFacePublicDto.md)
+ - [ClockForecastDto](docs/ClockForecastDto.md)
  - [ClockGlucoseDto](docs/ClockGlucoseDto.md)
+ - [ClockPartAccessDto](docs/ClockPartAccessDto.md)
  - [ClockRow](docs/ClockRow.md)
  - [ClockSettings](docs/ClockSettings.md)
+ - [ClockSummaryDto](docs/ClockSummaryDto.md)
+ - [ClockTrackerDto](docs/ClockTrackerDto.md)
  - [ClusterConfidence](docs/ClusterConfidence.md)
  - [ClusterDiagnostics](docs/ClusterDiagnostics.md)
  - [CoachMarkState](docs/CoachMarkState.md)
@@ -1052,6 +1078,7 @@ Class | Method | HTTP request | Description
  - [ConnectorFoodEntryImport](docs/ConnectorFoodEntryImport.md)
  - [ConnectorFoodEntryStatus](docs/ConnectorFoodEntryStatus.md)
  - [ConnectorFoodImport](docs/ConnectorFoodImport.md)
+ - [ConnectorHistoryReach](docs/ConnectorHistoryReach.md)
  - [ConnectorResetConnectorProgress](docs/ConnectorResetConnectorProgress.md)
  - [ConnectorResetConnectorState](docs/ConnectorResetConnectorState.md)
  - [ConnectorResetJobInfo](docs/ConnectorResetJobInfo.md)
@@ -1277,6 +1304,14 @@ Class | Method | HTTP request | Description
  - [FallbackUrlResponse](docs/FallbackUrlResponse.md)
  - [FeatureSettings](docs/FeatureSettings.md)
  - [FieldDefinition](docs/FieldDefinition.md)
+ - [FlagRule](docs/FlagRule.md)
+ - [FlagRuleComparison](docs/FlagRuleComparison.md)
+ - [FlagRuleFactsResponse](docs/FlagRuleFactsResponse.md)
+ - [FlagRulePreset](docs/FlagRulePreset.md)
+ - [FlagRuleRequest](docs/FlagRuleRequest.md)
+ - [FlagRuleSource](docs/FlagRuleSource.md)
+ - [FlagRuleSummary](docs/FlagRuleSummary.md)
+ - [FlagRulesResponse](docs/FlagRulesResponse.md)
  - [Food](docs/Food.md)
  - [FoodAttributionCount](docs/FoodAttributionCount.md)
  - [FoodTotals](docs/FoodTotals.md)
@@ -1336,6 +1371,7 @@ Class | Method | HTTP request | Description
  - [HeartbeatRequest](docs/HeartbeatRequest.md)
  - [HeldFact](docs/HeldFact.md)
  - [HistoryExcursionResponse](docs/HistoryExcursionResponse.md)
+ - [HistoryReachUnit](docs/HistoryReachUnit.md)
  - [HourlyBasalPercentileData](docs/HourlyBasalPercentileData.md)
  - [HourlyClockBasis](docs/HourlyClockBasis.md)
  - [HourlyComparison](docs/HourlyComparison.md)
@@ -1481,6 +1517,7 @@ Class | Method | HTTP request | Description
  - [OuraImportStatus](docs/OuraImportStatus.md)
  - [OverallAverages](docs/OverallAverages.md)
  - [OverviewAdmission](docs/OverviewAdmission.md)
+ - [OverviewRuleSet](docs/OverviewRuleSet.md)
  - [PageViewCount](docs/PageViewCount.md)
  - [PageViewRequest](docs/PageViewRequest.md)
  - [PaginatedResponseOfActivity](docs/PaginatedResponseOfActivity.md)
@@ -1519,6 +1556,20 @@ Class | Method | HTTP request | Description
  - [PendingLinkResponse](docs/PendingLinkResponse.md)
  - [PendingLinkViewResponse](docs/PendingLinkViewResponse.md)
  - [PendingMigrationConfig](docs/PendingMigrationConfig.md)
+ - [PeopleFilter](docs/PeopleFilter.md)
+ - [PeopleFilterKind](docs/PeopleFilterKind.md)
+ - [PeopleLens](docs/PeopleLens.md)
+ - [PeopleOverviewRequest](docs/PeopleOverviewRequest.md)
+ - [PeopleQuery](docs/PeopleQuery.md)
+ - [PeopleReviewRequest](docs/PeopleReviewRequest.md)
+ - [PeopleSort](docs/PeopleSort.md)
+ - [PeopleSortColumn](docs/PeopleSortColumn.md)
+ - [PeopleSortDirection](docs/PeopleSortDirection.md)
+ - [PeopleView](docs/PeopleView.md)
+ - [PeopleViewOrderRequest](docs/PeopleViewOrderRequest.md)
+ - [PeopleViewRequest](docs/PeopleViewRequest.md)
+ - [PeopleViewSummary](docs/PeopleViewSummary.md)
+ - [PeopleViewsResponse](docs/PeopleViewsResponse.md)
  - [PerformanceMetrics](docs/PerformanceMetrics.md)
  - [PeriodComparison](docs/PeriodComparison.md)
  - [PeriodComparisonMetric](docs/PeriodComparisonMetric.md)
@@ -1803,6 +1854,9 @@ Class | Method | HTTP request | Description
  - [TenantOverviewPoint](docs/TenantOverviewPoint.md)
  - [TenantOverviewReading](docs/TenantOverviewReading.md)
  - [TenantOverviewResponse](docs/TenantOverviewResponse.md)
+ - [TenantOverviewRuleBound](docs/TenantOverviewRuleBound.md)
+ - [TenantOverviewRuleReason](docs/TenantOverviewRuleReason.md)
+ - [TenantOverviewRuleTeam](docs/TenantOverviewRuleTeam.md)
  - [TenantOverviewTherapy](docs/TenantOverviewTherapy.md)
  - [TenantOverviewThresholds](docs/TenantOverviewThresholds.md)
  - [TenantPersonDetail](docs/TenantPersonDetail.md)
@@ -1834,6 +1888,7 @@ Class | Method | HTTP request | Description
  - [TherapyReview](docs/TherapyReview.md)
  - [TherapySettings](docs/TherapySettings.md)
  - [TherapySource](docs/TherapySource.md)
+ - [TherapyType](docs/TherapyType.md)
  - [TimeInRangeDetailedStats](docs/TimeInRangeDetailedStats.md)
  - [TimeInRangeDurations](docs/TimeInRangeDurations.md)
  - [TimeInRangeEpisodes](docs/TimeInRangeEpisodes.md)

@@ -156,7 +156,7 @@ open class ConfigurationAPI {
     /**
      Get effective configuration
      - GET /api/v4/connectors/config/{connectorName}/effective
-     - Gets the effective configuration for a connector: the non-secret runtime values resolved from stored configuration and environment variables. Secret values (passwords, tokens) are excluded, but the result includes non-secret account identifiers such as the connector account username or email.
+     - Gets the effective configuration for a connector: the non-secret runtime values resolved from stored configuration and environment variables. Secret values (passwords, tokens) are excluded, but the result includes non-secret account identifiers such as the connector account username or email. An address holds only its shown form (ConnectorAddresses).
      - Bearer Token:
        - type: http
        - name: bearer

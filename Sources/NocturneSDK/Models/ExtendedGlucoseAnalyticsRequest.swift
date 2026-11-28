@@ -18,9 +18,9 @@ public struct ExtendedGlucoseAnalyticsRequest: Sendable, Codable, Hashable {
     public var carbIntakes: [CarbIntake]?
     public var population: DiabetesPopulation?
     public var config: ExtendedAnalysisConfig?
-    /** Start of the window the readings were requested for. With EndDate it sets the reliability minimum. */
+    /** Start of the window the readings were requested for. With EndDate it sets the reliability minimum, and the time the sensor was worn is measured over it. Without it, from the first reading. */
     public var startDate: Date?
-    /** End of the window the readings were requested for. */
+    /** End of the window the readings were requested for. Without it, to the last reading. */
     public var endDate: Date?
 
     public init(entries: [SensorGlucose]? = nil, boluses: [Bolus]? = nil, carbIntakes: [CarbIntake]? = nil, population: DiabetesPopulation? = nil, config: ExtendedAnalysisConfig? = nil, startDate: Date? = nil, endDate: Date? = nil) {
