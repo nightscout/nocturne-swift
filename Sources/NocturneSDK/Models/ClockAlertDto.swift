@@ -17,8 +17,14 @@ public struct ClockAlertDto: Sendable, Codable, Hashable {
     public var acknowledged: Bool?
     public var seenHere: Bool?
     public var snoozedUntil: Date?
+    public var silencedAt: Date?
+    public var canAcknowledge: Bool?
+    public var snoozeMinutes: Int?
+    public var snoozeRefused: ClockSnoozeRefusal?
+    public var sounding: Bool?
+    public var sound: ClockAlarmSound?
 
-    public init(id: String? = nil, ruleName: String? = nil, severity: AlertRuleSeverity? = nil, conditionType: AlertConditionType? = nil, startedAt: Date? = nil, acknowledged: Bool? = nil, seenHere: Bool? = nil, snoozedUntil: Date? = nil) {
+    public init(id: String? = nil, ruleName: String? = nil, severity: AlertRuleSeverity? = nil, conditionType: AlertConditionType? = nil, startedAt: Date? = nil, acknowledged: Bool? = nil, seenHere: Bool? = nil, snoozedUntil: Date? = nil, silencedAt: Date? = nil, canAcknowledge: Bool? = nil, snoozeMinutes: Int? = nil, snoozeRefused: ClockSnoozeRefusal? = nil, sounding: Bool? = nil, sound: ClockAlarmSound? = nil) {
         self.id = id
         self.ruleName = ruleName
         self.severity = severity
@@ -27,6 +33,12 @@ public struct ClockAlertDto: Sendable, Codable, Hashable {
         self.acknowledged = acknowledged
         self.seenHere = seenHere
         self.snoozedUntil = snoozedUntil
+        self.silencedAt = silencedAt
+        self.canAcknowledge = canAcknowledge
+        self.snoozeMinutes = snoozeMinutes
+        self.snoozeRefused = snoozeRefused
+        self.sounding = sounding
+        self.sound = sound
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -38,6 +50,12 @@ public struct ClockAlertDto: Sendable, Codable, Hashable {
         case acknowledged
         case seenHere
         case snoozedUntil
+        case silencedAt
+        case canAcknowledge
+        case snoozeMinutes
+        case snoozeRefused
+        case sounding
+        case sound
     }
 
     // Encodable protocol methods
@@ -52,6 +70,12 @@ public struct ClockAlertDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(acknowledged, forKey: .acknowledged)
         try container.encodeIfPresent(seenHere, forKey: .seenHere)
         try container.encodeIfPresent(snoozedUntil, forKey: .snoozedUntil)
+        try container.encodeIfPresent(silencedAt, forKey: .silencedAt)
+        try container.encodeIfPresent(canAcknowledge, forKey: .canAcknowledge)
+        try container.encodeIfPresent(snoozeMinutes, forKey: .snoozeMinutes)
+        try container.encodeIfPresent(snoozeRefused, forKey: .snoozeRefused)
+        try container.encodeIfPresent(sounding, forKey: .sounding)
+        try container.encodeIfPresent(sound, forKey: .sound)
     }
 }
 

@@ -25,10 +25,15 @@ public struct UpdateAlertRuleRequest: Sendable, Codable, Hashable {
     public var glucoseFreshnessMinutes: Int?
     /** Returns the rule to the engine's default bound; not with GlucoseFreshnessMinutes. */
     public var clearGlucoseFreshness: Bool?
+    public var renotify: AlertRenotify?
+    /** Stops the rule's repeats; not with Renotify. */
+    public var clearRenotify: Bool?
     public var clientConfiguration: JSONValue?
     public var channels: [CreateAlertRuleChannelRequest]?
+    /** The rules this rule silences while its alert is open; null keeps the stored             relation. Each is another rule of the tenant, and none may supersede this rule, directly or             through other rules (docs/alerts/engine-semantics.md §6.5.6). */
+    public var supersedes: [String]?
 
-    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clearGlucoseFreshness: Bool? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil) {
+    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clearGlucoseFreshness: Bool? = nil, renotify: AlertRenotify? = nil, clearRenotify: Bool? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil, supersedes: [String]? = nil) {
         self.name = name
         self.description = description
         self.conditionType = conditionType
@@ -42,8 +47,11 @@ public struct UpdateAlertRuleRequest: Sendable, Codable, Hashable {
         self.onUnknown = onUnknown
         self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
         self.clearGlucoseFreshness = clearGlucoseFreshness
+        self.renotify = renotify
+        self.clearRenotify = clearRenotify
         self.clientConfiguration = clientConfiguration
         self.channels = channels
+        self.supersedes = supersedes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -60,8 +68,11 @@ public struct UpdateAlertRuleRequest: Sendable, Codable, Hashable {
         case onUnknown
         case glucoseFreshnessMinutes
         case clearGlucoseFreshness
+        case renotify
+        case clearRenotify
         case clientConfiguration
         case channels
+        case supersedes
     }
 
     // Encodable protocol methods
@@ -81,8 +92,11 @@ public struct UpdateAlertRuleRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
         try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
         try container.encodeIfPresent(clearGlucoseFreshness, forKey: .clearGlucoseFreshness)
+        try container.encodeIfPresent(renotify, forKey: .renotify)
+        try container.encodeIfPresent(clearRenotify, forKey: .clearRenotify)
         try container.encodeIfPresent(clientConfiguration, forKey: .clientConfiguration)
         try container.encodeIfPresent(channels, forKey: .channels)
+        try container.encodeIfPresent(supersedes, forKey: .supersedes)
     }
 }
 

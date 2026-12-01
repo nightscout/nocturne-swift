@@ -131,6 +131,49 @@ open class ClockFaceDataAPI {
     }
 
     /**
+     Preview clock face chart
+     
+     - parameter clockFaceConfig: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ClockFaceChart
+     */
+    open class func clockFaceDataPreviewClockFaceChart(clockFaceConfig: ClockFaceConfig, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ClockFaceChart {
+        return try await clockFaceDataPreviewClockFaceChartWithRequestBuilder(clockFaceConfig: clockFaceConfig, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Preview clock face chart
+     - POST /api/v4/clockfaces/preview/chart
+     - The chart window a layout not yet saved would draw, read as the face would serve it once saved (PreviewScopes), so the editor draws what the face will. Its chart is null when the layout has no chart the face could serve.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter clockFaceConfig: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ClockFaceChart> 
+     */
+    open class func clockFaceDataPreviewClockFaceChartWithRequestBuilder(clockFaceConfig: ClockFaceConfig, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ClockFaceChart> {
+        let localVariablePath = "/api/v4/clockfaces/preview/chart"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: clockFaceConfig, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ClockFaceChart>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Preview clock face data
      
      - parameter clockFaceConfig: (body)  
@@ -144,7 +187,7 @@ open class ClockFaceDataAPI {
     /**
      Preview clock face data
      - POST /api/v4/clockfaces/preview/data
-     - The values a layout not yet saved would show, read as the caller may read them, so the editor shows what the face will.
+     - The values a layout not yet saved would show, read as the face would serve them once saved (PreviewScopes), so the editor shows what the face will.
      - Bearer Token:
        - type: http
        - name: bearer

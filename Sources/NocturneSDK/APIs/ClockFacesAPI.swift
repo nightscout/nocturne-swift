@@ -142,11 +142,12 @@ open class ClockFacesAPI {
      Get glucose
      
      - parameter id: (path) Clock face UUID 
+     - parameter visible: (query) Whether the polling page is showing on its screen. Only the face&#39;s public view             sends it, so an omitted value records no heartbeat. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: [ClockGlucoseDto]
      */
-    open class func clockFacesGetGlucose(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [ClockGlucoseDto] {
-        return try await clockFacesGetGlucoseWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    open class func clockFacesGetGlucose(id: String, visible: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [ClockGlucoseDto] {
+        return try await clockFacesGetGlucoseWithRequestBuilder(id: id, visible: visible, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -154,10 +155,11 @@ open class ClockFacesAPI {
      - GET /api/v4/clockfaces/{id}/glucose
      - Get the latest glucose readings a public clock face displays (public, no authentication required). The clock id acts as the credential. Only sensor glucose is returned, whatever the tenant's anonymous-read setting.
      - parameter id: (path) Clock face UUID 
+     - parameter visible: (query) Whether the polling page is showing on its screen. Only the face&#39;s public view             sends it, so an omitted value records no heartbeat. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[ClockGlucoseDto]> 
      */
-    open class func clockFacesGetGlucoseWithRequestBuilder(id: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[ClockGlucoseDto]> {
+    open class func clockFacesGetGlucoseWithRequestBuilder(id: String, visible: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[ClockGlucoseDto]> {
         var localVariablePath = "/api/v4/clockfaces/{id}/glucose"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -165,7 +167,10 @@ open class ClockFacesAPI {
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "visible": (wrappedValue: visible?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :

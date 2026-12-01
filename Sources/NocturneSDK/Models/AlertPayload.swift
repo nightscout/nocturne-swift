@@ -24,8 +24,10 @@ public struct AlertPayload: Sendable, Codable, Hashable {
     public var subjectName: String?
     public var activeExcursionCount: Int?
     public var severity: AlertRuleSeverity?
+    public var level: Int?
+    public var cause: AlertRenotifyCause?
 
-    public init(kind: AlertPayloadKind? = nil, heldFacts: [HeldFact]? = nil, metBy: [AlertMetPoint]? = nil, alertType: AlertConditionType? = nil, ruleName: String? = nil, glucoseValue: Double? = nil, trend: String? = nil, trendRate: Double? = nil, readingTimestamp: Date? = nil, excursionId: String? = nil, instanceId: String? = nil, tenantId: String? = nil, subjectName: String? = nil, activeExcursionCount: Int? = nil, severity: AlertRuleSeverity? = nil) {
+    public init(kind: AlertPayloadKind? = nil, heldFacts: [HeldFact]? = nil, metBy: [AlertMetPoint]? = nil, alertType: AlertConditionType? = nil, ruleName: String? = nil, glucoseValue: Double? = nil, trend: String? = nil, trendRate: Double? = nil, readingTimestamp: Date? = nil, excursionId: String? = nil, instanceId: String? = nil, tenantId: String? = nil, subjectName: String? = nil, activeExcursionCount: Int? = nil, severity: AlertRuleSeverity? = nil, level: Int? = nil, cause: AlertRenotifyCause? = nil) {
         self.kind = kind
         self.heldFacts = heldFacts
         self.metBy = metBy
@@ -41,6 +43,8 @@ public struct AlertPayload: Sendable, Codable, Hashable {
         self.subjectName = subjectName
         self.activeExcursionCount = activeExcursionCount
         self.severity = severity
+        self.level = level
+        self.cause = cause
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -59,6 +63,8 @@ public struct AlertPayload: Sendable, Codable, Hashable {
         case subjectName
         case activeExcursionCount
         case severity
+        case level
+        case cause
     }
 
     // Encodable protocol methods
@@ -80,6 +86,8 @@ public struct AlertPayload: Sendable, Codable, Hashable {
         try container.encodeIfPresent(subjectName, forKey: .subjectName)
         try container.encodeIfPresent(activeExcursionCount, forKey: .activeExcursionCount)
         try container.encodeIfPresent(severity, forKey: .severity)
+        try container.encodeIfPresent(level, forKey: .level)
+        try container.encodeIfPresent(cause, forKey: .cause)
     }
 }
 

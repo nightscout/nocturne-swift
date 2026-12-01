@@ -10,7 +10,7 @@ import Foundation
 public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
 
     public var connectorName: String?
-    public var configuration: JsonDocument?
+    public var configuration: JSONValue?
     public var schemaVersion: Int?
     public var isActive: Bool?
     public var lastModified: Date?
@@ -22,7 +22,7 @@ public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
     public var isHealthy: Bool?
     public var lockedKeys: [String]?
 
-    public init(connectorName: String? = nil, configuration: JsonDocument? = nil, schemaVersion: Int? = nil, isActive: Bool? = nil, lastModified: Date? = nil, modifiedBy: String? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorMessage: String? = nil, lastErrorAt: Date? = nil, isHealthy: Bool? = nil, lockedKeys: [String]? = nil) {
+    public init(connectorName: String? = nil, configuration: JSONValue? = nil, schemaVersion: Int? = nil, isActive: Bool? = nil, lastModified: Date? = nil, modifiedBy: String? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorMessage: String? = nil, lastErrorAt: Date? = nil, isHealthy: Bool? = nil, lockedKeys: [String]? = nil) {
         self.connectorName = connectorName
         self.configuration = configuration
         self.schemaVersion = schemaVersion

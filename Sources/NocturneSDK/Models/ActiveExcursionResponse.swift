@@ -23,11 +23,13 @@ public struct ActiveExcursionResponse: Sendable, Codable, Hashable {
     public var hold: AlertHold?
     /** Latest SnoozedUntil among the active instances; null when none is snoozed. */
     public var snoozedUntil: Date?
+    /** Since when nothing is sent for it while a rule that supersedes its rule is open, or null when it is not silent (docs/alerts/engine-semantics.md §6.5.6). */
+    public var silencedAt: Date?
     public var activeInstances: [ActiveInstanceResponse]?
     /** Who has recorded seeing it, oldest first: every viewer for a caller with an account, only its own for a share or guest link. */
     public var receipts: [AlertReceiptResponse]?
 
-    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, mutedByCaller: Bool? = nil, hysteresisStartedAt: Date? = nil, hold: AlertHold? = nil, snoozedUntil: Date? = nil, activeInstances: [ActiveInstanceResponse]? = nil, receipts: [AlertReceiptResponse]? = nil) {
+    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, mutedByCaller: Bool? = nil, hysteresisStartedAt: Date? = nil, hold: AlertHold? = nil, snoozedUntil: Date? = nil, silencedAt: Date? = nil, activeInstances: [ActiveInstanceResponse]? = nil, receipts: [AlertReceiptResponse]? = nil) {
         self.id = id
         self.alertRuleId = alertRuleId
         self.ruleName = ruleName
@@ -40,6 +42,7 @@ public struct ActiveExcursionResponse: Sendable, Codable, Hashable {
         self.hysteresisStartedAt = hysteresisStartedAt
         self.hold = hold
         self.snoozedUntil = snoozedUntil
+        self.silencedAt = silencedAt
         self.activeInstances = activeInstances
         self.receipts = receipts
     }
@@ -57,6 +60,7 @@ public struct ActiveExcursionResponse: Sendable, Codable, Hashable {
         case hysteresisStartedAt
         case hold
         case snoozedUntil
+        case silencedAt
         case activeInstances
         case receipts
     }
@@ -77,6 +81,7 @@ public struct ActiveExcursionResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(hysteresisStartedAt, forKey: .hysteresisStartedAt)
         try container.encodeIfPresent(hold, forKey: .hold)
         try container.encodeIfPresent(snoozedUntil, forKey: .snoozedUntil)
+        try container.encodeIfPresent(silencedAt, forKey: .silencedAt)
         try container.encodeIfPresent(activeInstances, forKey: .activeInstances)
         try container.encodeIfPresent(receipts, forKey: .receipts)
     }

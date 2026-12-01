@@ -23,8 +23,10 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
     /** Why it closed, as ToWireString writes it: hysteresis, auto, manual, rule-disabled or hold-bound (its data had been missing for 24 hours); null when none was recorded. */
     public var resolutionReason: String?
     public var receipts: [AlertReceiptResponse]?
+    /** What was done to it and who did it (snoozed, acknowledged, muted, seen), oldest first: every actor's entries for a caller with an account, only its own for a share or guest link. */
+    public var timeline: [AlertTimelineEntryResponse]?
 
-    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, endedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, isTest: Bool? = nil, resolutionReason: String? = nil, receipts: [AlertReceiptResponse]? = nil) {
+    public init(id: String? = nil, alertRuleId: String? = nil, ruleName: String? = nil, conditionType: AlertConditionType? = nil, severity: AlertRuleSeverity? = nil, startedAt: Date? = nil, endedAt: Date? = nil, acknowledgedAt: Date? = nil, acknowledgedBy: String? = nil, isTest: Bool? = nil, resolutionReason: String? = nil, receipts: [AlertReceiptResponse]? = nil, timeline: [AlertTimelineEntryResponse]? = nil) {
         self.id = id
         self.alertRuleId = alertRuleId
         self.ruleName = ruleName
@@ -37,6 +39,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         self.isTest = isTest
         self.resolutionReason = resolutionReason
         self.receipts = receipts
+        self.timeline = timeline
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -52,6 +55,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         case isTest
         case resolutionReason
         case receipts
+        case timeline
     }
 
     // Encodable protocol methods
@@ -70,6 +74,7 @@ public struct HistoryExcursionResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(isTest, forKey: .isTest)
         try container.encodeIfPresent(resolutionReason, forKey: .resolutionReason)
         try container.encodeIfPresent(receipts, forKey: .receipts)
+        try container.encodeIfPresent(timeline, forKey: .timeline)
     }
 }
 

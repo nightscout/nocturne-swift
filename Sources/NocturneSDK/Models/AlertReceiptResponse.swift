@@ -10,12 +10,12 @@ import Foundation
 /** One viewer&#39;s record that they saw an alarm. */
 public struct AlertReceiptResponse: Sendable, Codable, Hashable {
 
-    public var actorKind: AlertReceiptActorKind?
+    public var actorKind: AlertActorKind?
     /** The member's name, the guest link's label or the clock face's name; null for the public link. */
     public var actorLabel: String?
     public var seenAt: Date?
 
-    public init(actorKind: AlertReceiptActorKind? = nil, actorLabel: String? = nil, seenAt: Date? = nil) {
+    public init(actorKind: AlertActorKind? = nil, actorLabel: String? = nil, seenAt: Date? = nil) {
         self.actorKind = actorKind
         self.actorLabel = actorLabel
         self.seenAt = seenAt

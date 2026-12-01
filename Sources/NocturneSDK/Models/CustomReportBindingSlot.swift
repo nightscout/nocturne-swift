@@ -13,7 +13,7 @@ public struct CustomReportBindingSlot: Sendable, Codable, Hashable {
     public static let keyRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let labelRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let inputRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    /** The bindings key: x, y, edges, series, fit, stacked, orientation, start, end or category. */
+    /** The bindings key: x, y, edges, series, fit, stacked, orientation, start, end, category or reached. */
     public var key: String
     public var label: String
     /** field (one field), fields (an ordered list), boolean or choice. */

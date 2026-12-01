@@ -12,17 +12,20 @@ public struct ClockPartAccessDto: Sendable, Codable, Hashable {
     public var type: String?
     public var feature: String?
     public var missingScope: String?
+    public var snoozeMinutes: Int?
 
-    public init(type: String? = nil, feature: String? = nil, missingScope: String? = nil) {
+    public init(type: String? = nil, feature: String? = nil, missingScope: String? = nil, snoozeMinutes: Int? = nil) {
         self.type = type
         self.feature = feature
         self.missingScope = missingScope
+        self.snoozeMinutes = snoozeMinutes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case type
         case feature
         case missingScope
+        case snoozeMinutes
     }
 
     // Encodable protocol methods
@@ -32,6 +35,7 @@ public struct ClockPartAccessDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(feature, forKey: .feature)
         try container.encodeIfPresent(missingScope, forKey: .missingScope)
+        try container.encodeIfPresent(snoozeMinutes, forKey: .snoozeMinutes)
     }
 }
 

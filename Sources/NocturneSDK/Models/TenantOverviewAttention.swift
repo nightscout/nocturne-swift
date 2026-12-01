@@ -15,14 +15,16 @@ public struct TenantOverviewAttention: Sendable, Codable, Hashable {
     public var trackerName: String?
     public var hoursUntilEvent: Double?
     public var rule: TenantOverviewRuleReason?
+    public var alertNames: [String]?
 
-    public init(kind: TenantOverviewAttentionKind? = nil, level: NotificationUrgency? = nil, minutesSinceReading: Int? = nil, trackerName: String? = nil, hoursUntilEvent: Double? = nil, rule: TenantOverviewRuleReason? = nil) {
+    public init(kind: TenantOverviewAttentionKind? = nil, level: NotificationUrgency? = nil, minutesSinceReading: Int? = nil, trackerName: String? = nil, hoursUntilEvent: Double? = nil, rule: TenantOverviewRuleReason? = nil, alertNames: [String]? = nil) {
         self.kind = kind
         self.level = level
         self.minutesSinceReading = minutesSinceReading
         self.trackerName = trackerName
         self.hoursUntilEvent = hoursUntilEvent
         self.rule = rule
+        self.alertNames = alertNames
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +34,7 @@ public struct TenantOverviewAttention: Sendable, Codable, Hashable {
         case trackerName
         case hoursUntilEvent
         case rule
+        case alertNames
     }
 
     // Encodable protocol methods
@@ -44,6 +47,7 @@ public struct TenantOverviewAttention: Sendable, Codable, Hashable {
         try container.encodeIfPresent(trackerName, forKey: .trackerName)
         try container.encodeIfPresent(hoursUntilEvent, forKey: .hoursUntilEvent)
         try container.encodeIfPresent(rule, forKey: .rule)
+        try container.encodeIfPresent(alertNames, forKey: .alertNames)
     }
 }
 

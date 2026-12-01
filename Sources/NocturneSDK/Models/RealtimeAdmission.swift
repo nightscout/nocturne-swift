@@ -22,14 +22,17 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
     public var historyClamped: Bool?
     /** Whether the caller may silence the tenant's alarms through the bridge's /alarm namespace. The bridge forwards an ack on its own AlarmHub connection, whose gate it always meets, so the bridge drops an ack from a subscriber without this. */
     public var mayAck: Bool?
+    /** The OAuth grant the caller's credential authenticates under, which the bridge names with SubjectId when it relays the caller's ack (AckFor). Null when the caller may not ack or its credential has no grant. */
+    public var grantId: String?
 
-    public init(tenantId: String? = nil, tenantRelay: Bool? = nil, subjectId: String? = nil, categories: [String]? = nil, historyClamped: Bool? = nil, mayAck: Bool? = nil) {
+    public init(tenantId: String? = nil, tenantRelay: Bool? = nil, subjectId: String? = nil, categories: [String]? = nil, historyClamped: Bool? = nil, mayAck: Bool? = nil, grantId: String? = nil) {
         self.tenantId = tenantId
         self.tenantRelay = tenantRelay
         self.subjectId = subjectId
         self.categories = categories
         self.historyClamped = historyClamped
         self.mayAck = mayAck
+        self.grantId = grantId
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -39,6 +42,7 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
         case categories
         case historyClamped
         case mayAck
+        case grantId
     }
 
     // Encodable protocol methods
@@ -51,6 +55,7 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
         try container.encodeIfPresent(categories, forKey: .categories)
         try container.encodeIfPresent(historyClamped, forKey: .historyClamped)
         try container.encodeIfPresent(mayAck, forKey: .mayAck)
+        try container.encodeIfPresent(grantId, forKey: .grantId)
     }
 }
 

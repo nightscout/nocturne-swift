@@ -9,11 +9,11 @@ import Foundation
 
 public struct VerifyConnectorCredentialsRequest: Sendable, Codable, Hashable {
 
-    public var configuration: JsonDocument?
+    public var configuration: JSONValue?
     public var secrets: [String: String]?
     public var storedSecrets: [String]?
 
-    public init(configuration: JsonDocument? = nil, secrets: [String: String]? = nil, storedSecrets: [String]? = nil) {
+    public init(configuration: JSONValue? = nil, secrets: [String: String]? = nil, storedSecrets: [String]? = nil) {
         self.configuration = configuration
         self.secrets = secrets
         self.storedSecrets = storedSecrets

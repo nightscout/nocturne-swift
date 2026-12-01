@@ -20,5 +20,12 @@ public enum PeopleSortColumn: String, Sendable, Codable, CaseIterable, CaseItera
     case gmi = "Gmi"
     case cv = "Cv"
     case wear = "Wear"
+    case timeBelow = "TimeBelow"
+    case timeVeryLow = "TimeVeryLow"
+    case timeAbove = "TimeAbove"
+    case timeVeryHigh = "TimeVeryHigh"
+    case gri = "Gri"
+    case iob = "Iob"
+    case cob = "Cob"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

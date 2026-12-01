@@ -39,11 +39,16 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
     public var onUnknown: String?
     /** How many minutes old a reading may be before the rule's glucose conditions read it             unknown; null is the engine's default (docs/alerts/engine-semantics.md §3). */
     public var glucoseFreshnessMinutes: Int?
+    public var renotify: AlertRenotify?
     public var clientConfiguration: JSONValue?
     /** Flat list of delivery channels. Dispatched in parallel when the rule fires. */
     public var channels: [AlertRuleChannelResponse]?
+    /** The rules this rule silences while its alert is open (docs/alerts/engine-semantics.md             §6.5.6). An id whose rule was deleted is left out. */
+    public var supersedes: [String]?
+    /** The tenant's rules this rule cannot supersede: itself, and each rule that supersedes it             directly or through other rules, since that would close a cycle. */
+    public var cannotSupersede: [String]?
 
-    public init(id: String? = nil, name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, enabledAt: Date? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, scopeClass: RuleScopeClass? = nil, managedBy: String? = nil, reviewReason: String? = nil, conditionIssues: [RustValidationIssue]? = nil, coversLow: Bool? = nil, isLastLowCover: Bool? = nil, hold: AlertHold? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clientConfiguration: JSONValue? = nil, channels: [AlertRuleChannelResponse]? = nil) {
+    public init(id: String? = nil, name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, enabledAt: Date? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, scopeClass: RuleScopeClass? = nil, managedBy: String? = nil, reviewReason: String? = nil, conditionIssues: [RustValidationIssue]? = nil, coversLow: Bool? = nil, isLastLowCover: Bool? = nil, hold: AlertHold? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, renotify: AlertRenotify? = nil, clientConfiguration: JSONValue? = nil, channels: [AlertRuleChannelResponse]? = nil, supersedes: [String]? = nil, cannotSupersede: [String]? = nil) {
         self.id = id
         self.name = name
         self.description = description
@@ -65,8 +70,11 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         self.autoResolveParams = autoResolveParams
         self.onUnknown = onUnknown
         self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
+        self.renotify = renotify
         self.clientConfiguration = clientConfiguration
         self.channels = channels
+        self.supersedes = supersedes
+        self.cannotSupersede = cannotSupersede
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -91,8 +99,11 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         case autoResolveParams
         case onUnknown
         case glucoseFreshnessMinutes
+        case renotify
         case clientConfiguration
         case channels
+        case supersedes
+        case cannotSupersede
     }
 
     // Encodable protocol methods
@@ -120,8 +131,11 @@ public struct AlertRuleResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(autoResolveParams, forKey: .autoResolveParams)
         try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
         try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
+        try container.encodeIfPresent(renotify, forKey: .renotify)
         try container.encodeIfPresent(clientConfiguration, forKey: .clientConfiguration)
         try container.encodeIfPresent(channels, forKey: .channels)
+        try container.encodeIfPresent(supersedes, forKey: .supersedes)
+        try container.encodeIfPresent(cannotSupersede, forKey: .cannotSupersede)
     }
 }
 

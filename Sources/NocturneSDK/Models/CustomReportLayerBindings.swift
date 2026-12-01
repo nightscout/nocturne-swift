@@ -20,8 +20,9 @@ public struct CustomReportLayerBindings: Sendable, Codable, Hashable {
     public var start: String?
     public var end: String?
     public var category: String?
+    public var reached: String?
 
-    public init(x: String? = nil, y: [String]? = nil, edges: [String]? = nil, series: String? = nil, fit: String? = nil, stacked: Bool? = nil, orientation: String? = nil, start: String? = nil, end: String? = nil, category: String? = nil) {
+    public init(x: String? = nil, y: [String]? = nil, edges: [String]? = nil, series: String? = nil, fit: String? = nil, stacked: Bool? = nil, orientation: String? = nil, start: String? = nil, end: String? = nil, category: String? = nil, reached: String? = nil) {
         self.x = x
         self.y = y
         self.edges = edges
@@ -32,6 +33,7 @@ public struct CustomReportLayerBindings: Sendable, Codable, Hashable {
         self.start = start
         self.end = end
         self.category = category
+        self.reached = reached
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -45,6 +47,7 @@ public struct CustomReportLayerBindings: Sendable, Codable, Hashable {
         case start
         case end
         case category
+        case reached
     }
 
     // Encodable protocol methods
@@ -61,6 +64,7 @@ public struct CustomReportLayerBindings: Sendable, Codable, Hashable {
         try container.encodeIfPresent(start, forKey: .start)
         try container.encodeIfPresent(end, forKey: .end)
         try container.encodeIfPresent(category, forKey: .category)
+        try container.encodeIfPresent(reached, forKey: .reached)
     }
 }
 

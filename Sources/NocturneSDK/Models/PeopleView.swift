@@ -15,16 +15,18 @@ public struct PeopleView: Sendable, Codable, Hashable {
     public var query: PeopleQuery?
     public var lens: PeopleLens?
     public var reviewDays: Int?
+    public var columns: [PeopleColumn]?
     public var createdAt: Date?
     public var updatedAt: Date?
 
-    public init(id: String? = nil, name: String? = nil, position: Int? = nil, query: PeopleQuery? = nil, lens: PeopleLens? = nil, reviewDays: Int? = nil, createdAt: Date? = nil, updatedAt: Date? = nil) {
+    public init(id: String? = nil, name: String? = nil, position: Int? = nil, query: PeopleQuery? = nil, lens: PeopleLens? = nil, reviewDays: Int? = nil, columns: [PeopleColumn]? = nil, createdAt: Date? = nil, updatedAt: Date? = nil) {
         self.id = id
         self.name = name
         self.position = position
         self.query = query
         self.lens = lens
         self.reviewDays = reviewDays
+        self.columns = columns
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }
@@ -36,6 +38,7 @@ public struct PeopleView: Sendable, Codable, Hashable {
         case query
         case lens
         case reviewDays
+        case columns
         case createdAt
         case updatedAt
     }
@@ -50,6 +53,7 @@ public struct PeopleView: Sendable, Codable, Hashable {
         try container.encodeIfPresent(query, forKey: .query)
         try container.encodeIfPresent(lens, forKey: .lens)
         try container.encodeIfPresent(reviewDays, forKey: .reviewDays)
+        try container.encodeIfPresent(columns, forKey: .columns)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
     }

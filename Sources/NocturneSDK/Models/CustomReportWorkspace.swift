@@ -23,6 +23,8 @@ public struct CustomReportWorkspace: Sendable, Codable, Hashable {
     public var leaveOuts: [CustomReportWorkspaceLeaveOut]
     public var rangePresets: [CustomReportWorkspaceRangePreset]
     public var defaultReportHours: Int
+    /** The longest range any signal's data covers: the most a chart of signals draws. At most the longest range a report covers (MaxRangeHours), which a dataset no signal draws may set. */
+    public var maxRangeHours: Double
     /** The derived ops that combine two signals of one lens (difference, ratio). */
     public var combineOps: [String]
     /** The grid, in minutes, a scatter or lag correlation of two signals pairs its sources on. */
@@ -36,7 +38,7 @@ public struct CustomReportWorkspace: Sendable, Codable, Hashable {
     public var events: CustomReportWorkspaceEvents
     public var sources: CustomReportWorkspaceSources
 
-    public init(lenses: [String], families: [CustomReportWorkspaceFamily], sections: [CustomReportWorkspaceSection], signals: [CustomReportWorkspaceSignal], cells: [CustomReportWorkspaceCell], anchorGroups: [String], anchors: [CustomReportWorkspaceAnchor], dayKinds: [CustomReportWorkspaceDayKind], dayGroupPresets: [CustomReportWorkspaceDayGroupPreset], leaveOuts: [CustomReportWorkspaceLeaveOut], rangePresets: [CustomReportWorkspaceRangePreset], defaultReportHours: Int, combineOps: [String], againstGridMinutes: Int, timelineGrids: [Int], maxTimeSlots: Int, timelineRawHours: Int, events: CustomReportWorkspaceEvents, sources: CustomReportWorkspaceSources) {
+    public init(lenses: [String], families: [CustomReportWorkspaceFamily], sections: [CustomReportWorkspaceSection], signals: [CustomReportWorkspaceSignal], cells: [CustomReportWorkspaceCell], anchorGroups: [String], anchors: [CustomReportWorkspaceAnchor], dayKinds: [CustomReportWorkspaceDayKind], dayGroupPresets: [CustomReportWorkspaceDayGroupPreset], leaveOuts: [CustomReportWorkspaceLeaveOut], rangePresets: [CustomReportWorkspaceRangePreset], defaultReportHours: Int, maxRangeHours: Double, combineOps: [String], againstGridMinutes: Int, timelineGrids: [Int], maxTimeSlots: Int, timelineRawHours: Int, events: CustomReportWorkspaceEvents, sources: CustomReportWorkspaceSources) {
         self.lenses = lenses
         self.families = families
         self.sections = sections
@@ -49,6 +51,7 @@ public struct CustomReportWorkspace: Sendable, Codable, Hashable {
         self.leaveOuts = leaveOuts
         self.rangePresets = rangePresets
         self.defaultReportHours = defaultReportHours
+        self.maxRangeHours = maxRangeHours
         self.combineOps = combineOps
         self.againstGridMinutes = againstGridMinutes
         self.timelineGrids = timelineGrids
@@ -71,6 +74,7 @@ public struct CustomReportWorkspace: Sendable, Codable, Hashable {
         case leaveOuts
         case rangePresets
         case defaultReportHours
+        case maxRangeHours
         case combineOps
         case againstGridMinutes
         case timelineGrids
@@ -96,6 +100,7 @@ public struct CustomReportWorkspace: Sendable, Codable, Hashable {
         try container.encode(leaveOuts, forKey: .leaveOuts)
         try container.encode(rangePresets, forKey: .rangePresets)
         try container.encode(defaultReportHours, forKey: .defaultReportHours)
+        try container.encode(maxRangeHours, forKey: .maxRangeHours)
         try container.encode(combineOps, forKey: .combineOps)
         try container.encode(againstGridMinutes, forKey: .againstGridMinutes)
         try container.encode(timelineGrids, forKey: .timelineGrids)

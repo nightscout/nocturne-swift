@@ -193,9 +193,9 @@ open class ConfigurationAPI {
      
      - parameter connectorName: (path) The connector name 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: JsonDocument
+     - returns: JSONValue
      */
-    open class func configurationGetSchema(connectorName: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> JsonDocument {
+    open class func configurationGetSchema(connectorName: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> JSONValue {
         return try await configurationGetSchemaWithRequestBuilder(connectorName: connectorName, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -205,9 +205,9 @@ open class ConfigurationAPI {
      - Gets the JSON Schema for a connector's configuration. Schema is generated from the connector's configuration class attributes. This endpoint is public since schema is just metadata, not sensitive data.
      - parameter connectorName: (path) The connector name 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<JsonDocument> 
+     - returns: RequestBuilder<JSONValue> 
      */
-    open class func configurationGetSchemaWithRequestBuilder(connectorName: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<JsonDocument> {
+    open class func configurationGetSchemaWithRequestBuilder(connectorName: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<JSONValue> {
         var localVariablePath = "/api/v4/connectors/config/{connectorName}/schema"
         let connectorNamePreEscape = "\(APIHelper.mapValueToPathItem(connectorName))"
         let connectorNamePostEscape = connectorNamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -223,7 +223,7 @@ open class ConfigurationAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<JsonDocument>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<JSONValue>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
     }
@@ -232,12 +232,12 @@ open class ConfigurationAPI {
      Save configuration
      
      - parameter connectorName: (path) The connector name 
-     - parameter jsonDocument: (body) Configuration values as JSON 
+     - parameter body: (body) Configuration values as JSON 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ConnectorConfigurationResponse
      */
-    open class func configurationSaveConfiguration(connectorName: String, jsonDocument: JsonDocument, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ConnectorConfigurationResponse {
-        return try await configurationSaveConfigurationWithRequestBuilder(connectorName: connectorName, jsonDocument: jsonDocument, apiConfiguration: apiConfiguration).execute().body
+    open class func configurationSaveConfiguration(connectorName: String, body: JSONValue, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ConnectorConfigurationResponse {
+        return try await configurationSaveConfigurationWithRequestBuilder(connectorName: connectorName, body: body, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -251,17 +251,17 @@ open class ConfigurationAPI {
        - type: oauth2
        - name: oauth2
      - parameter connectorName: (path) The connector name 
-     - parameter jsonDocument: (body) Configuration values as JSON 
+     - parameter body: (body) Configuration values as JSON 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ConnectorConfigurationResponse> 
      */
-    open class func configurationSaveConfigurationWithRequestBuilder(connectorName: String, jsonDocument: JsonDocument, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ConnectorConfigurationResponse> {
+    open class func configurationSaveConfigurationWithRequestBuilder(connectorName: String, body: JSONValue, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ConnectorConfigurationResponse> {
         var localVariablePath = "/api/v4/connectors/config/{connectorName}"
         let connectorNamePreEscape = "\(APIHelper.mapValueToPathItem(connectorName))"
         let connectorNamePostEscape = connectorNamePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{connectorName}", with: connectorNamePostEscape, options: .literal, range: nil)
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: jsonDocument, codableHelper: apiConfiguration.codableHelper)
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: body, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 

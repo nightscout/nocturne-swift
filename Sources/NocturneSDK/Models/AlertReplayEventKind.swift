@@ -12,5 +12,6 @@ public enum AlertReplayEventKind: String, Sendable, Codable, CaseIterable, CaseI
     case fired = "fired"
     case autoResolved = "auto_resolved"
     case suppressedByDnd = "suppressed_by_dnd"
+    case superseded = "superseded"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

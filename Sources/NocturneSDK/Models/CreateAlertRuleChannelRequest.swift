@@ -18,13 +18,16 @@ public struct CreateAlertRuleChannelRequest: Sendable, Codable, Hashable {
     public var metadata: JSONValue?
     /** Write-only HMAC signing secret for a webhook channel; the receiver verifies it against the X-Nocturne-Signature header. Omit to keep the secret stored against this channel type and destination — changing either is a new channel and carries no secret over. Send empty to clear it. At most 256 bytes once UTF-8 encoded. Never returned — the read side reports HasSecret instead. */
     public var secret: String?
+    /** The lowest escalation level a send goes to this channel at: 0, the default, for every send, up to the highest level of the rule's escalation steps. */
+    public var fromLevel: Int?
 
-    public init(channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, metadata: JSONValue? = nil, secret: String? = nil) {
+    public init(channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, metadata: JSONValue? = nil, secret: String? = nil, fromLevel: Int? = nil) {
         self.channelType = channelType
         self.destination = destination
         self.destinationLabel = destinationLabel
         self.metadata = metadata
         self.secret = secret
+        self.fromLevel = fromLevel
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -33,6 +36,7 @@ public struct CreateAlertRuleChannelRequest: Sendable, Codable, Hashable {
         case destinationLabel
         case metadata
         case secret
+        case fromLevel
     }
 
     // Encodable protocol methods
@@ -44,6 +48,7 @@ public struct CreateAlertRuleChannelRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(destinationLabel, forKey: .destinationLabel)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(secret, forKey: .secret)
+        try container.encodeIfPresent(fromLevel, forKey: .fromLevel)
     }
 }
 

@@ -19,8 +19,10 @@ public struct ClockSettings: Sendable, Codable, Hashable {
     public var timeFormat: String?
     public var showAlerts: Bool?
     public var allowMarkSeen: Bool?
+    public var allowAcknowledge: Bool?
+    public var allowSnooze: Bool?
 
-    public init(bgColor: Bool? = nil, staleMinutes: Int? = nil, alwaysShowTime: Bool? = nil, backgroundImage: String? = nil, backgroundOpacity: Int? = nil, screensaverMode: Bool? = nil, glucoseUnits: String? = nil, timeFormat: String? = nil, showAlerts: Bool? = nil, allowMarkSeen: Bool? = nil) {
+    public init(bgColor: Bool? = nil, staleMinutes: Int? = nil, alwaysShowTime: Bool? = nil, backgroundImage: String? = nil, backgroundOpacity: Int? = nil, screensaverMode: Bool? = nil, glucoseUnits: String? = nil, timeFormat: String? = nil, showAlerts: Bool? = nil, allowMarkSeen: Bool? = nil, allowAcknowledge: Bool? = nil, allowSnooze: Bool? = nil) {
         self.bgColor = bgColor
         self.staleMinutes = staleMinutes
         self.alwaysShowTime = alwaysShowTime
@@ -31,6 +33,8 @@ public struct ClockSettings: Sendable, Codable, Hashable {
         self.timeFormat = timeFormat
         self.showAlerts = showAlerts
         self.allowMarkSeen = allowMarkSeen
+        self.allowAcknowledge = allowAcknowledge
+        self.allowSnooze = allowSnooze
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -44,6 +48,8 @@ public struct ClockSettings: Sendable, Codable, Hashable {
         case timeFormat
         case showAlerts
         case allowMarkSeen
+        case allowAcknowledge
+        case allowSnooze
     }
 
     // Encodable protocol methods
@@ -60,6 +66,8 @@ public struct ClockSettings: Sendable, Codable, Hashable {
         try container.encodeIfPresent(timeFormat, forKey: .timeFormat)
         try container.encodeIfPresent(showAlerts, forKey: .showAlerts)
         try container.encodeIfPresent(allowMarkSeen, forKey: .allowMarkSeen)
+        try container.encodeIfPresent(allowAcknowledge, forKey: .allowAcknowledge)
+        try container.encodeIfPresent(allowSnooze, forKey: .allowSnooze)
     }
 }
 

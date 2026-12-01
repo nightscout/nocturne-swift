@@ -17,12 +17,15 @@ public struct PeopleViewRequest: Sendable, Codable, Hashable {
     public var lens: PeopleLens
     /** For the Review lens, the period it opens on: 14, 30 or 90 days. Left out for the Now lens. */
     public var reviewDays: Int?
+    /** The columns of the view's lens (Of) the view shows, each once and at least one. Left out for a view that names none. */
+    public var columns: [PeopleColumn]?
 
-    public init(name: String, query: PeopleQuery? = nil, lens: PeopleLens, reviewDays: Int? = nil) {
+    public init(name: String, query: PeopleQuery? = nil, lens: PeopleLens, reviewDays: Int? = nil, columns: [PeopleColumn]? = nil) {
         self.name = name
         self.query = query
         self.lens = lens
         self.reviewDays = reviewDays
+        self.columns = columns
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -30,6 +33,7 @@ public struct PeopleViewRequest: Sendable, Codable, Hashable {
         case query
         case lens
         case reviewDays
+        case columns
     }
 
     // Encodable protocol methods
@@ -40,6 +44,7 @@ public struct PeopleViewRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(query, forKey: .query)
         try container.encode(lens, forKey: .lens)
         try container.encodeIfPresent(reviewDays, forKey: .reviewDays)
+        try container.encodeIfPresent(columns, forKey: .columns)
     }
 }
 

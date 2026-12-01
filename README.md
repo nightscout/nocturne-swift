@@ -179,11 +179,14 @@ Class | Method | HTTP request | Description
 *ClientDevicesAPI* | [**clientDevicesRegister**](docs/ClientDevicesAPI.md#clientdevicesregister) | **POST** /api/v4/client-devices | Register
 *ClientDevicesAPI* | [**clientDevicesRename**](docs/ClientDevicesAPI.md#clientdevicesrename) | **PATCH** /api/v4/client-devices/{id} | Rename
 *ClientDevicesAPI* | [**clientDevicesRevoke**](docs/ClientDevicesAPI.md#clientdevicesrevoke) | **DELETE** /api/v4/client-devices/{id} | Revoke
+*ClockFaceAlertsAPI* | [**clockFaceAlertsAcknowledgeClockAlert**](docs/ClockFaceAlertsAPI.md#clockfacealertsacknowledgeclockalert) | **POST** /api/v4/clockfaces/{id}/alerts/{excursionId}/acknowledge | Acknowledge clock alert
 *ClockFaceAlertsAPI* | [**clockFaceAlertsGetClockAlerts**](docs/ClockFaceAlertsAPI.md#clockfacealertsgetclockalerts) | **GET** /api/v4/clockfaces/{id}/alerts | Get clock alerts
 *ClockFaceAlertsAPI* | [**clockFaceAlertsMarkClockAlertSeen**](docs/ClockFaceAlertsAPI.md#clockfacealertsmarkclockalertseen) | **POST** /api/v4/clockfaces/{id}/alerts/{excursionId}/seen | Mark clock alert seen
+*ClockFaceAlertsAPI* | [**clockFaceAlertsSnoozeClockAlert**](docs/ClockFaceAlertsAPI.md#clockfacealertssnoozeclockalert) | **POST** /api/v4/clockfaces/{id}/alerts/{excursionId}/snooze | Snooze clock alert
 *ClockFaceDataAPI* | [**clockFaceDataGetClockFaceChart**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfacechart) | **GET** /api/v4/clockfaces/{id}/chart | Get clock face chart
 *ClockFaceDataAPI* | [**clockFaceDataGetClockFaceData**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfacedata) | **GET** /api/v4/clockfaces/{id}/data | Get clock face data
 *ClockFaceDataAPI* | [**clockFaceDataGetClockFaceParts**](docs/ClockFaceDataAPI.md#clockfacedatagetclockfaceparts) | **GET** /api/v4/clockfaces/parts | Get clock face parts
+*ClockFaceDataAPI* | [**clockFaceDataPreviewClockFaceChart**](docs/ClockFaceDataAPI.md#clockfacedatapreviewclockfacechart) | **POST** /api/v4/clockfaces/preview/chart | Preview clock face chart
 *ClockFaceDataAPI* | [**clockFaceDataPreviewClockFaceData**](docs/ClockFaceDataAPI.md#clockfacedatapreviewclockfacedata) | **POST** /api/v4/clockfaces/preview/data | Preview clock face data
 *ClockFacesAPI* | [**clockFacesCreate**](docs/ClockFacesAPI.md#clockfacescreate) | **POST** /api/v4/clockfaces | Create
 *ClockFacesAPI* | [**clockFacesDelete**](docs/ClockFacesAPI.md#clockfacesdelete) | **DELETE** /api/v4/clockfaces/{id} | Delete
@@ -297,6 +300,7 @@ Class | Method | HTTP request | Description
 *FlagRulesAPI* | [**flagRulesGetFlagRuleFacts**](docs/FlagRulesAPI.md#flagrulesgetflagrulefacts) | **GET** /api/v4/me/flag-rules/facts | Get flag rule facts
 *FlagRulesAPI* | [**flagRulesGetFlagRules**](docs/FlagRulesAPI.md#flagrulesgetflagrules) | **GET** /api/v4/me/flag-rules | Get flag rules
 *FlagRulesAPI* | [**flagRulesGetTeamFlagRules**](docs/FlagRulesAPI.md#flagrulesgetteamflagrules) | **GET** /api/v4/me/teams/{teamId}/flag-rules | Get team flag rules
+*FlagRulesAPI* | [**flagRulesPreviewFlagRule**](docs/FlagRulesAPI.md#flagrulespreviewflagrule) | **GET** /api/v4/me/flag-rules/preview | Preview flag rule
 *FlagRulesAPI* | [**flagRulesUpdateFlagRule**](docs/FlagRulesAPI.md#flagrulesupdateflagrule) | **PUT** /api/v4/me/flag-rules/{ruleId} | Update flag rule
 *FlagRulesAPI* | [**flagRulesUpdateTeamFlagRule**](docs/FlagRulesAPI.md#flagrulesupdateteamflagrule) | **PUT** /api/v4/me/teams/{teamId}/flag-rules/{ruleId} | Update team flag rule
 *FoodsAPI* | [**foodsAddFavorite**](docs/FoodsAPI.md#foodsaddfavorite) | **POST** /api/v4/foods/{foodId}/favorite | Add favorite
@@ -313,6 +317,14 @@ Class | Method | HTTP request | Description
 *GlucoseProcessingSettingsAPI* | [**glucoseProcessingSettingsGetSourceDefaults**](docs/GlucoseProcessingSettingsAPI.md#glucoseprocessingsettingsgetsourcedefaults) | **GET** /api/v4/settings/glucose-processing/source-defaults | Get source defaults
 *GlucoseProcessingSettingsAPI* | [**glucoseProcessingSettingsSetPreference**](docs/GlucoseProcessingSettingsAPI.md#glucoseprocessingsettingssetpreference) | **PUT** /api/v4/settings/glucose-processing/preference | Set preference
 *GlucoseProcessingSettingsAPI* | [**glucoseProcessingSettingsSetSourceDefaults**](docs/GlucoseProcessingSettingsAPI.md#glucoseprocessingsettingssetsourcedefaults) | **PUT** /api/v4/settings/glucose-processing/source-defaults | Set source defaults
+*GoalsAPI* | [**goalsAcceptGoal**](docs/GoalsAPI.md#goalsacceptgoal) | **POST** /api/v4/goals/{goalId}/accept | Accept goal
+*GoalsAPI* | [**goalsCreateGoal**](docs/GoalsAPI.md#goalscreategoal) | **POST** /api/v4/goals | Create goal
+*GoalsAPI* | [**goalsDeclineGoal**](docs/GoalsAPI.md#goalsdeclinegoal) | **POST** /api/v4/goals/{goalId}/decline | Decline goal
+*GoalsAPI* | [**goalsGetGoalFacts**](docs/GoalsAPI.md#goalsgetgoalfacts) | **GET** /api/v4/goals/facts | Get goal facts
+*GoalsAPI* | [**goalsGetGoalFigure**](docs/GoalsAPI.md#goalsgetgoalfigure) | **GET** /api/v4/goals/figure | Get goal figure
+*GoalsAPI* | [**goalsGetGoals**](docs/GoalsAPI.md#goalsgetgoals) | **GET** /api/v4/goals | Get goals
+*GoalsAPI* | [**goalsProposeNextStep**](docs/GoalsAPI.md#goalsproposenextstep) | **POST** /api/v4/goals/{goalId}/next-step | Propose next step
+*GoalsAPI* | [**goalsRetireGoal**](docs/GoalsAPI.md#goalsretiregoal) | **POST** /api/v4/goals/{goalId}/retire | Retire goal
 *GoogleHealthAPI* | [**googleHealthCompleteGoogleHealth**](docs/GoogleHealthAPI.md#googlehealthcompletegooglehealth) | **POST** /api/v4/google-health/complete | Complete google health
 *GoogleHealthAPI* | [**googleHealthDisconnectGoogleHealth**](docs/GoogleHealthAPI.md#googlehealthdisconnectgooglehealth) | **POST** /api/v4/google-health/disconnect | Disconnect google health
 *GoogleHealthAPI* | [**googleHealthGetGoogleHealth**](docs/GoogleHealthAPI.md#googlehealthgetgooglehealth) | **GET** /api/v4/google-health | Get google health
@@ -407,6 +419,7 @@ Class | Method | HTTP request | Description
 *MyTenantsAPI* | [**myTenantsGetMyTenants**](docs/MyTenantsAPI.md#mytenantsgetmytenants) | **GET** /api/v4/me/tenants | Get my tenants
 *MyTenantsAPI* | [**myTenantsGetOverview**](docs/MyTenantsAPI.md#mytenantsgetoverview) | **POST** /api/v4/me/tenants/overview | Get overview
 *MyTenantsAPI* | [**myTenantsGetPerson**](docs/MyTenantsAPI.md#mytenantsgetperson) | **GET** /api/v4/me/tenants/overview/person | Get person
+*MyTenantsAPI* | [**myTenantsGetPersonReview**](docs/MyTenantsAPI.md#mytenantsgetpersonreview) | **GET** /api/v4/me/tenants/overview/person/review | Get person review
 *MyTenantsAPI* | [**myTenantsGetReview**](docs/MyTenantsAPI.md#mytenantsgetreview) | **POST** /api/v4/me/tenants/overview/review | Get review
 *MyTenantsAPI* | [**myTenantsValidateSlug**](docs/MyTenantsAPI.md#mytenantsvalidateslug) | **GET** /api/v4/me/tenants/validate-slug | Validate slug
 *NightscoutTransitionAPI* | [**nightscoutTransitionGetTransitionStatus**](docs/NightscoutTransitionAPI.md#nightscouttransitiongettransitionstatus) | **GET** /api/v4/nightscout-transition/status | Get transition status
@@ -870,10 +883,12 @@ Class | Method | HTTP request | Description
  - [AlarmVibrationSettings](docs/AlarmVibrationSettings.md)
  - [AlarmVisualSettings](docs/AlarmVisualSettings.md)
  - [AlertAcknowledgementOutcome](docs/AlertAcknowledgementOutcome.md)
+ - [AlertActorKind](docs/AlertActorKind.md)
  - [AlertChannelNotSent](docs/AlertChannelNotSent.md)
  - [AlertChannelState](docs/AlertChannelState.md)
  - [AlertConditionType](docs/AlertConditionType.md)
  - [AlertCustomSoundResponse](docs/AlertCustomSoundResponse.md)
+ - [AlertEscalationStep](docs/AlertEscalationStep.md)
  - [AlertFiring](docs/AlertFiring.md)
  - [AlertFiringSearchRequest](docs/AlertFiringSearchRequest.md)
  - [AlertFiringSearchResult](docs/AlertFiringSearchResult.md)
@@ -886,8 +901,9 @@ Class | Method | HTTP request | Description
  - [AlertPayloadKind](docs/AlertPayloadKind.md)
  - [AlertPresetGroup](docs/AlertPresetGroup.md)
  - [AlertPresetResponse](docs/AlertPresetResponse.md)
- - [AlertReceiptActorKind](docs/AlertReceiptActorKind.md)
  - [AlertReceiptResponse](docs/AlertReceiptResponse.md)
+ - [AlertRenotify](docs/AlertRenotify.md)
+ - [AlertRenotifyCause](docs/AlertRenotifyCause.md)
  - [AlertReplayDryRunRequest](docs/AlertReplayDryRunRequest.md)
  - [AlertReplayEvent](docs/AlertReplayEvent.md)
  - [AlertReplayEventKind](docs/AlertReplayEventKind.md)
@@ -903,6 +919,8 @@ Class | Method | HTTP request | Description
  - [AlertSetupStatus](docs/AlertSetupStatus.md)
  - [AlertSetupTest](docs/AlertSetupTest.md)
  - [AlertThresholdSource](docs/AlertThresholdSource.md)
+ - [AlertTimelineEntryKind](docs/AlertTimelineEntryKind.md)
+ - [AlertTimelineEntryResponse](docs/AlertTimelineEntryResponse.md)
  - [AlgorithmGuess](docs/AlgorithmGuess.md)
  - [AlgorithmSettings](docs/AlgorithmSettings.md)
  - [AnalysesListResponse](docs/AnalysesListResponse.md)
@@ -1016,6 +1034,7 @@ Class | Method | HTTP request | Description
  - [ClinicalAssessmentRequest](docs/ClinicalAssessmentRequest.md)
  - [ClinicalTargetAssessment](docs/ClinicalTargetAssessment.md)
  - [ClinicalTargets](docs/ClinicalTargets.md)
+ - [ClockAlarmSound](docs/ClockAlarmSound.md)
  - [ClockAlertDto](docs/ClockAlertDto.md)
  - [ClockBasalDto](docs/ClockBasalDto.md)
  - [ClockChartConfig](docs/ClockChartConfig.md)
@@ -1031,7 +1050,11 @@ Class | Method | HTTP request | Description
  - [ClockGlucoseDto](docs/ClockGlucoseDto.md)
  - [ClockPartAccessDto](docs/ClockPartAccessDto.md)
  - [ClockRow](docs/ClockRow.md)
+ - [ClockScreenState](docs/ClockScreenState.md)
+ - [ClockScreenStatus](docs/ClockScreenStatus.md)
  - [ClockSettings](docs/ClockSettings.md)
+ - [ClockSnoozeRefusal](docs/ClockSnoozeRefusal.md)
+ - [ClockSnoozeRequest](docs/ClockSnoozeRequest.md)
  - [ClockSummaryDto](docs/ClockSummaryDto.md)
  - [ClockTrackerDto](docs/ClockTrackerDto.md)
  - [ClusterConfidence](docs/ClusterConfidence.md)
@@ -1146,6 +1169,7 @@ Class | Method | HTTP request | Description
  - [CustomReportDatasetPanelKind](docs/CustomReportDatasetPanelKind.md)
  - [CustomReportField](docs/CustomReportField.md)
  - [CustomReportFlagFact](docs/CustomReportFlagFact.md)
+ - [CustomReportFlagFactBand](docs/CustomReportFlagFactBand.md)
  - [CustomReportLayerBindings](docs/CustomReportLayerBindings.md)
  - [CustomReportMark](docs/CustomReportMark.md)
  - [CustomReportMarkSlot](docs/CustomReportMarkSlot.md)
@@ -1304,10 +1328,12 @@ Class | Method | HTTP request | Description
  - [FallbackUrlResponse](docs/FallbackUrlResponse.md)
  - [FeatureSettings](docs/FeatureSettings.md)
  - [FieldDefinition](docs/FieldDefinition.md)
+ - [FlagFactBandKind](docs/FlagFactBandKind.md)
  - [FlagRule](docs/FlagRule.md)
  - [FlagRuleComparison](docs/FlagRuleComparison.md)
  - [FlagRuleFactsResponse](docs/FlagRuleFactsResponse.md)
  - [FlagRulePreset](docs/FlagRulePreset.md)
+ - [FlagRulePreview](docs/FlagRulePreview.md)
  - [FlagRuleRequest](docs/FlagRuleRequest.md)
  - [FlagRuleSource](docs/FlagRuleSource.md)
  - [FlagRuleSummary](docs/FlagRuleSummary.md)
@@ -1348,6 +1374,30 @@ Class | Method | HTTP request | Description
  - [GlycemicVariabilityRequest](docs/GlycemicVariabilityRequest.md)
  - [GlycemicVariabilityStatus](docs/GlycemicVariabilityStatus.md)
  - [GlycomicRiskInterpretation](docs/GlycomicRiskInterpretation.md)
+ - [GoalAcceptRefusal](docs/GoalAcceptRefusal.md)
+ - [GoalComparison](docs/GoalComparison.md)
+ - [GoalEventKind](docs/GoalEventKind.md)
+ - [GoalFact](docs/GoalFact.md)
+ - [GoalFactsResponse](docs/GoalFactsResponse.md)
+ - [GoalFigure](docs/GoalFigure.md)
+ - [GoalFigureData](docs/GoalFigureData.md)
+ - [GoalNextStepRequest](docs/GoalNextStepRequest.md)
+ - [GoalOutcome](docs/GoalOutcome.md)
+ - [GoalOwnRange](docs/GoalOwnRange.md)
+ - [GoalPeriod](docs/GoalPeriod.md)
+ - [GoalPerson](docs/GoalPerson.md)
+ - [GoalPreset](docs/GoalPreset.md)
+ - [GoalPresetSet](docs/GoalPresetSet.md)
+ - [GoalProgress](docs/GoalProgress.md)
+ - [GoalRange](docs/GoalRange.md)
+ - [GoalRecordEntry](docs/GoalRecordEntry.md)
+ - [GoalRequest](docs/GoalRequest.md)
+ - [GoalSetRefusal](docs/GoalSetRefusal.md)
+ - [GoalState](docs/GoalState.md)
+ - [GoalStep](docs/GoalStep.md)
+ - [GoalUncheckableReason](docs/GoalUncheckableReason.md)
+ - [GoalView](docs/GoalView.md)
+ - [GoalsResponse](docs/GoalsResponse.md)
  - [GoogleHealthAuthorize](docs/GoogleHealthAuthorize.md)
  - [GoogleHealthCallback](docs/GoogleHealthCallback.md)
  - [GoogleHealthCategory](docs/GoogleHealthCategory.md)
@@ -1408,7 +1458,6 @@ Class | Method | HTTP request | Description
  - [JobLedgerEntry](docs/JobLedgerEntry.md)
  - [JobLedgerListing](docs/JobLedgerListing.md)
  - [JoinInviteInfo](docs/JoinInviteInfo.md)
- - [JsonDocument](docs/JsonDocument.md)
  - [LabHbA1cResult](docs/LabHbA1cResult.md)
  - [LeafTransitionLog](docs/LeafTransitionLog.md)
  - [LeafTransitionPoint](docs/LeafTransitionPoint.md)
@@ -1556,6 +1605,7 @@ Class | Method | HTTP request | Description
  - [PendingLinkResponse](docs/PendingLinkResponse.md)
  - [PendingLinkViewResponse](docs/PendingLinkViewResponse.md)
  - [PendingMigrationConfig](docs/PendingMigrationConfig.md)
+ - [PeopleColumn](docs/PeopleColumn.md)
  - [PeopleFilter](docs/PeopleFilter.md)
  - [PeopleFilterKind](docs/PeopleFilterKind.md)
  - [PeopleLens](docs/PeopleLens.md)
@@ -1862,9 +1912,11 @@ Class | Method | HTTP request | Description
  - [TenantPersonDetail](docs/TenantPersonDetail.md)
  - [TenantPersonEntry](docs/TenantPersonEntry.md)
  - [TenantPersonEntryKind](docs/TenantPersonEntryKind.md)
+ - [TenantReviewHourlyProfile](docs/TenantReviewHourlyProfile.md)
  - [TenantReviewPerson](docs/TenantReviewPerson.md)
  - [TenantReviewResponse](docs/TenantReviewResponse.md)
  - [TenantReviewStatistics](docs/TenantReviewStatistics.md)
+ - [TenantReviewThresholds](docs/TenantReviewThresholds.md)
  - [TenantReviewUnavailable](docs/TenantReviewUnavailable.md)
  - [TenantRoleDto](docs/TenantRoleDto.md)
  - [TenantRoleEntityDto](docs/TenantRoleEntityDto.md)
@@ -2038,6 +2090,7 @@ Authentication schemes defined for the API:
  - **alerts.readwrite**: Read and write alert configuration
  - **alerts.acknowledge**: Silence an alarm for everyone for a time
  - **reports.read**: Read reports
+ - **goals.write**: Propose goals for the person; an owner sets, accepts, declines and retires them
  - **identity.read**: Read identity information
  - **sharing.readwrite**: Manage sharing settings
  - **device.notify**: Send alert notifications to a registered client device

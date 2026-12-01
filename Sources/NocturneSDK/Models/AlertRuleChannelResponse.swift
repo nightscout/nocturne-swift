@@ -14,6 +14,8 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
     public var destination: String?
     public var destinationLabel: String?
     public var sortOrder: Int?
+    /** The lowest escalation level a send goes to this channel at; 0 for every send. */
+    public var fromLevel: Int?
     /** Channel-specific config (e.g. device_action capabilities). Null when unset. */
     public var metadata: JSONValue?
     /** Whether a webhook signing secret is stored for this channel. The secret itself is             never returned. */
@@ -29,12 +31,13 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
     /** When a channel whose destination was typed in stops: the end of the access of the             member who added it, or of the member who kept it. Null when it does not stop. */
     public var stopsAt: Date?
 
-    public init(id: String? = nil, channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, sortOrder: Int? = nil, metadata: JSONValue? = nil, hasSecret: Bool? = nil, recipient: InAppRecipientResponse? = nil, state: AlertChannelState? = nil, memberName: String? = nil, typedIn: Bool? = nil, addedByName: String? = nil, stopsAt: Date? = nil) {
+    public init(id: String? = nil, channelType: ChannelType? = nil, destination: String? = nil, destinationLabel: String? = nil, sortOrder: Int? = nil, fromLevel: Int? = nil, metadata: JSONValue? = nil, hasSecret: Bool? = nil, recipient: InAppRecipientResponse? = nil, state: AlertChannelState? = nil, memberName: String? = nil, typedIn: Bool? = nil, addedByName: String? = nil, stopsAt: Date? = nil) {
         self.id = id
         self.channelType = channelType
         self.destination = destination
         self.destinationLabel = destinationLabel
         self.sortOrder = sortOrder
+        self.fromLevel = fromLevel
         self.metadata = metadata
         self.hasSecret = hasSecret
         self.recipient = recipient
@@ -51,6 +54,7 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
         case destination
         case destinationLabel
         case sortOrder
+        case fromLevel
         case metadata
         case hasSecret
         case recipient
@@ -70,6 +74,7 @@ public struct AlertRuleChannelResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(destination, forKey: .destination)
         try container.encodeIfPresent(destinationLabel, forKey: .destinationLabel)
         try container.encodeIfPresent(sortOrder, forKey: .sortOrder)
+        try container.encodeIfPresent(fromLevel, forKey: .fromLevel)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(hasSecret, forKey: .hasSecret)
         try container.encodeIfPresent(recipient, forKey: .recipient)

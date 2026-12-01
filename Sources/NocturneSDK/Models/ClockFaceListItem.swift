@@ -13,12 +13,14 @@ public struct ClockFaceListItem: Sendable, Codable, Hashable {
     public var name: String?
     public var createdAt: Date?
     public var updatedAt: Date?
+    public var screen: ClockScreenStatus?
 
-    public init(id: String? = nil, name: String? = nil, createdAt: Date? = nil, updatedAt: Date? = nil) {
+    public init(id: String? = nil, name: String? = nil, createdAt: Date? = nil, updatedAt: Date? = nil, screen: ClockScreenStatus? = nil) {
         self.id = id
         self.name = name
         self.createdAt = createdAt
         self.updatedAt = updatedAt
+        self.screen = screen
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +28,7 @@ public struct ClockFaceListItem: Sendable, Codable, Hashable {
         case name
         case createdAt
         case updatedAt
+        case screen
     }
 
     // Encodable protocol methods
@@ -36,6 +39,7 @@ public struct ClockFaceListItem: Sendable, Codable, Hashable {
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(screen, forKey: .screen)
     }
 }
 

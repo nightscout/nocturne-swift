@@ -10,6 +10,51 @@ import Foundation
 open class ClockFaceAlertsAPI {
 
     /**
+     Acknowledge clock alert
+     
+     - parameter id: (path)  
+     - parameter excursionId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func clockFaceAlertsAcknowledgeClockAlert(id: String, excursionId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await clockFaceAlertsAcknowledgeClockAlertWithRequestBuilder(id: id, excursionId: excursionId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Acknowledge clock alert
+     - POST /api/v4/clockfaces/{id}/alerts/{excursionId}/acknowledge
+     - Acknowledge a firing alarm for everyone, from the clock, for a face whose owner set AllowAcknowledge and may still give alerts.readwrite (ClockAlertActions). The alarm's timeline names the face.
+     - parameter id: (path)  
+     - parameter excursionId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func clockFaceAlertsAcknowledgeClockAlertWithRequestBuilder(id: String, excursionId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/api/v4/clockfaces/{id}/alerts/{excursionId}/acknowledge"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let excursionIdPreEscape = "\(APIHelper.mapValueToPathItem(excursionId))"
+        let excursionIdPostEscape = excursionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{excursionId}", with: excursionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get clock alerts
      
      - parameter id: (path)  
@@ -85,6 +130,53 @@ open class ClockFaceAlertsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Snooze clock alert
+     
+     - parameter id: (path)  
+     - parameter excursionId: (path)  
+     - parameter clockSnoozeRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func clockFaceAlertsSnoozeClockAlert(id: String, excursionId: String, clockSnoozeRequest: ClockSnoozeRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await clockFaceAlertsSnoozeClockAlertWithRequestBuilder(id: id, excursionId: excursionId, clockSnoozeRequest: clockSnoozeRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Snooze clock alert
+     - POST /api/v4/clockfaces/{id}/alerts/{excursionId}/snooze
+     - Snooze a firing alarm that is not urgent for everyone, on every channel, for at most MaxSnoozeMinutes minutes, from the clock, for a face whose owner set AllowSnooze and may still give alerts.readwrite (ClockAlertActions). The alarm's timeline names the face.
+     - parameter id: (path)  
+     - parameter excursionId: (path)  
+     - parameter clockSnoozeRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func clockFaceAlertsSnoozeClockAlertWithRequestBuilder(id: String, excursionId: String, clockSnoozeRequest: ClockSnoozeRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/api/v4/clockfaces/{id}/alerts/{excursionId}/snooze"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let excursionIdPreEscape = "\(APIHelper.mapValueToPathItem(excursionId))"
+        let excursionIdPostEscape = excursionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{excursionId}", with: excursionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: clockSnoozeRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

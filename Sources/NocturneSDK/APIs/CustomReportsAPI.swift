@@ -199,7 +199,7 @@ open class CustomReportsAPI {
     /**
      Get custom report signal availability
      - GET /api/v4/reports/custom/catalogue/availability
-     - Whether each signal of the workspace has data in the last hours hours (up to the longest range a report covers): one existence read for each source of data the signals draw, not the data itself.
+     - Whether each signal of the workspace has data in the last hours hours (up to the longest range a signal covers): one existence read for each source of data the signals draw, not the data itself.
      - Bearer Token:
        - type: http
        - name: bearer

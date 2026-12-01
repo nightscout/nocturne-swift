@@ -326,6 +326,68 @@ open class FlagRulesAPI {
     }
 
     /**
+     Preview flag rule
+     
+     - parameter comparison: (query) Below or above. 
+     - parameter value: (query) In the fact&#39;s unit: a glucose value in mg/dL. 
+     - parameter dataset: (query) The dataset of the fact, as the facts list names it. (optional)
+     - parameter field: (query) The fact. (optional)
+     - parameter days: (query) The last N days a period fact covers; leave out for a fact as it is now. (optional)
+     - parameter teamId: (query) The team whose rule it would be; leave out for the caller&#39;s own. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: FlagRulePreview
+     */
+    open class func flagRulesPreviewFlagRule(comparison: FlagRuleComparison, value: Double, dataset: String? = nil, field: String? = nil, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> FlagRulePreview {
+        return try await flagRulesPreviewFlagRuleWithRequestBuilder(comparison: comparison, value: value, dataset: dataset, field: field, days: days, teamId: teamId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Preview flag rule
+     - GET /api/v4/me/flag-rules/preview
+     - How many of the people the caller follows a rule of this fact, range, comparison and value would flag now, judged as the People page judges a rule, out of how many it is checked for. With teamId, of the people the team follows that the caller follows; 404 when the caller is not a member of the team whose end has not passed. Nothing is saved. A person whose figure is not read yet is counted as pending and read in the background, so a later call counts them.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter comparison: (query) Below or above. 
+     - parameter value: (query) In the fact&#39;s unit: a glucose value in mg/dL. 
+     - parameter dataset: (query) The dataset of the fact, as the facts list names it. (optional)
+     - parameter field: (query) The fact. (optional)
+     - parameter days: (query) The last N days a period fact covers; leave out for a fact as it is now. (optional)
+     - parameter teamId: (query) The team whose rule it would be; leave out for the caller&#39;s own. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<FlagRulePreview> 
+     */
+    open class func flagRulesPreviewFlagRuleWithRequestBuilder(comparison: FlagRuleComparison, value: Double, dataset: String? = nil, field: String? = nil, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<FlagRulePreview> {
+        let localVariablePath = "/api/v4/me/flag-rules/preview"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let _qp1: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "comparison": (wrappedValue: comparison.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "value": (wrappedValue: value.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dataset": (wrappedValue: dataset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "field": (wrappedValue: field?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "days": (wrappedValue: days?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "teamId": (wrappedValue: teamId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp1)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<FlagRulePreview>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Update flag rule
      
      - parameter ruleId: (path)  

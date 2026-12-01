@@ -229,6 +229,54 @@ open class MyTenantsAPI {
     }
 
     /**
+     Get person review
+     
+     - parameter tenantId: (query) The person&#39;s tenant. 
+     - parameter days: (query) The length of the period: 14, 30 or 90. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TenantReviewResponse
+     */
+    open class func myTenantsGetPersonReview(tenantId: String, days: Int, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantReviewResponse {
+        return try await myTenantsGetPersonReviewWithRequestBuilder(tenantId: tenantId, days: days, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get person review
+     - GET /api/v4/me/tenants/overview/person/review
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter tenantId: (query) The person&#39;s tenant. 
+     - parameter days: (query) The length of the period: 14, 30 or 90. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TenantReviewResponse> 
+     */
+    open class func myTenantsGetPersonReviewWithRequestBuilder(tenantId: String, days: Int, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantReviewResponse> {
+        let localVariablePath = "/api/v4/me/tenants/overview/person/review"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "tenantId": (wrappedValue: tenantId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "days": (wrappedValue: days.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TenantReviewResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get review
      
      - parameter peopleReviewRequest: (body) The group, the period, the flag rules and the query. 

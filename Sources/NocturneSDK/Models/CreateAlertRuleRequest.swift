@@ -23,10 +23,15 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
     public var onUnknown: String?
     /** In AlertRuleGlucoseFreshness's range; null is the engine's default. */
     public var glucoseFreshnessMinutes: Int?
+    public var renotify: AlertRenotify?
     public var clientConfiguration: JSONValue?
     public var channels: [CreateAlertRuleChannelRequest]?
+    /** The rules this rule silences while its alert is open; each another rule of the             tenant (docs/alerts/engine-semantics.md §6.5.6). */
+    public var supersedes: [String]?
+    /** The Id the rule is made from, so that it is linked with             the rules of the presets it supersedes or is superseded by. */
+    public var preset: String?
 
-    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil) {
+    public init(name: String? = nil, description: String? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, isEnabled: Bool? = nil, sortOrder: Int? = nil, severity: AlertRuleSeverity? = nil, allowThroughDnd: Bool? = nil, autoResolveEnabled: Bool? = nil, autoResolveParams: JSONValue? = nil, onUnknown: String? = nil, glucoseFreshnessMinutes: Int? = nil, renotify: AlertRenotify? = nil, clientConfiguration: JSONValue? = nil, channels: [CreateAlertRuleChannelRequest]? = nil, supersedes: [String]? = nil, preset: String? = nil) {
         self.name = name
         self.description = description
         self.conditionType = conditionType
@@ -39,8 +44,11 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         self.autoResolveParams = autoResolveParams
         self.onUnknown = onUnknown
         self.glucoseFreshnessMinutes = glucoseFreshnessMinutes
+        self.renotify = renotify
         self.clientConfiguration = clientConfiguration
         self.channels = channels
+        self.supersedes = supersedes
+        self.preset = preset
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -56,8 +64,11 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         case autoResolveParams
         case onUnknown
         case glucoseFreshnessMinutes
+        case renotify
         case clientConfiguration
         case channels
+        case supersedes
+        case preset
     }
 
     // Encodable protocol methods
@@ -76,8 +87,11 @@ public struct CreateAlertRuleRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(autoResolveParams, forKey: .autoResolveParams)
         try container.encodeIfPresent(onUnknown, forKey: .onUnknown)
         try container.encodeIfPresent(glucoseFreshnessMinutes, forKey: .glucoseFreshnessMinutes)
+        try container.encodeIfPresent(renotify, forKey: .renotify)
         try container.encodeIfPresent(clientConfiguration, forKey: .clientConfiguration)
         try container.encodeIfPresent(channels, forKey: .channels)
+        try container.encodeIfPresent(supersedes, forKey: .supersedes)
+        try container.encodeIfPresent(preset, forKey: .preset)
     }
 }
 

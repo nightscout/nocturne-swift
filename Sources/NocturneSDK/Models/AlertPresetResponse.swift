@@ -20,8 +20,10 @@ public struct AlertPresetResponse: Sendable, Codable, Hashable {
     public var trackerCategories: [TrackerCategory]?
     public var trackerOnlyAgeHours: Int?
     public var starterKind: StarterAlertKind?
+    /** The presets whose rules a rule made from this one supersedes; creation links them. */
+    public var supersedes: [String]?
 
-    public init(id: String? = nil, group: AlertPresetGroup? = nil, severity: AlertRuleSeverity? = nil, canWait: Bool? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, autoResolve: Bool? = nil, trackerCategories: [TrackerCategory]? = nil, trackerOnlyAgeHours: Int? = nil, starterKind: StarterAlertKind? = nil) {
+    public init(id: String? = nil, group: AlertPresetGroup? = nil, severity: AlertRuleSeverity? = nil, canWait: Bool? = nil, conditionType: AlertConditionType? = nil, conditionParams: JSONValue? = nil, autoResolve: Bool? = nil, trackerCategories: [TrackerCategory]? = nil, trackerOnlyAgeHours: Int? = nil, starterKind: StarterAlertKind? = nil, supersedes: [String]? = nil) {
         self.id = id
         self.group = group
         self.severity = severity
@@ -32,6 +34,7 @@ public struct AlertPresetResponse: Sendable, Codable, Hashable {
         self.trackerCategories = trackerCategories
         self.trackerOnlyAgeHours = trackerOnlyAgeHours
         self.starterKind = starterKind
+        self.supersedes = supersedes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -45,6 +48,7 @@ public struct AlertPresetResponse: Sendable, Codable, Hashable {
         case trackerCategories
         case trackerOnlyAgeHours
         case starterKind
+        case supersedes
     }
 
     // Encodable protocol methods
@@ -61,6 +65,7 @@ public struct AlertPresetResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(trackerCategories, forKey: .trackerCategories)
         try container.encodeIfPresent(trackerOnlyAgeHours, forKey: .trackerOnlyAgeHours)
         try container.encodeIfPresent(starterKind, forKey: .starterKind)
+        try container.encodeIfPresent(supersedes, forKey: .supersedes)
     }
 }
 

@@ -16,7 +16,7 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
     public var limitTo24Hours: Bool?
     /** True when the caller is the demo tenant's shared visitor account, which every DenyDemoSubjectAttribute endpoint refuses whatever Scopes grants. */
     public var refusedAsDemoSubject: Bool?
-    /** True when the caller is a demo subject the gate also refuses the StaffWrite writes: their saved views and their own flag rules. */
+    /** True when the caller is a demo subject the gate also refuses the StaffWrite writes: their saved views. */
     public var refusedStaffWritesAsDemoSubject: Bool?
     /** The demo persona the caller was signed in as, a SessionPersona value, or null for any other caller, the demo's personal member included. */
     public var demoPersona: String?
