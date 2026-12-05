@@ -12,12 +12,12 @@ open class RetrospectiveAPI {
     /**
      Get basal timeline
      
-     - parameter date: (query) Date in YYYY-MM-DD format (optional)
+     - parameter date: (query) Date in YYYY-MM-DD format 
      - parameter intervalMinutes: (query) Interval in minutes between data points (default: 5) (optional, default to 5)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: BasalTimelineResponse
      */
-    open class func retrospectiveGetBasalTimeline(date: String? = nil, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> BasalTimelineResponse {
+    open class func retrospectiveGetBasalTimeline(date: String, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> BasalTimelineResponse {
         return try await retrospectiveGetBasalTimelineWithRequestBuilder(date: date, intervalMinutes: intervalMinutes, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -31,19 +31,19 @@ open class RetrospectiveAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter date: (query) Date in YYYY-MM-DD format (optional)
+     - parameter date: (query) Date in YYYY-MM-DD format 
      - parameter intervalMinutes: (query) Interval in minutes between data points (default: 5) (optional, default to 5)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<BasalTimelineResponse> 
      */
-    open class func retrospectiveGetBasalTimelineWithRequestBuilder(date: String? = nil, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<BasalTimelineResponse> {
+    open class func retrospectiveGetBasalTimelineWithRequestBuilder(date: String, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<BasalTimelineResponse> {
         let localVariablePath = "/api/v4/Retrospective/basal-timeline"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "date": (wrappedValue: date?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "date": (wrappedValue: date.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "intervalMinutes": (wrappedValue: intervalMinutes?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
@@ -107,12 +107,12 @@ open class RetrospectiveAPI {
     /**
      Get retrospective timeline
      
-     - parameter date: (query) Date in YYYY-MM-DD format (optional)
+     - parameter date: (query) Date in YYYY-MM-DD format 
      - parameter intervalMinutes: (query) Interval in minutes between data points (default: 5) (optional, default to 5)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RetrospectiveTimelineResponse
      */
-    open class func retrospectiveGetRetrospectiveTimeline(date: String? = nil, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> RetrospectiveTimelineResponse {
+    open class func retrospectiveGetRetrospectiveTimeline(date: String, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> RetrospectiveTimelineResponse {
         return try await retrospectiveGetRetrospectiveTimelineWithRequestBuilder(date: date, intervalMinutes: intervalMinutes, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -126,19 +126,19 @@ open class RetrospectiveAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter date: (query) Date in YYYY-MM-DD format (optional)
+     - parameter date: (query) Date in YYYY-MM-DD format 
      - parameter intervalMinutes: (query) Interval in minutes between data points (default: 5) (optional, default to 5)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<RetrospectiveTimelineResponse> 
      */
-    open class func retrospectiveGetRetrospectiveTimelineWithRequestBuilder(date: String? = nil, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<RetrospectiveTimelineResponse> {
+    open class func retrospectiveGetRetrospectiveTimelineWithRequestBuilder(date: String, intervalMinutes: Int? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<RetrospectiveTimelineResponse> {
         let localVariablePath = "/api/v4/Retrospective/timeline"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "date": (wrappedValue: date?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "date": (wrappedValue: date.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "intervalMinutes": (wrappedValue: intervalMinutes?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 

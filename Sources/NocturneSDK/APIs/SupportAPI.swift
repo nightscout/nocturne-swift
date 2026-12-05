@@ -86,13 +86,13 @@ open class SupportAPI {
     /**
      Get fallback url
      
-     - parameter template: (query)  (optional)
-     - parameter title: (query)  (optional)
-     - parameter body: (query)  (optional)
+     - parameter template: (query)  
+     - parameter title: (query)  
+     - parameter body: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: FallbackUrlResponse
      */
-    open class func supportGetFallbackUrl(template: String? = nil, title: String? = nil, body: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> FallbackUrlResponse {
+    open class func supportGetFallbackUrl(template: String, title: String, body: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> FallbackUrlResponse {
         return try await supportGetFallbackUrlWithRequestBuilder(template: template, title: title, body: body, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -106,22 +106,22 @@ open class SupportAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter template: (query)  (optional)
-     - parameter title: (query)  (optional)
-     - parameter body: (query)  (optional)
+     - parameter template: (query)  
+     - parameter title: (query)  
+     - parameter body: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<FallbackUrlResponse> 
      */
-    open class func supportGetFallbackUrlWithRequestBuilder(template: String? = nil, title: String? = nil, body: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<FallbackUrlResponse> {
+    open class func supportGetFallbackUrlWithRequestBuilder(template: String, title: String, body: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<FallbackUrlResponse> {
         let localVariablePath = "/api/v4/support/issues/fallback-url"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "template": (wrappedValue: template?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "title": (wrappedValue: title?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "body": (wrappedValue: body?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "template": (wrappedValue: template.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "title": (wrappedValue: title.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "body": (wrappedValue: body.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

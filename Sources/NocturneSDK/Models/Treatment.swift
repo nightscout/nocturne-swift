@@ -59,7 +59,6 @@ public struct Treatment: Sendable, Codable, Hashable {
     public var status: String?
     public var relative: Double?
     public var CR: Double?
-    public var NSCLIENT_ID: String?
     public var first: Bool?
     public var end: Bool?
     public var circadianPercentageProfile: Bool?
@@ -106,7 +105,7 @@ public struct Treatment: Sendable, Codable, Hashable {
     public var originalEnd: Int64?
     public var insulinContext: TreatmentInsulinContext?
 
-    public init(mills: Int64? = nil, utcOffset: Int? = nil, id: String? = nil, identifier: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, eventType: String? = nil, reason: String? = nil, glucose: Double? = nil, glucoseType: String? = nil, carbs: Double? = nil, insulin: Double? = nil, protein: Double? = nil, fat: Double? = nil, foodType: String? = nil, units: String? = nil, createdAt: String? = nil, duration: Double? = nil, percent: Double? = nil, absolute: Double? = nil, notes: String? = nil, enteredBy: String? = nil, targetTop: Double? = nil, targetBottom: Double? = nil, profile: String? = nil, split: String? = nil, date: Int64? = nil, carbTime: Int? = nil, boluscalc: [String: JSONValue]? = nil, timestamp: JSONValue? = nil, cuttedby: String? = nil, cutting: String? = nil, eventTime: String? = nil, preBolus: Double? = nil, rate: Double? = nil, mgdl: Double? = nil, mmol: Double? = nil, endmills: Int64? = nil, durationType: String? = nil, isAnnouncement: Bool? = nil, profileJson: String? = nil, endprofile: String? = nil, insulinNeedsScaleFactor: Double? = nil, absorptionTime: Int? = nil, enteredinsulin: Double? = nil, splitNow: Double? = nil, splitExt: Double? = nil, status: String? = nil, relative: Double? = nil, CR: Double? = nil, NSCLIENT_ID: String? = nil, first: Bool? = nil, end: Bool? = nil, circadianPercentageProfile: Bool? = nil, percentage: Double? = nil, timeshift: Double? = nil, transmitterId: String? = nil, remoteCarbs: Double? = nil, remoteAbsorption: Double? = nil, remoteBolus: Double? = nil, reasonDisplay: String? = nil, otp: String? = nil, syncIdentifier: String? = nil, insulinType: String? = nil, automatic: Bool? = nil, temp: String? = nil, amount: Double? = nil, programmed: Double? = nil, unabsorbed: Double? = nil, type: String? = nil, bolusType: String? = nil, dataSource: String? = nil, insulinRecommendationForCarbs: Double? = nil, insulinRecommendationForCorrection: Double? = nil, insulinProgrammed: Double? = nil, insulinDelivered: Double? = nil, insulinOnBoard: Double? = nil, bloodGlucoseInput: Double? = nil, bloodGlucoseInputSource: String? = nil, calculationType: CalculationType2? = nil, durationInMilliseconds: Int64? = nil, pumpId: Int64? = nil, pumpSerial: String? = nil, pumpType: String? = nil, endId: Int64? = nil, isValid: Bool? = nil, isReadOnly: Bool? = nil, isBasalInsulin: Bool? = nil, bolusCalculatorResult: String? = nil, originalDuration: Int? = nil, originalProfileName: String? = nil, originalPercentage: Int? = nil, originalTimeshift: Int? = nil, originalCustomizedName: String? = nil, originalEnd: Int64? = nil, insulinContext: TreatmentInsulinContext? = nil) {
+    public init(mills: Int64? = nil, utcOffset: Int? = nil, id: String? = nil, identifier: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, eventType: String? = nil, reason: String? = nil, glucose: Double? = nil, glucoseType: String? = nil, carbs: Double? = nil, insulin: Double? = nil, protein: Double? = nil, fat: Double? = nil, foodType: String? = nil, units: String? = nil, createdAt: String? = nil, duration: Double? = nil, percent: Double? = nil, absolute: Double? = nil, notes: String? = nil, enteredBy: String? = nil, targetTop: Double? = nil, targetBottom: Double? = nil, profile: String? = nil, split: String? = nil, date: Int64? = nil, carbTime: Int? = nil, boluscalc: [String: JSONValue]? = nil, timestamp: JSONValue? = nil, cuttedby: String? = nil, cutting: String? = nil, eventTime: String? = nil, preBolus: Double? = nil, rate: Double? = nil, mgdl: Double? = nil, mmol: Double? = nil, endmills: Int64? = nil, durationType: String? = nil, isAnnouncement: Bool? = nil, profileJson: String? = nil, endprofile: String? = nil, insulinNeedsScaleFactor: Double? = nil, absorptionTime: Int? = nil, enteredinsulin: Double? = nil, splitNow: Double? = nil, splitExt: Double? = nil, status: String? = nil, relative: Double? = nil, CR: Double? = nil, first: Bool? = nil, end: Bool? = nil, circadianPercentageProfile: Bool? = nil, percentage: Double? = nil, timeshift: Double? = nil, transmitterId: String? = nil, remoteCarbs: Double? = nil, remoteAbsorption: Double? = nil, remoteBolus: Double? = nil, reasonDisplay: String? = nil, otp: String? = nil, syncIdentifier: String? = nil, insulinType: String? = nil, automatic: Bool? = nil, temp: String? = nil, amount: Double? = nil, programmed: Double? = nil, unabsorbed: Double? = nil, type: String? = nil, bolusType: String? = nil, dataSource: String? = nil, insulinRecommendationForCarbs: Double? = nil, insulinRecommendationForCorrection: Double? = nil, insulinProgrammed: Double? = nil, insulinDelivered: Double? = nil, insulinOnBoard: Double? = nil, bloodGlucoseInput: Double? = nil, bloodGlucoseInputSource: String? = nil, calculationType: CalculationType2? = nil, durationInMilliseconds: Int64? = nil, pumpId: Int64? = nil, pumpSerial: String? = nil, pumpType: String? = nil, endId: Int64? = nil, isValid: Bool? = nil, isReadOnly: Bool? = nil, isBasalInsulin: Bool? = nil, bolusCalculatorResult: String? = nil, originalDuration: Int? = nil, originalProfileName: String? = nil, originalPercentage: Int? = nil, originalTimeshift: Int? = nil, originalCustomizedName: String? = nil, originalEnd: Int64? = nil, insulinContext: TreatmentInsulinContext? = nil) {
         self.mills = mills
         self.utcOffset = utcOffset
         self.id = id
@@ -157,7 +156,6 @@ public struct Treatment: Sendable, Codable, Hashable {
         self.status = status
         self.relative = relative
         self.CR = CR
-        self.NSCLIENT_ID = NSCLIENT_ID
         self.first = first
         self.end = end
         self.circadianPercentageProfile = circadianPercentageProfile
@@ -256,7 +254,6 @@ public struct Treatment: Sendable, Codable, Hashable {
         case status
         case relative
         case CR
-        case NSCLIENT_ID
         case first
         case end
         case circadianPercentageProfile = "CircadianPercentageProfile"
@@ -358,7 +355,6 @@ public struct Treatment: Sendable, Codable, Hashable {
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(relative, forKey: .relative)
         try container.encodeIfPresent(CR, forKey: .CR)
-        try container.encodeIfPresent(NSCLIENT_ID, forKey: .NSCLIENT_ID)
         try container.encodeIfPresent(first, forKey: .first)
         try container.encodeIfPresent(end, forKey: .end)
         try container.encodeIfPresent(circadianPercentageProfile, forKey: .circadianPercentageProfile)

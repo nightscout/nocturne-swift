@@ -16,10 +16,13 @@ public struct RetrospectiveDataPoint: Sendable, Codable, Hashable {
     public var timeLabel: String?
     public var glucose: Int?
     public var glucoseDirection: String?
+    /** Null while the IOB is unknown, and so are its parts. */
     public var iob: Double?
     public var bolusIob: Double?
     public var basalIob: Double?
+    /** Null while the COB is unknown. */
     public var cob: Double?
+    /** The temp basal rate in force, else the scheduled rate; null when there is neither. */
     public var basalRate: Double?
     public var isTemp: Bool?
 

@@ -17,6 +17,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
     public var primaryRange: LoopAnalysisResolvedRange?
     public var comparisonRange: LoopAnalysisResolvedRange?
     public var appliedFilters: LoopAnalysisMasks?
+    public var appliedExercise: AppliedExerciseAdjustments?
     public var ignoredFilters: [String]?
     public var withheldSeries: [LoopAnalysisSeries]?
     public var profileNames: [String]?
@@ -25,8 +26,9 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
     public var comparison: SettingsEvidenceRange?
     public var withheldReason: SettingsEvidenceWithheldReason?
     public var rules: SettingsEvidenceRules?
+    public var mealAnnouncementRules: MealAnnouncementRules?
 
-    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: SettingsEvidenceRange? = nil, comparison: SettingsEvidenceRange? = nil, withheldReason: SettingsEvidenceWithheldReason? = nil, rules: SettingsEvidenceRules? = nil) {
+    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, appliedExercise: AppliedExerciseAdjustments? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: SettingsEvidenceRange? = nil, comparison: SettingsEvidenceRange? = nil, withheldReason: SettingsEvidenceWithheldReason? = nil, rules: SettingsEvidenceRules? = nil, mealAnnouncementRules: MealAnnouncementRules? = nil) {
         self.historyClamped = historyClamped
         self.rangeOutsideHistory = rangeOutsideHistory
         self.narrowerThanHistoryWindow = narrowerThanHistoryWindow
@@ -35,6 +37,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         self.primaryRange = primaryRange
         self.comparisonRange = comparisonRange
         self.appliedFilters = appliedFilters
+        self.appliedExercise = appliedExercise
         self.ignoredFilters = ignoredFilters
         self.withheldSeries = withheldSeries
         self.profileNames = profileNames
@@ -43,6 +46,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         self.comparison = comparison
         self.withheldReason = withheldReason
         self.rules = rules
+        self.mealAnnouncementRules = mealAnnouncementRules
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -54,6 +58,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         case primaryRange
         case comparisonRange
         case appliedFilters
+        case appliedExercise
         case ignoredFilters
         case withheldSeries
         case profileNames
@@ -62,6 +67,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         case comparison
         case withheldReason
         case rules
+        case mealAnnouncementRules
     }
 
     // Encodable protocol methods
@@ -76,6 +82,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         try container.encodeIfPresent(primaryRange, forKey: .primaryRange)
         try container.encodeIfPresent(comparisonRange, forKey: .comparisonRange)
         try container.encodeIfPresent(appliedFilters, forKey: .appliedFilters)
+        try container.encodeIfPresent(appliedExercise, forKey: .appliedExercise)
         try container.encodeIfPresent(ignoredFilters, forKey: .ignoredFilters)
         try container.encodeIfPresent(withheldSeries, forKey: .withheldSeries)
         try container.encodeIfPresent(profileNames, forKey: .profileNames)
@@ -84,6 +91,7 @@ public struct SettingsEvidenceReport: Sendable, Codable, Hashable {
         try container.encodeIfPresent(comparison, forKey: .comparison)
         try container.encodeIfPresent(withheldReason, forKey: .withheldReason)
         try container.encodeIfPresent(rules, forKey: .rules)
+        try container.encodeIfPresent(mealAnnouncementRules, forKey: .mealAnnouncementRules)
     }
 }
 

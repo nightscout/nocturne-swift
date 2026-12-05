@@ -7,7 +7,6 @@
 
 import Foundation
 
-/** A range of time a figure was read over. */
 public struct GoalPeriod: Sendable, Codable, Hashable {
 
     public var from: Date

@@ -45,5 +45,7 @@ public enum LoopAnalysisSeries: String, Sendable, Codable, CaseIterable, CaseIte
     case eventCob = "EventCob"
     case eventList = "EventList"
     case settingsEvidence = "SettingsEvidence"
+    case recurringEvents = "RecurringEvents"
+    case recurringEventSiteDays = "RecurringEventSiteDays"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

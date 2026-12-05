@@ -15,15 +15,17 @@ public struct BasalAnalysisResponse: Sendable, Codable, Hashable {
     public var windowDays: Int?
     public var startDate: String?
     public var endDate: String?
+    public var isBasalEstimated: Bool?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(stats: BasalStats? = nil, tempBasalInfo: TempBasalInfo? = nil, hourlyPercentiles: [HourlyBasalPercentileData]? = nil, windowDays: Int? = nil, startDate: String? = nil, endDate: String? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(stats: BasalStats? = nil, tempBasalInfo: TempBasalInfo? = nil, hourlyPercentiles: [HourlyBasalPercentileData]? = nil, windowDays: Int? = nil, startDate: String? = nil, endDate: String? = nil, isBasalEstimated: Bool? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.stats = stats
         self.tempBasalInfo = tempBasalInfo
         self.hourlyPercentiles = hourlyPercentiles
         self.windowDays = windowDays
         self.startDate = startDate
         self.endDate = endDate
+        self.isBasalEstimated = isBasalEstimated
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
     }
 
@@ -34,6 +36,7 @@ public struct BasalAnalysisResponse: Sendable, Codable, Hashable {
         case windowDays
         case startDate
         case endDate
+        case isBasalEstimated
         case timeZoneUnavailableReason
     }
 
@@ -47,6 +50,7 @@ public struct BasalAnalysisResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(windowDays, forKey: .windowDays)
         try container.encodeIfPresent(startDate, forKey: .startDate)
         try container.encodeIfPresent(endDate, forKey: .endDate)
+        try container.encodeIfPresent(isBasalEstimated, forKey: .isBasalEstimated)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
     }
 }

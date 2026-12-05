@@ -78,17 +78,17 @@ open class OAuthAPI {
     /**
      Authorize
      
-     - parameter clientId: (query) The registered OAuth client identifier. (optional)
-     - parameter redirectUri: (query) The URI to redirect to after authorization. (optional)
-     - parameter responseType: (query) Must be code. (optional)
-     - parameter scope: (query) Space-separated list of requested scopes. (optional)
+     - parameter clientId: (query) The registered OAuth client identifier. 
+     - parameter redirectUri: (query) The URI to redirect to after authorization. 
+     - parameter responseType: (query) Must be code. 
+     - parameter scope: (query) Space-separated list of requested scopes. 
      - parameter state: (query) Optional state value passed back to the redirect URI. (optional)
      - parameter codeChallenge: (query) PKCE code challenge (required). (optional)
      - parameter codeChallengeMethod: (query) Must be S256. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    open class func oAuthAuthorize(clientId: String? = nil, redirectUri: String? = nil, responseType: String? = nil, scope: String? = nil, state: String? = nil, codeChallenge: String? = nil, codeChallengeMethod: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func oAuthAuthorize(clientId: String, redirectUri: String, responseType: String, scope: String, state: String? = nil, codeChallenge: String? = nil, codeChallengeMethod: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
         return try await oAuthAuthorizeWithRequestBuilder(clientId: clientId, redirectUri: redirectUri, responseType: responseType, scope: scope, state: state, codeChallenge: codeChallenge, codeChallengeMethod: codeChallengeMethod, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -96,27 +96,27 @@ open class OAuthAPI {
      Authorize
      - GET /api/oauth/authorize
      - Authorization endpoint (Authorization Code + PKCE flow). Redirects to login if not authenticated, then shows consent screen.
-     - parameter clientId: (query) The registered OAuth client identifier. (optional)
-     - parameter redirectUri: (query) The URI to redirect to after authorization. (optional)
-     - parameter responseType: (query) Must be code. (optional)
-     - parameter scope: (query) Space-separated list of requested scopes. (optional)
+     - parameter clientId: (query) The registered OAuth client identifier. 
+     - parameter redirectUri: (query) The URI to redirect to after authorization. 
+     - parameter responseType: (query) Must be code. 
+     - parameter scope: (query) Space-separated list of requested scopes. 
      - parameter state: (query) Optional state value passed back to the redirect URI. (optional)
      - parameter codeChallenge: (query) PKCE code challenge (required). (optional)
      - parameter codeChallengeMethod: (query) Must be S256. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func oAuthAuthorizeWithRequestBuilder(clientId: String? = nil, redirectUri: String? = nil, responseType: String? = nil, scope: String? = nil, state: String? = nil, codeChallenge: String? = nil, codeChallengeMethod: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func oAuthAuthorizeWithRequestBuilder(clientId: String, redirectUri: String, responseType: String, scope: String, state: String? = nil, codeChallenge: String? = nil, codeChallengeMethod: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
         let localVariablePath = "/api/oauth/authorize"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         let _qp1: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
-            "client_id": (wrappedValue: clientId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "redirect_uri": (wrappedValue: redirectUri?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "response_type": (wrappedValue: responseType?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "scope": (wrappedValue: scope?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "client_id": (wrappedValue: clientId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "redirect_uri": (wrappedValue: redirectUri.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "response_type": (wrappedValue: responseType.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "scope": (wrappedValue: scope.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "state": (wrappedValue: state?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "code_challenge": (wrappedValue: codeChallenge?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "code_challenge_method": (wrappedValue: codeChallengeMethod?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -279,12 +279,12 @@ open class OAuthAPI {
     /**
      Get client info
      
-     - parameter clientId: (query) The client identifier to look up. (optional)
+     - parameter clientId: (query) The client identifier to look up. 
      - parameter scope: (query) The space-delimited scopes the client is requesting. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: OAuthClientInfoResponse
      */
-    open class func oAuthGetClientInfo(clientId: String? = nil, scope: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> OAuthClientInfoResponse {
+    open class func oAuthGetClientInfo(clientId: String, scope: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> OAuthClientInfoResponse {
         return try await oAuthGetClientInfoWithRequestBuilder(clientId: clientId, scope: scope, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -292,19 +292,19 @@ open class OAuthAPI {
      Get client info
      - GET /api/oauth/client-info
      - Get client info for the consent page.
-     - parameter clientId: (query) The client identifier to look up. (optional)
+     - parameter clientId: (query) The client identifier to look up. 
      - parameter scope: (query) The space-delimited scopes the client is requesting. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<OAuthClientInfoResponse> 
      */
-    open class func oAuthGetClientInfoWithRequestBuilder(clientId: String? = nil, scope: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<OAuthClientInfoResponse> {
+    open class func oAuthGetClientInfoWithRequestBuilder(clientId: String, scope: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<OAuthClientInfoResponse> {
         let localVariablePath = "/api/oauth/client-info"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "client_id": (wrappedValue: clientId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "client_id": (wrappedValue: clientId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "scope": (wrappedValue: scope?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
@@ -322,11 +322,11 @@ open class OAuthAPI {
     /**
      Get device info
      
-     - parameter userCode: (query) The user-facing code displayed on the headless device. (optional)
+     - parameter userCode: (query) The user-facing code displayed on the headless device. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: DeviceCodeInfo
      */
-    open class func oAuthGetDeviceInfo(userCode: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DeviceCodeInfo {
+    open class func oAuthGetDeviceInfo(userCode: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DeviceCodeInfo {
         return try await oAuthGetDeviceInfoWithRequestBuilder(userCode: userCode, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -340,18 +340,18 @@ open class OAuthAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter userCode: (query) The user-facing code displayed on the headless device. (optional)
+     - parameter userCode: (query) The user-facing code displayed on the headless device. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DeviceCodeInfo> 
      */
-    open class func oAuthGetDeviceInfoWithRequestBuilder(userCode: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DeviceCodeInfo> {
+    open class func oAuthGetDeviceInfoWithRequestBuilder(userCode: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DeviceCodeInfo> {
         let localVariablePath = "/api/oauth/device-info"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "user_code": (wrappedValue: userCode?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "user_code": (wrappedValue: userCode.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

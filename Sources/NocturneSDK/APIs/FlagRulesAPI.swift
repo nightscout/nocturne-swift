@@ -330,14 +330,14 @@ open class FlagRulesAPI {
      
      - parameter comparison: (query) Below or above. 
      - parameter value: (query) In the fact&#39;s unit: a glucose value in mg/dL. 
-     - parameter dataset: (query) The dataset of the fact, as the facts list names it. (optional)
-     - parameter field: (query) The fact. (optional)
+     - parameter dataset: (query) The dataset of the fact, as the facts list names it. 
+     - parameter field: (query) The fact. 
      - parameter days: (query) The last N days a period fact covers; leave out for a fact as it is now. (optional)
      - parameter teamId: (query) The team whose rule it would be; leave out for the caller&#39;s own. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: FlagRulePreview
      */
-    open class func flagRulesPreviewFlagRule(comparison: FlagRuleComparison, value: Double, dataset: String? = nil, field: String? = nil, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> FlagRulePreview {
+    open class func flagRulesPreviewFlagRule(comparison: FlagRuleComparison, value: Double, dataset: String, field: String, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> FlagRulePreview {
         return try await flagRulesPreviewFlagRuleWithRequestBuilder(comparison: comparison, value: value, dataset: dataset, field: field, days: days, teamId: teamId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -353,14 +353,14 @@ open class FlagRulesAPI {
        - name: oauth2
      - parameter comparison: (query) Below or above. 
      - parameter value: (query) In the fact&#39;s unit: a glucose value in mg/dL. 
-     - parameter dataset: (query) The dataset of the fact, as the facts list names it. (optional)
-     - parameter field: (query) The fact. (optional)
+     - parameter dataset: (query) The dataset of the fact, as the facts list names it. 
+     - parameter field: (query) The fact. 
      - parameter days: (query) The last N days a period fact covers; leave out for a fact as it is now. (optional)
      - parameter teamId: (query) The team whose rule it would be; leave out for the caller&#39;s own. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<FlagRulePreview> 
      */
-    open class func flagRulesPreviewFlagRuleWithRequestBuilder(comparison: FlagRuleComparison, value: Double, dataset: String? = nil, field: String? = nil, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<FlagRulePreview> {
+    open class func flagRulesPreviewFlagRuleWithRequestBuilder(comparison: FlagRuleComparison, value: Double, dataset: String, field: String, days: Int? = nil, teamId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<FlagRulePreview> {
         let localVariablePath = "/api/v4/me/flag-rules/preview"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -369,8 +369,8 @@ open class FlagRulesAPI {
         let _qp1: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "comparison": (wrappedValue: comparison.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "value": (wrappedValue: value.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "dataset": (wrappedValue: dataset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "field": (wrappedValue: field?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dataset": (wrappedValue: dataset.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "field": (wrappedValue: field.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "days": (wrappedValue: days?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "teamId": (wrappedValue: teamId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]

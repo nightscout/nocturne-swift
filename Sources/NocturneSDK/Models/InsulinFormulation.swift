@@ -11,15 +11,17 @@ public struct InsulinFormulation: Sendable, Codable, Hashable {
 
     public var id: String?
     public var name: String?
+    public var aliases: [String]?
     public var category: InsulinCategory?
     public var defaultDia: Double?
     public var defaultPeak: Int?
     public var curve: String?
     public var concentration: Int?
 
-    public init(id: String? = nil, name: String? = nil, category: InsulinCategory? = nil, defaultDia: Double? = nil, defaultPeak: Int? = nil, curve: String? = nil, concentration: Int? = nil) {
+    public init(id: String? = nil, name: String? = nil, aliases: [String]? = nil, category: InsulinCategory? = nil, defaultDia: Double? = nil, defaultPeak: Int? = nil, curve: String? = nil, concentration: Int? = nil) {
         self.id = id
         self.name = name
+        self.aliases = aliases
         self.category = category
         self.defaultDia = defaultDia
         self.defaultPeak = defaultPeak
@@ -30,6 +32,7 @@ public struct InsulinFormulation: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case name
+        case aliases
         case category
         case defaultDia
         case defaultPeak
@@ -43,6 +46,7 @@ public struct InsulinFormulation: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(name, forKey: .name)
+        try container.encodeIfPresent(aliases, forKey: .aliases)
         try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(defaultDia, forKey: .defaultDia)
         try container.encodeIfPresent(defaultPeak, forKey: .defaultPeak)

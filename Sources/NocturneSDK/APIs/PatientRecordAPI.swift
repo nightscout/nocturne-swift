@@ -66,7 +66,7 @@ open class PatientRecordAPI {
     /**
      Create insulin
      - POST /api/v4/patient-record/insulins
-     - Create a new patient insulin
+     - Create a new patient insulin. It is primary when sent as primary, or when it is current, has an action time and no current primary insulin shares its role.
      - Bearer Token:
        - type: http
        - name: bearer

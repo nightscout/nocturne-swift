@@ -24,8 +24,9 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
     public var trackers: [V4TrackerStatus]?
     public var attention: [TenantOverviewAttention]?
     public var firstGroupId: String?
+    public var goals: TenantOverviewGoals?
 
-    public init(tenantId: String? = nil, slug: String? = nil, displayName: String? = nil, lastReadingAt: Date? = nil, latest: TenantOverviewReading? = nil, status: GlucoseStatus? = nil, thresholds: TenantOverviewThresholds? = nil, activeAlertCount: Int? = nil, highestActiveSeverity: AlertRuleSeverity? = nil, recentReadings: [TenantOverviewPoint]? = nil, therapy: TenantOverviewTherapy? = nil, devices: TenantOverviewDevices? = nil, trackers: [V4TrackerStatus]? = nil, attention: [TenantOverviewAttention]? = nil, firstGroupId: String? = nil) {
+    public init(tenantId: String? = nil, slug: String? = nil, displayName: String? = nil, lastReadingAt: Date? = nil, latest: TenantOverviewReading? = nil, status: GlucoseStatus? = nil, thresholds: TenantOverviewThresholds? = nil, activeAlertCount: Int? = nil, highestActiveSeverity: AlertRuleSeverity? = nil, recentReadings: [TenantOverviewPoint]? = nil, therapy: TenantOverviewTherapy? = nil, devices: TenantOverviewDevices? = nil, trackers: [V4TrackerStatus]? = nil, attention: [TenantOverviewAttention]? = nil, firstGroupId: String? = nil, goals: TenantOverviewGoals? = nil) {
         self.tenantId = tenantId
         self.slug = slug
         self.displayName = displayName
@@ -41,6 +42,7 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         self.trackers = trackers
         self.attention = attention
         self.firstGroupId = firstGroupId
+        self.goals = goals
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -59,6 +61,7 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         case trackers
         case attention
         case firstGroupId
+        case goals
     }
 
     // Encodable protocol methods
@@ -80,6 +83,7 @@ public struct TenantOverviewItem: Sendable, Codable, Hashable {
         try container.encodeIfPresent(trackers, forKey: .trackers)
         try container.encodeIfPresent(attention, forKey: .attention)
         try container.encodeIfPresent(firstGroupId, forKey: .firstGroupId)
+        try container.encodeIfPresent(goals, forKey: .goals)
     }
 }
 

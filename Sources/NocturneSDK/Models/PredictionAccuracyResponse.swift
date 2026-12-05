@@ -17,6 +17,7 @@ public struct PredictionAccuracyResponse: Sendable, Codable, Hashable {
     public var primaryRange: LoopAnalysisResolvedRange?
     public var comparisonRange: LoopAnalysisResolvedRange?
     public var appliedFilters: LoopAnalysisMasks?
+    public var appliedExercise: AppliedExerciseAdjustments?
     public var ignoredFilters: [String]?
     public var withheldSeries: [LoopAnalysisSeries]?
     public var profileNames: [String]?
@@ -25,7 +26,7 @@ public struct PredictionAccuracyResponse: Sendable, Codable, Hashable {
     public var comparison: PredictionAccuracyRange?
     public var contextLookbackMs: Int64?
 
-    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: PredictionAccuracyRange? = nil, comparison: PredictionAccuracyRange? = nil, contextLookbackMs: Int64? = nil) {
+    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, appliedExercise: AppliedExerciseAdjustments? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, primary: PredictionAccuracyRange? = nil, comparison: PredictionAccuracyRange? = nil, contextLookbackMs: Int64? = nil) {
         self.historyClamped = historyClamped
         self.rangeOutsideHistory = rangeOutsideHistory
         self.narrowerThanHistoryWindow = narrowerThanHistoryWindow
@@ -34,6 +35,7 @@ public struct PredictionAccuracyResponse: Sendable, Codable, Hashable {
         self.primaryRange = primaryRange
         self.comparisonRange = comparisonRange
         self.appliedFilters = appliedFilters
+        self.appliedExercise = appliedExercise
         self.ignoredFilters = ignoredFilters
         self.withheldSeries = withheldSeries
         self.profileNames = profileNames
@@ -52,6 +54,7 @@ public struct PredictionAccuracyResponse: Sendable, Codable, Hashable {
         case primaryRange
         case comparisonRange
         case appliedFilters
+        case appliedExercise
         case ignoredFilters
         case withheldSeries
         case profileNames
@@ -73,6 +76,7 @@ public struct PredictionAccuracyResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(primaryRange, forKey: .primaryRange)
         try container.encodeIfPresent(comparisonRange, forKey: .comparisonRange)
         try container.encodeIfPresent(appliedFilters, forKey: .appliedFilters)
+        try container.encodeIfPresent(appliedExercise, forKey: .appliedExercise)
         try container.encodeIfPresent(ignoredFilters, forKey: .ignoredFilters)
         try container.encodeIfPresent(withheldSeries, forKey: .withheldSeries)
         try container.encodeIfPresent(profileNames, forKey: .profileNames)

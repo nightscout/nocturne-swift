@@ -102,12 +102,12 @@ open class ChatIdentityDirectoryAPI {
     /**
      Resolve
      
-     - parameter platform: (query) Chat platform identifier (e.g., \&quot;discord\&quot;, \&quot;telegram\&quot;). (optional)
-     - parameter platformUserId: (query) Unique user identifier on the specified platform. (optional)
+     - parameter platform: (query) Chat platform identifier (e.g., \&quot;discord\&quot;, \&quot;telegram\&quot;). 
+     - parameter platformUserId: (query) Unique user identifier on the specified platform. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: DirectoryCandidatesResponse
      */
-    open class func chatIdentityDirectoryResolve(platform: String? = nil, platformUserId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DirectoryCandidatesResponse {
+    open class func chatIdentityDirectoryResolve(platform: String, platformUserId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> DirectoryCandidatesResponse {
         return try await chatIdentityDirectoryResolveWithRequestBuilder(platform: platform, platformUserId: platformUserId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -121,20 +121,20 @@ open class ChatIdentityDirectoryAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter platform: (query) Chat platform identifier (e.g., \&quot;discord\&quot;, \&quot;telegram\&quot;). (optional)
-     - parameter platformUserId: (query) Unique user identifier on the specified platform. (optional)
+     - parameter platform: (query) Chat platform identifier (e.g., \&quot;discord\&quot;, \&quot;telegram\&quot;). 
+     - parameter platformUserId: (query) Unique user identifier on the specified platform. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<DirectoryCandidatesResponse> 
      */
-    open class func chatIdentityDirectoryResolveWithRequestBuilder(platform: String? = nil, platformUserId: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DirectoryCandidatesResponse> {
+    open class func chatIdentityDirectoryResolveWithRequestBuilder(platform: String, platformUserId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<DirectoryCandidatesResponse> {
         let localVariablePath = "/api/v4/chat-identity/directory/resolve"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "platform": (wrappedValue: platform?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "platformUserId": (wrappedValue: platformUserId?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "platform": (wrappedValue: platform.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "platformUserId": (wrappedValue: platformUserId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

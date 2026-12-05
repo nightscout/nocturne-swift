@@ -31,7 +31,7 @@ public struct CustomReportDataset: Sendable, Codable, Hashable {
     public var fields: [CustomReportField]
     /** The horizontal axes its layers may lie along. */
     public var xKinds: [String]
-    /** The kinds of panel other than a chart that may show it, each with the fields it may show. */
+    /** The kinds of panel other than a chart that may show it, each with the fields a panel of it shows when it names none. */
     public var panelKinds: [CustomReportDatasetPanelKind]
     /** The marks a chart layer of it may be drawn as, the default first, with their bindings. */
     public var marks: [CustomReportDatasetMark]

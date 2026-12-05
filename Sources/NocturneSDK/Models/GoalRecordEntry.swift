@@ -7,13 +7,10 @@
 
 import Foundation
 
-/** One entry of a goal&#39;s record. */
 public struct GoalRecordEntry: Sendable, Codable, Hashable {
 
     public var kind: GoalEventKind
-    /** Who made the change; null for the system (a reached entry), and when their account was deleted. A member removed from the site stays named. */
     public var subjectId: String?
-    /** Their name when the change was read. */
     public var name: String?
     public var at: Date
 

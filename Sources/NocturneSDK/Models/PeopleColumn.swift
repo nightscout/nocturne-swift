@@ -22,6 +22,7 @@ public enum PeopleColumn: String, Sendable, Codable, CaseIterable, CaseIterableD
     case timeBelow = "TimeBelow"
     case timeAbove = "TimeAbove"
     case timeInRangeChange = "TimeInRangeChange"
+    case goals = "Goals"
     case hourlyProfile = "HourlyProfile"
     case gmi = "Gmi"
     case cv = "Cv"

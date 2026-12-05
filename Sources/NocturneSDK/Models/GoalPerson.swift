@@ -7,7 +7,6 @@
 
 import Foundation
 
-/** A member a goal names, by their name when it was read. */
 public struct GoalPerson: Sendable, Codable, Hashable {
 
     public static let subjectIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)

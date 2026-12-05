@@ -14,14 +14,16 @@ public struct PunchCardResponse: Sendable, Codable, Hashable {
     public var globalMaxCarbs: Double?
     public var globalMaxInsulin: Double?
     public var globalMaxCarbInsulinDiff: Double?
+    public var isBasalEstimated: Bool?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(months: [PunchCardMonth]? = nil, dateRange: PunchCardDateRange? = nil, globalMaxCarbs: Double? = nil, globalMaxInsulin: Double? = nil, globalMaxCarbInsulinDiff: Double? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(months: [PunchCardMonth]? = nil, dateRange: PunchCardDateRange? = nil, globalMaxCarbs: Double? = nil, globalMaxInsulin: Double? = nil, globalMaxCarbInsulinDiff: Double? = nil, isBasalEstimated: Bool? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.months = months
         self.dateRange = dateRange
         self.globalMaxCarbs = globalMaxCarbs
         self.globalMaxInsulin = globalMaxInsulin
         self.globalMaxCarbInsulinDiff = globalMaxCarbInsulinDiff
+        self.isBasalEstimated = isBasalEstimated
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
     }
 
@@ -31,6 +33,7 @@ public struct PunchCardResponse: Sendable, Codable, Hashable {
         case globalMaxCarbs
         case globalMaxInsulin
         case globalMaxCarbInsulinDiff
+        case isBasalEstimated
         case timeZoneUnavailableReason
     }
 
@@ -43,6 +46,7 @@ public struct PunchCardResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(globalMaxCarbs, forKey: .globalMaxCarbs)
         try container.encodeIfPresent(globalMaxInsulin, forKey: .globalMaxInsulin)
         try container.encodeIfPresent(globalMaxCarbInsulinDiff, forKey: .globalMaxCarbInsulinDiff)
+        try container.encodeIfPresent(isBasalEstimated, forKey: .isBasalEstimated)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
     }
 }

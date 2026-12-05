@@ -7,7 +7,6 @@
 
 import Foundation
 
-/** One step of a goal&#39;s chain. */
 public struct GoalStep: Sendable, Codable, Hashable {
 
     public static let goalIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -17,7 +16,6 @@ public struct GoalStep: Sendable, Codable, Hashable {
     public var state: GoalState
     public var agreedAt: Date?
     public var endedAt: Date?
-    /** When the step was first reached; null when it never was, or the reader cannot check its fact. */
     public var reachedAt: Date?
 
     public init(goalId: String, comparison: GoalComparison, value: Double, state: GoalState, agreedAt: Date? = nil, endedAt: Date? = nil, reachedAt: Date? = nil) {

@@ -13,15 +13,18 @@ public struct RetrospectiveDataResponse: Sendable, Codable, Hashable {
     public var time: Int64?
     public var timeFormatted: String?
     public var glucose: GlucoseData?
+    /** As NoInsulinActionTime: why Total is null. */
+    public var noInsulinActionTime: Bool?
     public var iob: IobData?
     public var cob: CobData?
     public var basal: BasalData?
     public var recentTreatments: [TreatmentSummaryData]?
 
-    public init(time: Int64? = nil, timeFormatted: String? = nil, glucose: GlucoseData? = nil, iob: IobData? = nil, cob: CobData? = nil, basal: BasalData? = nil, recentTreatments: [TreatmentSummaryData]? = nil) {
+    public init(time: Int64? = nil, timeFormatted: String? = nil, glucose: GlucoseData? = nil, noInsulinActionTime: Bool? = nil, iob: IobData? = nil, cob: CobData? = nil, basal: BasalData? = nil, recentTreatments: [TreatmentSummaryData]? = nil) {
         self.time = time
         self.timeFormatted = timeFormatted
         self.glucose = glucose
+        self.noInsulinActionTime = noInsulinActionTime
         self.iob = iob
         self.cob = cob
         self.basal = basal
@@ -32,6 +35,7 @@ public struct RetrospectiveDataResponse: Sendable, Codable, Hashable {
         case time
         case timeFormatted
         case glucose
+        case noInsulinActionTime
         case iob
         case cob
         case basal
@@ -45,6 +49,7 @@ public struct RetrospectiveDataResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(time, forKey: .time)
         try container.encodeIfPresent(timeFormatted, forKey: .timeFormatted)
         try container.encodeIfPresent(glucose, forKey: .glucose)
+        try container.encodeIfPresent(noInsulinActionTime, forKey: .noInsulinActionTime)
         try container.encodeIfPresent(iob, forKey: .iob)
         try container.encodeIfPresent(cob, forKey: .cob)
         try container.encodeIfPresent(basal, forKey: .basal)

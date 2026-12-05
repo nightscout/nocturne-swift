@@ -185,11 +185,12 @@ open class MyTenantsAPI {
      
      - parameter tenantId: (query) The person&#39;s tenant. 
      - parameter rules: (query) The flag rules judged beside the fixed reasons; the fixed reasons only when not given. (optional)
+     - parameter goals: (query) Whether the person carries their goals in force (Goals). (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TenantPersonDetail
      */
-    open class func myTenantsGetPerson(tenantId: String, rules: OverviewRuleSet? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantPersonDetail {
-        return try await myTenantsGetPersonWithRequestBuilder(tenantId: tenantId, rules: rules, apiConfiguration: apiConfiguration).execute().body
+    open class func myTenantsGetPerson(tenantId: String, rules: OverviewRuleSet? = nil, goals: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TenantPersonDetail {
+        return try await myTenantsGetPersonWithRequestBuilder(tenantId: tenantId, rules: rules, goals: goals, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -203,10 +204,11 @@ open class MyTenantsAPI {
        - name: oauth2
      - parameter tenantId: (query) The person&#39;s tenant. 
      - parameter rules: (query) The flag rules judged beside the fixed reasons; the fixed reasons only when not given. (optional)
+     - parameter goals: (query) Whether the person carries their goals in force (Goals). (optional, default to false)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TenantPersonDetail> 
      */
-    open class func myTenantsGetPersonWithRequestBuilder(tenantId: String, rules: OverviewRuleSet? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantPersonDetail> {
+    open class func myTenantsGetPersonWithRequestBuilder(tenantId: String, rules: OverviewRuleSet? = nil, goals: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TenantPersonDetail> {
         let localVariablePath = "/api/v4/me/tenants/overview/person"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -215,6 +217,7 @@ open class MyTenantsAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "tenantId": (wrappedValue: tenantId.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "rules": (wrappedValue: rules?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "goals": (wrappedValue: goals?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
@@ -322,29 +325,29 @@ open class MyTenantsAPI {
     /**
      Validate slug
      
-     - parameter slug: (query)  (optional)
+     - parameter slug: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SlugValidationResult
      */
-    open class func myTenantsValidateSlug(slug: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
+    open class func myTenantsValidateSlug(slug: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
         return try await myTenantsValidateSlugWithRequestBuilder(slug: slug, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Validate slug
      - GET /api/v4/me/tenants/validate-slug
-     - parameter slug: (query)  (optional)
+     - parameter slug: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SlugValidationResult> 
      */
-    open class func myTenantsValidateSlugWithRequestBuilder(slug: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
+    open class func myTenantsValidateSlugWithRequestBuilder(slug: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
         let localVariablePath = "/api/v4/me/tenants/validate-slug"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "slug": (wrappedValue: slug?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "slug": (wrappedValue: slug.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

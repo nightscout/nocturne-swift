@@ -862,7 +862,7 @@ open class StatisticsAPI {
     /**
      Get daily basal bolus ratios
      - GET /api/v4/Statistics/daily-basal-bolus-ratios
-     - Calculate daily basal/bolus ratio statistics for a date range, with each day's carbs
+     - Calculate daily basal/bolus ratio statistics for a date range, with each day's carbs. The profile's schedule stands in for the time no temp basal or suspension covers (ScheduledBasalFillUnlessInjectedAsync).
      - Bearer Token:
        - type: http
        - name: bearer
@@ -911,7 +911,7 @@ open class StatisticsAPI {
     /**
      Get hourly insulin delivery
      - GET /api/v4/Statistics/hourly-insulin-delivery
-     - Calculates the average insulin delivered per hour of day, split by scheduled basal, temp adjustments, and boluses, as CalculateHourlyInsulinDelivery describes. Basal injections are read from BasalInjectionReadSpan, and the profile's schedule stands in only where neither temp basals nor injections reach the window. Basal insulin is duration-weighted across the user-local hours each TempBasal overlaps, and averages are taken over the days that have delivery data — a window that extends before the first record does not distort the pattern. Also serves the profile's scheduled rate per hour and the period totals of total and basal delivery.
+     - Calculates the average insulin delivered per hour of day, split by scheduled basal, temp adjustments, and boluses, as CalculateHourlyInsulinDelivery describes. Basal injections are read from BasalInjectionReadSpan, and the profile's schedule stands in for the time no temp basal or suspension covers, unless injections reach the window. On a closed loop it stands in only from the loop's first record (ScheduledBasalFillAsync). Basal insulin is duration-weighted across the user-local hours each TempBasal overlaps, and averages are taken over the days that have delivery data, so the days before a closed loop's first record do not dilute them. Also serves the profile's scheduled rate per hour and the period totals of total and basal delivery.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -1059,7 +1059,7 @@ open class StatisticsAPI {
     /**
      Get multi period statistics
      - GET /api/v4/Statistics/periods
-     - Gets comprehensive statistics for multiple time periods (1, 3, 7, 30, and 90 days). Reads sensor glucose, bolus, carb, and temp-basal data for the 90-day window once and slices each period from it, computes GlucoseAnalytics, TreatmentSummary, and InsulinDeliveryStatistics, and caches the result for 5 minutes. When a period has no temp basals, profile basal may stand in for scheduled basal. GMI reliability is assessed per period against a recommended-days minimum suited to the period's length. Each response is narrowed to the caller's read scopes.
+     - Gets comprehensive statistics for multiple time periods (1, 3, 7, 30, and 90 days). Reads sensor glucose, bolus, carb, and temp-basal data for the 90-day window once and slices each period from it, computes GlucoseAnalytics, TreatmentSummary, and InsulinDeliveryStatistics, and caches the result for 5 minutes. Profile basal stands in for the time a period's temp basals leave uncovered. GMI reliability is assessed per period against a recommended-days minimum suited to the period's length. Each response is narrowed to the caller's read scopes.
      - Bearer Token:
        - type: http
        - name: bearer

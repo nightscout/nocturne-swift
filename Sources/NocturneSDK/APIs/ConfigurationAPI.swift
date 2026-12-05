@@ -243,7 +243,7 @@ open class ConfigurationAPI {
     /**
      Save configuration
      - PUT /api/v4/connectors/config/{connectorName}
-     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. An address the configuration leaves out keeps its stored value (ConnectorAddresses), and the saved configuration is returned with each address in its shown form. Refused for Google Health, whose options are saved by the Google Health endpoint. A delegated credential, and a caller without tenant.settings, is refused the changes DelegatedConfigurationGuard lists.
+     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. A value the connector sends in a request header is saved without the whitespace around it, and refused when no header carries what remains (ConnectorHeaderValue). An address the configuration leaves out keeps its stored value (ConnectorAddresses), and the saved configuration is returned with each address in its shown form. Refused for Google Health, whose options are saved by the Google Health endpoint. A delegated credential, and a caller without tenant.settings, is refused the changes DelegatedConfigurationGuard lists.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -291,7 +291,7 @@ open class ConfigurationAPI {
     /**
      Save secrets
      - PUT /api/v4/connectors/config/{connectorName}/secrets
-     - Saves encrypted secrets for a connector. Secrets are encrypted using AES-256-GCM before storage.
+     - Saves encrypted secrets for a connector. Secrets are encrypted using AES-256-GCM before storage. A secret the connector sends in a request header is saved without the whitespace around it, and refused when no header carries what remains (ConnectorHeaderValue).
      - Bearer Token:
        - type: http
        - name: bearer

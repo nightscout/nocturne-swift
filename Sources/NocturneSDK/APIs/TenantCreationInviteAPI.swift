@@ -101,11 +101,11 @@ open class TenantCreationInviteAPI {
      Validate slug
      
      - parameter token: (path)  
-     - parameter slug: (query)  (optional)
+     - parameter slug: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SlugValidationResult
      */
-    open class func tenantCreationInviteValidateSlug(token: String, slug: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
+    open class func tenantCreationInviteValidateSlug(token: String, slug: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
         return try await tenantCreationInviteValidateSlugWithRequestBuilder(token: token, slug: slug, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -114,11 +114,11 @@ open class TenantCreationInviteAPI {
      - GET /api/v4/tenant-invites/{token}/validate-slug
      - Whether slug is free for a new tenant. Answers only for a usable link, so the check is not open to anyone without one.
      - parameter token: (path)  
-     - parameter slug: (query)  (optional)
+     - parameter slug: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SlugValidationResult> 
      */
-    open class func tenantCreationInviteValidateSlugWithRequestBuilder(token: String, slug: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
+    open class func tenantCreationInviteValidateSlugWithRequestBuilder(token: String, slug: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
         var localVariablePath = "/api/v4/tenant-invites/{token}/validate-slug"
         let tokenPreEscape = "\(APIHelper.mapValueToPathItem(token))"
         let tokenPostEscape = tokenPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -128,7 +128,7 @@ open class TenantCreationInviteAPI {
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "slug": (wrappedValue: slug?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "slug": (wrappedValue: slug.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

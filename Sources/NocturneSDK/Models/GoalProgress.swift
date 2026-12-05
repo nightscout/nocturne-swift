@@ -7,27 +7,19 @@
 
 import Foundation
 
-/** A goal&#39;s figure now and over the period before, and how it stands against the goal. */
 public struct GoalProgress: Sendable, Codable, Hashable {
 
     public var outcome: GoalOutcome
-    /** Whether the figure meets the goal; for too little data, whether the data there is meets it. */
     public var met: Bool
-    /** The figure over Period, in the fact's unit; null when there is none. */
     public var value: Double?
-    /** The figure less the goal's value, in the fact's unit; null when there is no figure. */
     public var distance: Double?
-    /** The figure over PreviousPeriod, the same number of days before. */
     public var previousValue: Double?
-    /** The figure less the previous one; null when either is missing, or when PreviousOutcome is neither met nor not met, since a previous period with too little data gives no figure to change from. */
     public var change: Double?
     public var period: GoalPeriod
     public var previousPeriod: GoalPeriod
-    /** For a fact with a coverage field, the percent of the period the data covers. */
     public var coverage: Double?
     public var ownRange: GoalOwnRange?
     public var previousOutcome: GoalOutcome
-    /** For a fact with a coverage field, the percent of the previous period the data covers. */
     public var previousCoverage: Double?
 
     public init(outcome: GoalOutcome, met: Bool, value: Double? = nil, distance: Double? = nil, previousValue: Double? = nil, change: Double? = nil, period: GoalPeriod, previousPeriod: GoalPeriod, coverage: Double? = nil, ownRange: GoalOwnRange? = nil, previousOutcome: GoalOutcome, previousCoverage: Double? = nil) {

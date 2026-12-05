@@ -12,17 +12,20 @@ public struct InsulinActionTime: Sendable, Codable, Hashable {
     public var source: InsulinActionTimeSource?
     public var hours: Double?
     public var primaryInsulinName: String?
+    public var insulinNotPrimary: Bool?
 
-    public init(source: InsulinActionTimeSource? = nil, hours: Double? = nil, primaryInsulinName: String? = nil) {
+    public init(source: InsulinActionTimeSource? = nil, hours: Double? = nil, primaryInsulinName: String? = nil, insulinNotPrimary: Bool? = nil) {
         self.source = source
         self.hours = hours
         self.primaryInsulinName = primaryInsulinName
+        self.insulinNotPrimary = insulinNotPrimary
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case source
         case hours
         case primaryInsulinName
+        case insulinNotPrimary
     }
 
     // Encodable protocol methods
@@ -32,6 +35,7 @@ public struct InsulinActionTime: Sendable, Codable, Hashable {
         try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(hours, forKey: .hours)
         try container.encodeIfPresent(primaryInsulinName, forKey: .primaryInsulinName)
+        try container.encodeIfPresent(insulinNotPrimary, forKey: .insulinNotPrimary)
     }
 }
 

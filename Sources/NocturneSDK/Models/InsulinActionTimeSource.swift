@@ -12,6 +12,6 @@ public enum InsulinActionTimeSource: String, Sendable, Codable, CaseIterable, Ca
     case externalProfile = "ExternalProfile"
     case primaryInsulin = "PrimaryInsulin"
     case profile = "Profile"
-    case _default = "Default"
+    case unset = "Unset"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

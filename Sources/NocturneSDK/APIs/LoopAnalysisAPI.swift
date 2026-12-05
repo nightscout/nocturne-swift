@@ -494,6 +494,86 @@ open class LoopAnalysisAPI {
     }
 
     /**
+     Get recurring events
+     
+     - parameter startDate: (query) First tenant-local calendar date of the range. 
+     - parameter endDate: (query) Last tenant-local calendar date of the range, inclusive. A range of more than 90 days keeps only its most recent 90 (Shortened). 
+     - parameter compare: (query) Which comparison range to compute, if any. (optional)
+     - parameter compareStartDate: (query) First local date of a custom comparison range. (optional)
+     - parameter compareEndDate: (query) Last local date of a custom comparison range, inclusive, under the same 90-day limit. (optional)
+     - parameter days: (query) Local weekdays to analyse; every day when empty. (optional)
+     - parameter excludeOverrides: (query) Mask override time; ignored without treatments.read. (optional)
+     - parameter excludeTemporaryTargets: (query) Mask temporary target time; ignored without treatments.read. (optional)
+     - parameter excludeExercise: (query) Mask exercise time; ignored without treatments.read. (optional)
+     - parameter excludeIllness: (query) Mask illness time; ignored without treatments.read. On by default. (optional)
+     - parameter excludeOpenLoop: (query) Mask time the pump was in manual mode or had no AID algorithm; ignored without devices.read. On by default. (optional)
+     - parameter profileName: (query) Analyse only time this profile was active; ignored without therapy.read. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RecurringEventsReport
+     */
+    open class func loopAnalysisGetRecurringEvents(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> RecurringEventsReport {
+        return try await loopAnalysisGetRecurringEventsWithRequestBuilder(startDate: startDate, endDate: endDate, compare: compare, compareStartDate: compareStartDate, compareEndDate: compareEndDate, days: days, excludeOverrides: excludeOverrides, excludeTemporaryTargets: excludeTemporaryTargets, excludeExercise: excludeExercise, excludeIllness: excludeIllness, excludeOpenLoop: excludeOpenLoop, profileName: profileName, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get recurring events
+     - GET /api/v4/loop-analysis/recurring-events
+     - Recurring events, each found by one fixed rule and listed one by one: lows after a dose, overnight lows, early-morning rises, long highs, rises after a meal, late rises after a meal, rises with no logged carbs and drops during exercise. Each rule returns its count, its rate per week of analysed time, the circumstance its occurrences most often share, the occurrences by local hour and, for the primary range, every occurrence with the values its rule records. A rule is not checked, and says why, with no CGM reading in the analysed time, or for the meal rules when meals are not logged. These are counts of what happened, never instructions.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter startDate: (query) First tenant-local calendar date of the range. 
+     - parameter endDate: (query) Last tenant-local calendar date of the range, inclusive. A range of more than 90 days keeps only its most recent 90 (Shortened). 
+     - parameter compare: (query) Which comparison range to compute, if any. (optional)
+     - parameter compareStartDate: (query) First local date of a custom comparison range. (optional)
+     - parameter compareEndDate: (query) Last local date of a custom comparison range, inclusive, under the same 90-day limit. (optional)
+     - parameter days: (query) Local weekdays to analyse; every day when empty. (optional)
+     - parameter excludeOverrides: (query) Mask override time; ignored without treatments.read. (optional)
+     - parameter excludeTemporaryTargets: (query) Mask temporary target time; ignored without treatments.read. (optional)
+     - parameter excludeExercise: (query) Mask exercise time; ignored without treatments.read. (optional)
+     - parameter excludeIllness: (query) Mask illness time; ignored without treatments.read. On by default. (optional)
+     - parameter excludeOpenLoop: (query) Mask time the pump was in manual mode or had no AID algorithm; ignored without devices.read. On by default. (optional)
+     - parameter profileName: (query) Analyse only time this profile was active; ignored without therapy.read. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RecurringEventsReport> 
+     */
+    open class func loopAnalysisGetRecurringEventsWithRequestBuilder(startDate: Date, endDate: Date, compare: LoopAnalysisComparison? = nil, compareStartDate: Date? = nil, compareEndDate: Date? = nil, days: [DayOfWeek]? = nil, excludeOverrides: Bool? = nil, excludeTemporaryTargets: Bool? = nil, excludeExercise: Bool? = nil, excludeIllness: Bool? = nil, excludeOpenLoop: Bool? = nil, profileName: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<RecurringEventsReport> {
+        let localVariablePath = "/api/v4/loop-analysis/recurring-events"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let _qp6: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "startDate": (wrappedValue: startDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "endDate": (wrappedValue: endDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "compare": (wrappedValue: compare?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "compareStartDate": (wrappedValue: compareStartDate?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "compareEndDate": (wrappedValue: compareEndDate?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "days": (wrappedValue: days?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "excludeOverrides": (wrappedValue: excludeOverrides?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "excludeTemporaryTargets": (wrappedValue: excludeTemporaryTargets?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "excludeExercise": (wrappedValue: excludeExercise?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "excludeIllness": (wrappedValue: excludeIllness?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "excludeOpenLoop": (wrappedValue: excludeOpenLoop?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "profileName": (wrappedValue: profileName?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp6)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RecurringEventsReport>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get settings evidence
      
      - parameter startDate: (query) First tenant-local calendar date of the range. 
@@ -546,7 +626,7 @@ open class LoopAnalysisAPI {
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
-        let _qp6: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+        let _qp7: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
             "startDate": (wrappedValue: startDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "endDate": (wrappedValue: endDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "compare": (wrappedValue: compare?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
@@ -560,7 +640,7 @@ open class LoopAnalysisAPI {
             "excludeOpenLoop": (wrappedValue: excludeOpenLoop?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "profileName": (wrappedValue: profileName?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ]
-        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp6)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp7)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :

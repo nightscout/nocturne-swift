@@ -15,15 +15,17 @@ public struct HourlyInsulinDeliveryResponse: Sendable, Codable, Hashable {
     public var daysWithData: Int?
     public var startDate: String?
     public var endDate: String?
+    public var isBasalEstimated: Bool?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(hours: [HourlyInsulinDeliveryPoint]? = nil, totalDeliveryPeriods: InsulinDeliveryPeriodBreakdown? = nil, basalPeriods: InsulinDeliveryPeriodBreakdown? = nil, daysWithData: Int? = nil, startDate: String? = nil, endDate: String? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(hours: [HourlyInsulinDeliveryPoint]? = nil, totalDeliveryPeriods: InsulinDeliveryPeriodBreakdown? = nil, basalPeriods: InsulinDeliveryPeriodBreakdown? = nil, daysWithData: Int? = nil, startDate: String? = nil, endDate: String? = nil, isBasalEstimated: Bool? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.hours = hours
         self.totalDeliveryPeriods = totalDeliveryPeriods
         self.basalPeriods = basalPeriods
         self.daysWithData = daysWithData
         self.startDate = startDate
         self.endDate = endDate
+        self.isBasalEstimated = isBasalEstimated
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
     }
 
@@ -34,6 +36,7 @@ public struct HourlyInsulinDeliveryResponse: Sendable, Codable, Hashable {
         case daysWithData
         case startDate
         case endDate
+        case isBasalEstimated
         case timeZoneUnavailableReason
     }
 
@@ -47,6 +50,7 @@ public struct HourlyInsulinDeliveryResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(daysWithData, forKey: .daysWithData)
         try container.encodeIfPresent(startDate, forKey: .startDate)
         try container.encodeIfPresent(endDate, forKey: .endDate)
+        try container.encodeIfPresent(isBasalEstimated, forKey: .isBasalEstimated)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
     }
 }

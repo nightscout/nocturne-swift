@@ -27,8 +27,9 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
     public var reasons: [TenantMemberReasonDto]?
     public var directLiftsTeamLimit: Bool?
     public var outlastsCaller: Bool?
+    public var homeServer: String?
 
-    public init(id: String? = nil, subjectId: String? = nil, name: String? = nil, isSystemSubject: Bool? = nil, roles: [TenantMemberRoleDto]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, lastUsedAt: Date? = nil, sysCreatedAt: Date? = nil, isPlatformAdmin: Bool? = nil, accessEndsAt: Date? = nil, hasEnded: Bool? = nil, hasConfirmedRecoveryEmail: Bool? = nil, hasDirect: Bool? = nil, reasons: [TenantMemberReasonDto]? = nil, directLiftsTeamLimit: Bool? = nil, outlastsCaller: Bool? = nil) {
+    public init(id: String? = nil, subjectId: String? = nil, name: String? = nil, isSystemSubject: Bool? = nil, roles: [TenantMemberRoleDto]? = nil, directPermissions: [String]? = nil, label: String? = nil, limitTo24Hours: Bool? = nil, lastUsedAt: Date? = nil, sysCreatedAt: Date? = nil, isPlatformAdmin: Bool? = nil, accessEndsAt: Date? = nil, hasEnded: Bool? = nil, hasConfirmedRecoveryEmail: Bool? = nil, hasDirect: Bool? = nil, reasons: [TenantMemberReasonDto]? = nil, directLiftsTeamLimit: Bool? = nil, outlastsCaller: Bool? = nil, homeServer: String? = nil) {
         self.id = id
         self.subjectId = subjectId
         self.name = name
@@ -47,6 +48,7 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         self.reasons = reasons
         self.directLiftsTeamLimit = directLiftsTeamLimit
         self.outlastsCaller = outlastsCaller
+        self.homeServer = homeServer
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -68,6 +70,7 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         case reasons
         case directLiftsTeamLimit
         case outlastsCaller
+        case homeServer
     }
 
     // Encodable protocol methods
@@ -92,6 +95,7 @@ public struct TenantMemberDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(reasons, forKey: .reasons)
         try container.encodeIfPresent(directLiftsTeamLimit, forKey: .directLiftsTeamLimit)
         try container.encodeIfPresent(outlastsCaller, forKey: .outlastsCaller)
+        try container.encodeIfPresent(homeServer, forKey: .homeServer)
     }
 }
 

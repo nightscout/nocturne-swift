@@ -209,11 +209,11 @@ open class SetupAPI {
     /**
      Validate username
      
-     - parameter username: (query)  (optional)
+     - parameter username: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: SlugValidationResult
      */
-    open class func setupValidateUsername(username: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
+    open class func setupValidateUsername(username: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> SlugValidationResult {
         return try await setupValidateUsernameWithRequestBuilder(username: username, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -221,18 +221,18 @@ open class SetupAPI {
      Validate username
      - GET /api/v4/setup/validate-username
      - Check whether a username is available for the owner account.
-     - parameter username: (query)  (optional)
+     - parameter username: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<SlugValidationResult> 
      */
-    open class func setupValidateUsernameWithRequestBuilder(username: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
+    open class func setupValidateUsernameWithRequestBuilder(username: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<SlugValidationResult> {
         let localVariablePath = "/api/v4/setup/validate-username"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "username": (wrappedValue: username?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "username": (wrappedValue: username.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

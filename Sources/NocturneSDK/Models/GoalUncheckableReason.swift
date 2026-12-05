@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** Why a reader gets a goal without its progress. */
+/**  */
 public enum GoalUncheckableReason: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case historyLimited = "HistoryLimited"
     case missingScope = "MissingScope"

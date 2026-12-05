@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** Why a reader cannot put a goal in force. */
+/**  */
 public enum GoalAcceptRefusal: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case notProposed = "NotProposed"
     case predecessorReplaced = "PredecessorReplaced"

@@ -24,8 +24,14 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
     public var mayAck: Bool?
     /** The OAuth grant the caller's credential authenticates under, which the bridge names with SubjectId when it relays the caller's ack (AckFor). Null when the caller may not ack or its credential has no grant. */
     public var grantId: String?
+    /** Whether the caller reads everything Nightscout's api:*:read grants, the read a classic socket's authorize ack reports. A classic socket gets the full data on authorize only with it. */
+    public var read: Bool?
+    /** Whether the caller writes everything Nightscout's api:*:create,update,delete grants, the write the ack reports. */
+    public var write: Bool?
+    /** Whether the caller writes treatments, the write_treatment the ack reports. AAPS's legacy NSClient uploads only while both this and Write are true. */
+    public var writeTreatment: Bool?
 
-    public init(tenantId: String? = nil, tenantRelay: Bool? = nil, subjectId: String? = nil, categories: [String]? = nil, historyClamped: Bool? = nil, mayAck: Bool? = nil, grantId: String? = nil) {
+    public init(tenantId: String? = nil, tenantRelay: Bool? = nil, subjectId: String? = nil, categories: [String]? = nil, historyClamped: Bool? = nil, mayAck: Bool? = nil, grantId: String? = nil, read: Bool? = nil, write: Bool? = nil, writeTreatment: Bool? = nil) {
         self.tenantId = tenantId
         self.tenantRelay = tenantRelay
         self.subjectId = subjectId
@@ -33,6 +39,9 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
         self.historyClamped = historyClamped
         self.mayAck = mayAck
         self.grantId = grantId
+        self.read = read
+        self.write = write
+        self.writeTreatment = writeTreatment
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +52,9 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
         case historyClamped
         case mayAck
         case grantId
+        case read
+        case write
+        case writeTreatment
     }
 
     // Encodable protocol methods
@@ -56,6 +68,9 @@ public struct RealtimeAdmission: Sendable, Codable, Hashable {
         try container.encodeIfPresent(historyClamped, forKey: .historyClamped)
         try container.encodeIfPresent(mayAck, forKey: .mayAck)
         try container.encodeIfPresent(grantId, forKey: .grantId)
+        try container.encodeIfPresent(read, forKey: .read)
+        try container.encodeIfPresent(write, forKey: .write)
+        try container.encodeIfPresent(writeTreatment, forKey: .writeTreatment)
     }
 }
 

@@ -223,11 +223,17 @@ Class | Method | HTTP request | Description
 *ConnectorAdminAPI* | [**connectorAdminGetResetJobStatus**](docs/ConnectorAdminAPI.md#connectoradmingetresetjobstatus) | **GET** /api/v4/admin/connectors/jobs/{jobId} | Get reset job status
 *ConnectorAdminAPI* | [**connectorAdminGetTenantConnectors**](docs/ConnectorAdminAPI.md#connectoradmingettenantconnectors) | **GET** /api/v4/admin/connectors/{tenantId} | Get tenant connectors
 *ConnectorAdminAPI* | [**connectorAdminResetTenantCursors**](docs/ConnectorAdminAPI.md#connectoradminresettenantcursors) | **POST** /api/v4/admin/connectors/{tenantId}/reset-cursors | Reset tenant cursors
+*ConnectorCaptureAdminAPI* | [**connectorCaptureAdminArm**](docs/ConnectorCaptureAdminAPI.md#connectorcaptureadminarm) | **POST** /api/v4/admin/connectors/{tenantId}/{connectorId}/captures/arm | Arm
+*ConnectorCaptureAdminAPI* | [**connectorCaptureAdminClear**](docs/ConnectorCaptureAdminAPI.md#connectorcaptureadminclear) | **DELETE** /api/v4/admin/connectors/{tenantId}/{connectorId}/captures | Clear
+*ConnectorCaptureAdminAPI* | [**connectorCaptureAdminDisarm**](docs/ConnectorCaptureAdminAPI.md#connectorcaptureadmindisarm) | **DELETE** /api/v4/admin/connectors/{tenantId}/{connectorId}/captures/arm | Disarm
+*ConnectorCaptureAdminAPI* | [**connectorCaptureAdminDownload**](docs/ConnectorCaptureAdminAPI.md#connectorcaptureadmindownload) | **GET** /api/v4/admin/connectors/{tenantId}/{connectorId}/captures/{captureId} | Download
+*ConnectorCaptureAdminAPI* | [**connectorCaptureAdminList**](docs/ConnectorCaptureAdminAPI.md#connectorcaptureadminlist) | **GET** /api/v4/admin/connectors/{tenantId}/{connectorId}/captures | List
 *ConnectorFoodEntriesAPI* | [**connectorFoodEntriesImportEntries**](docs/ConnectorFoodEntriesAPI.md#connectorfoodentriesimportentries) | **POST** /api/v4/connector-food-entries/import | Import entries
 *ConnectorStatusAPI* | [**connectorStatusGetStatus**](docs/ConnectorStatusAPI.md#connectorstatusgetstatus) | **GET** /api/v4/connectors/status | Get status
 *ContentContributionsAPI* | [**contentContributionsSubmitContribution**](docs/ContentContributionsAPI.md#contentcontributionssubmitcontribution) | **POST** /api/v4/content/contributions | Submit contribution
 *CorrelationAPI* | [**correlationGetCorrelated**](docs/CorrelationAPI.md#correlationgetcorrelated) | **GET** /api/v4/correlated/{correlationId} | Get correlated
 *CurrentTherapyStateAPI* | [**currentTherapyStateGetCurrentTherapyState**](docs/CurrentTherapyStateAPI.md#currenttherapystategetcurrenttherapystate) | **GET** /api/v4/current-therapy-state | Get current therapy state
+*CustomReportTemplateRunsAPI* | [**customReportTemplateRunsRunCustomReportTemplate**](docs/CustomReportTemplateRunsAPI.md#customreporttemplaterunsruncustomreporttemplate) | **GET** /api/v4/reports/custom/templates/{id}/run | Run custom report template
 *CustomReportsAPI* | [**customReportsCreateCustomReport**](docs/CustomReportsAPI.md#customreportscreatecustomreport) | **POST** /api/v4/reports/custom | Create custom report
 *CustomReportsAPI* | [**customReportsDeleteCustomReport**](docs/CustomReportsAPI.md#customreportsdeletecustomreport) | **DELETE** /api/v4/reports/custom/{id} | Delete custom report
 *CustomReportsAPI* | [**customReportsGetCustomReport**](docs/CustomReportsAPI.md#customreportsgetcustomreport) | **GET** /api/v4/reports/custom/{id} | Get custom report
@@ -291,6 +297,8 @@ Class | Method | HTTP request | Description
 *DndWindowsAPI* | [**dndWindowsClear**](docs/DndWindowsAPI.md#dndwindowsclear) | **POST** /api/v4/alerts/dnd/windows/{id}/clear | Clear
 *DndWindowsAPI* | [**dndWindowsCreate**](docs/DndWindowsAPI.md#dndwindowscreate) | **POST** /api/v4/alerts/dnd/windows | Create
 *DndWindowsAPI* | [**dndWindowsGetActive**](docs/DndWindowsAPI.md#dndwindowsgetactive) | **GET** /api/v4/alerts/dnd/windows/active | Get active
+*ExerciseAdjustmentsAPI* | [**exerciseAdjustmentsGetExerciseAdjustments**](docs/ExerciseAdjustmentsAPI.md#exerciseadjustmentsgetexerciseadjustments) | **GET** /api/v4/loop-analysis/exercise-adjustments | Get exercise adjustments
+*ExerciseAdjustmentsAPI* | [**exerciseAdjustmentsSaveExerciseAdjustments**](docs/ExerciseAdjustmentsAPI.md#exerciseadjustmentssaveexerciseadjustments) | **PUT** /api/v4/loop-analysis/exercise-adjustments | Save exercise adjustments
 *ExternalNotificationsAPI* | [**externalNotificationsSend**](docs/ExternalNotificationsAPI.md#externalnotificationssend) | **POST** /api/v4/notifications/external | Send
 *ExternalNotificationsAPI* | [**externalNotificationsWithdraw**](docs/ExternalNotificationsAPI.md#externalnotificationswithdraw) | **DELETE** /api/v4/notifications/external/{key} | Withdraw
 *FlagRulesAPI* | [**flagRulesCreateFlagRule**](docs/FlagRulesAPI.md#flagrulescreateflagrule) | **POST** /api/v4/me/flag-rules | Create flag rule
@@ -357,6 +365,7 @@ Class | Method | HTTP request | Description
 *LoopAnalysisAPI* | [**loopAnalysisGetEventResponse**](docs/LoopAnalysisAPI.md#loopanalysisgeteventresponse) | **GET** /api/v4/loop-analysis/event-response | Get event response
 *LoopAnalysisAPI* | [**loopAnalysisGetLoopHealth**](docs/LoopAnalysisAPI.md#loopanalysisgetloophealth) | **GET** /api/v4/loop-analysis/loop-health | Get loop health
 *LoopAnalysisAPI* | [**loopAnalysisGetPredictionAccuracy**](docs/LoopAnalysisAPI.md#loopanalysisgetpredictionaccuracy) | **GET** /api/v4/loop-analysis/prediction-accuracy | Get prediction accuracy
+*LoopAnalysisAPI* | [**loopAnalysisGetRecurringEvents**](docs/LoopAnalysisAPI.md#loopanalysisgetrecurringevents) | **GET** /api/v4/loop-analysis/recurring-events | Get recurring events
 *LoopAnalysisAPI* | [**loopAnalysisGetSettingsEvidence**](docs/LoopAnalysisAPI.md#loopanalysisgetsettingsevidence) | **GET** /api/v4/loop-analysis/settings-evidence | Get settings evidence
 *MealMatchingAPI* | [**mealMatchingAcceptMatch**](docs/MealMatchingAPI.md#mealmatchingacceptmatch) | **POST** /api/v4/meal-matching/accept | Accept match
 *MealMatchingAPI* | [**mealMatchingDismissMatch**](docs/MealMatchingAPI.md#mealmatchingdismissmatch) | **POST** /api/v4/meal-matching/dismiss | Dismiss match
@@ -487,6 +496,17 @@ Class | Method | HTTP request | Description
 *PatientRecordAPI* | [**patientRecordUpdateInsulin**](docs/PatientRecordAPI.md#patientrecordupdateinsulin) | **PUT** /api/v4/patient-record/insulins/{id} | Update insulin
 *PatientRecordAPI* | [**patientRecordUpdatePatientRecord**](docs/PatientRecordAPI.md#patientrecordupdatepatientrecord) | **PUT** /api/v4/patient-record | Update patient record
 *PatientTimezoneAPI* | [**patientTimezoneGetPatientTimezone**](docs/PatientTimezoneAPI.md#patienttimezonegetpatienttimezone) | **GET** /api/v4/patient-record/timezone | Get patient timezone
+*PeerAdminAPI* | [**peerAdminBlockKey**](docs/PeerAdminAPI.md#peeradminblockkey) | **PUT** /api/v4/admin/peers/key-blocks | Block key
+*PeerAdminAPI* | [**peerAdminGetAddressRules**](docs/PeerAdminAPI.md#peeradmingetaddressrules) | **GET** /api/v4/admin/peers/address-rules | Get address rules
+*PeerAdminAPI* | [**peerAdminGetKeyBlocks**](docs/PeerAdminAPI.md#peeradmingetkeyblocks) | **GET** /api/v4/admin/peers/key-blocks | Get key blocks
+*PeerAdminAPI* | [**peerAdminGetPeers**](docs/PeerAdminAPI.md#peeradmingetpeers) | **GET** /api/v4/admin/peers | Get peers
+*PeerAdminAPI* | [**peerAdminRefresh**](docs/PeerAdminAPI.md#peeradminrefresh) | **POST** /api/v4/admin/peers/{id}/refresh | Refresh
+*PeerAdminAPI* | [**peerAdminReinstate**](docs/PeerAdminAPI.md#peeradminreinstate) | **POST** /api/v4/admin/peers/{id}/reinstate | Reinstate
+*PeerAdminAPI* | [**peerAdminRemoveAddressRule**](docs/PeerAdminAPI.md#peeradminremoveaddressrule) | **DELETE** /api/v4/admin/peers/address-rules/{id} | Remove address rule
+*PeerAdminAPI* | [**peerAdminReviewIdentity**](docs/PeerAdminAPI.md#peeradminreviewidentity) | **GET** /api/v4/admin/peers/{id}/identity | Review identity
+*PeerAdminAPI* | [**peerAdminSetAddressRule**](docs/PeerAdminAPI.md#peeradminsetaddressrule) | **PUT** /api/v4/admin/peers/address-rules | Set address rule
+*PeerAdminAPI* | [**peerAdminSuspend**](docs/PeerAdminAPI.md#peeradminsuspend) | **POST** /api/v4/admin/peers/{id}/suspend | Suspend
+*PeerAdminAPI* | [**peerAdminUnblockKey**](docs/PeerAdminAPI.md#peeradminunblockkey) | **DELETE** /api/v4/admin/peers/key-blocks/{id} | Unblock key
 *PeopleViewsAPI* | [**peopleViewsCreatePeopleView**](docs/PeopleViewsAPI.md#peopleviewscreatepeopleview) | **POST** /api/v4/me/people-views | Create people view
 *PeopleViewsAPI* | [**peopleViewsDeletePeopleView**](docs/PeopleViewsAPI.md#peopleviewsdeletepeopleview) | **DELETE** /api/v4/me/people-views/{viewId} | Delete people view
 *PeopleViewsAPI* | [**peopleViewsGetPeopleViews**](docs/PeopleViewsAPI.md#peopleviewsgetpeopleviews) | **GET** /api/v4/me/people-views | Get people views
@@ -709,8 +729,7 @@ Class | Method | HTTP request | Description
 *SystemEventsAPI* | [**systemEventsGetSystemEvents**](docs/SystemEventsAPI.md#systemeventsgetsystemevents) | **GET** /api/v4/system-events | Get system events
 *TeamsAPI* | [**teamsAcceptInvite**](docs/TeamsAPI.md#teamsacceptinvite) | **POST** /api/v4/me/teams/invites/{token}/accept | Accept invite
 *TeamsAPI* | [**teamsAcceptStaffInvite**](docs/TeamsAPI.md#teamsacceptstaffinvite) | **POST** /api/v4/me/teams/staff-invites/{token}/accept | Accept staff invite
-*TeamsAPI* | [**teamsAddGroupPerson**](docs/TeamsAPI.md#teamsaddgroupperson) | **POST** /api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId} | Add group person
-*TeamsAPI* | [**teamsAddGroupStaff**](docs/TeamsAPI.md#teamsaddgroupstaff) | **POST** /api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId} | Add group staff
+*TeamsAPI* | [**teamsAddGroupMembers**](docs/TeamsAPI.md#teamsaddgroupmembers) | **POST** /api/v4/me/teams/{teamId}/groups/{groupId}/members | Add group members
 *TeamsAPI* | [**teamsApproveAccessLink**](docs/TeamsAPI.md#teamsapproveaccesslink) | **POST** /api/v4/me/teams/access-links/{token}/approve | Approve access link
 *TeamsAPI* | [**teamsCreateAccessLink**](docs/TeamsAPI.md#teamscreateaccesslink) | **POST** /api/v4/me/teams/{teamId}/access-links | Create access link
 *TeamsAPI* | [**teamsCreateGroup**](docs/TeamsAPI.md#teamscreategroup) | **POST** /api/v4/me/teams/{teamId}/groups | Create group
@@ -724,6 +743,7 @@ Class | Method | HTTP request | Description
 *TeamsAPI* | [**teamsGetMyTeams**](docs/TeamsAPI.md#teamsgetmyteams) | **GET** /api/v4/me/teams | Get my teams
 *TeamsAPI* | [**teamsGetStaffInviteInfo**](docs/TeamsAPI.md#teamsgetstaffinviteinfo) | **GET** /api/v4/me/teams/staff-invites/{token} | Get staff invite info
 *TeamsAPI* | [**teamsGetTeam**](docs/TeamsAPI.md#teamsgetteam) | **GET** /api/v4/me/teams/{teamId} | Get team
+*TeamsAPI* | [**teamsGetTeamPersonStaff**](docs/TeamsAPI.md#teamsgetteampersonstaff) | **GET** /api/v4/me/teams/{teamId}/people/{tenantId}/staff | Get team person staff
 *TeamsAPI* | [**teamsRemoveGroupPerson**](docs/TeamsAPI.md#teamsremovegroupperson) | **DELETE** /api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId} | Remove group person
 *TeamsAPI* | [**teamsRemoveGroupStaff**](docs/TeamsAPI.md#teamsremovegroupstaff) | **DELETE** /api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId} | Remove group staff
 *TeamsAPI* | [**teamsRemoveManager**](docs/TeamsAPI.md#teamsremovemanager) | **DELETE** /api/v4/me/teams/{teamId}/managers/{subjectId} | Remove manager
@@ -837,6 +857,16 @@ Class | Method | HTTP request | Description
 *WebhookSettingsAPI* | [**webhookSettingsGetWebhookSettings**](docs/WebhookSettingsAPI.md#webhooksettingsgetwebhooksettings) | **GET** /api/v4/ui-settings/notifications/webhooks | Get webhook settings
 *WebhookSettingsAPI* | [**webhookSettingsSaveWebhookSettings**](docs/WebhookSettingsAPI.md#webhooksettingssavewebhooksettings) | **PUT** /api/v4/ui-settings/notifications/webhooks | Save webhook settings
 *WebhookSettingsAPI* | [**webhookSettingsTestWebhookSettings**](docs/WebhookSettingsAPI.md#webhooksettingstestwebhooksettings) | **POST** /api/v4/ui-settings/notifications/webhooks/test | Test webhook settings
+*WrappedAPI* | [**wrappedGetAvailability**](docs/WrappedAPI.md#wrappedgetavailability) | **GET** /api/v4/wrapped/availability | Get availability
+*WrappedAPI* | [**wrappedGetStory**](docs/WrappedAPI.md#wrappedgetstory) | **GET** /api/v4/wrapped/story | Get story
+*WrappedLinksAPI* | [**wrappedLinksCreateCardLink**](docs/WrappedLinksAPI.md#wrappedlinkscreatecardlink) | **POST** /api/v4/wrapped/links/card | Create card link
+*WrappedLinksAPI* | [**wrappedLinksCreateStoryLink**](docs/WrappedLinksAPI.md#wrappedlinkscreatestorylink) | **POST** /api/v4/wrapped/links/story | Create story link
+*WrappedLinksAPI* | [**wrappedLinksDeleteLink**](docs/WrappedLinksAPI.md#wrappedlinksdeletelink) | **DELETE** /api/v4/wrapped/links/{id} | Delete link
+*WrappedLinksAPI* | [**wrappedLinksGetLinks**](docs/WrappedLinksAPI.md#wrappedlinksgetlinks) | **GET** /api/v4/wrapped/links | Get links
+*WrappedLinksAPI* | [**wrappedLinksGetSnapshot**](docs/WrappedLinksAPI.md#wrappedlinksgetsnapshot) | **GET** /api/v4/wrapped/links/snapshot | Get snapshot
+*WrappedPublicAPI* | [**wrappedPublicGetImageGET**](docs/WrappedPublicAPI.md#wrappedpublicgetimageget) | **GET** /api/v4/public/wrapped/{token}/images/{format} | Get image
+*WrappedPublicAPI* | [**wrappedPublicGetImageHEAD**](docs/WrappedPublicAPI.md#wrappedpublicgetimagehead) | **HEAD** /api/v4/public/wrapped/{token}/images/{format} | Get image
+*WrappedPublicAPI* | [**wrappedPublicGetPublicLink**](docs/WrappedPublicAPI.md#wrappedpublicgetpubliclink) | **GET** /api/v4/public/wrapped/{token} | Get public link
 
 
 ## Documentation For Models
@@ -865,6 +895,8 @@ Class | Method | HTTP request | Description
  - [AddMemberRequest](docs/AddMemberRequest.md)
  - [AddSetupInsulinRequest](docs/AddSetupInsulinRequest.md)
  - [AddSetupTrackerRequest](docs/AddSetupTrackerRequest.md)
+ - [AdjustmentIdentity](docs/AdjustmentIdentity.md)
+ - [AdjustmentKind](docs/AdjustmentKind.md)
  - [AdminAttachOidcRequest](docs/AdminAttachOidcRequest.md)
  - [AdminConfirmEmailRequest](docs/AdminConfirmEmailRequest.md)
  - [AdminCreateDirectGrantRequest](docs/AdminCreateDirectGrantRequest.md)
@@ -931,11 +963,13 @@ Class | Method | HTTP request | Description
  - [AnalyticsCollectionConfig](docs/AnalyticsCollectionConfig.md)
  - [AnalyticsEvent](docs/AnalyticsEvent.md)
  - [ApiEndpointInfo](docs/ApiEndpointInfo.md)
+ - [AppliedExerciseAdjustments](docs/AppliedExerciseAdjustments.md)
  - [ApplyPresetRequest](docs/ApplyPresetRequest.md)
  - [ApproveAccessRequestRequest](docs/ApproveAccessRequestRequest.md)
  - [ApproveMembershipRequestRequest](docs/ApproveMembershipRequestRequest.md)
  - [ApproveTeamAccessRequest](docs/ApproveTeamAccessRequest.md)
  - [ApsSnapshot](docs/ApsSnapshot.md)
+ - [ArmConnectorCaptureRequest](docs/ArmConnectorCaptureRequest.md)
  - [AuditConfigDto](docs/AuditConfigDto.md)
  - [AutoResolveSuggestionRequest](docs/AutoResolveSuggestionRequest.md)
  - [AutoResolveSuggestionResponse](docs/AutoResolveSuggestionResponse.md)
@@ -961,6 +995,7 @@ Class | Method | HTTP request | Description
  - [BasalInjectionMarkerDto](docs/BasalInjectionMarkerDto.md)
  - [BasalPoint](docs/BasalPoint.md)
  - [BasalSchedule](docs/BasalSchedule.md)
+ - [BasalSeriesResponse](docs/BasalSeriesResponse.md)
  - [BasalStats](docs/BasalStats.md)
  - [BasalTimelineResponse](docs/BasalTimelineResponse.md)
  - [BasicGlucoseStats](docs/BasicGlucoseStats.md)
@@ -991,6 +1026,9 @@ Class | Method | HTTP request | Description
  - [CalculationType2](docs/CalculationType2.md)
  - [Calibration](docs/Calibration.md)
  - [CancelJobResponse](docs/CancelJobResponse.md)
+ - [CaptureArm](docs/CaptureArm.md)
+ - [CapturedResponse](docs/CapturedResponse.md)
+ - [CapturedResponseSummary](docs/CapturedResponseSummary.md)
  - [CarbAbsorptionSettings](docs/CarbAbsorptionSettings.md)
  - [CarbIntake](docs/CarbIntake.md)
  - [CarbIntakeFoodInputMode](docs/CarbIntakeFoodInputMode.md)
@@ -1020,6 +1058,7 @@ Class | Method | HTTP request | Description
  - [ChartPreferences](docs/ChartPreferences.md)
  - [ChartSpanKind](docs/ChartSpanKind.md)
  - [ChartStateSpanDto](docs/ChartStateSpanDto.md)
+ - [ChartTemporaryTargetDto](docs/ChartTemporaryTargetDto.md)
  - [ChartThresholdsDto](docs/ChartThresholdsDto.md)
  - [ChatAcknowledgeRequest](docs/ChatAcknowledgeRequest.md)
  - [ChatAcknowledgeResponse](docs/ChatAcknowledgeResponse.md)
@@ -1092,6 +1131,7 @@ Class | Method | HTTP request | Description
  - [ConnectionStream](docs/ConnectionStream.md)
  - [ConnectionsOverview](docs/ConnectionsOverview.md)
  - [ConnectorCapabilities](docs/ConnectorCapabilities.md)
+ - [ConnectorCaptureList](docs/ConnectorCaptureList.md)
  - [ConnectorConfigField](docs/ConnectorConfigField.md)
  - [ConnectorConfigSnapshotDto](docs/ConnectorConfigSnapshotDto.md)
  - [ConnectorConfigurationResponse](docs/ConnectorConfigurationResponse.md)
@@ -1313,6 +1353,9 @@ Class | Method | HTTP request | Description
  - [EventResponseReport](docs/EventResponseReport.md)
  - [EventResponseSlot](docs/EventResponseSlot.md)
  - [EventUnavailableAnchor](docs/EventUnavailableAnchor.md)
+ - [ExerciseAdjustmentList](docs/ExerciseAdjustmentList.md)
+ - [ExerciseAdjustmentRow](docs/ExerciseAdjustmentRow.md)
+ - [ExerciseAdjustmentsUpdate](docs/ExerciseAdjustmentsUpdate.md)
  - [ExtendedAnalysisConfig](docs/ExtendedAnalysisConfig.md)
  - [ExtendedGlucoseAnalytics](docs/ExtendedGlucoseAnalytics.md)
  - [ExtendedGlucoseAnalyticsRequest](docs/ExtendedGlucoseAnalyticsRequest.md)
@@ -1502,10 +1545,14 @@ Class | Method | HTTP request | Description
  - [LoopProfileSettings](docs/LoopProfileSettings.md)
  - [LoopSettings](docs/LoopSettings.md)
  - [LoopTargetRange](docs/LoopTargetRange.md)
+ - [LowAfterDoseCause](docs/LowAfterDoseCause.md)
  - [ManualTestRequest](docs/ManualTestRequest.md)
  - [ManualTestResult](docs/ManualTestResult.md)
  - [MarkDeliveredRequest](docs/MarkDeliveredRequest.md)
  - [MarkFailedRequest](docs/MarkFailedRequest.md)
+ - [MealAnnouncementProfile](docs/MealAnnouncementProfile.md)
+ - [MealAnnouncementRules](docs/MealAnnouncementRules.md)
+ - [MealAnnouncementStyle](docs/MealAnnouncementStyle.md)
  - [MealEvent](docs/MealEvent.md)
  - [MealPeriod](docs/MealPeriod.md)
  - [MemberHistoryActor](docs/MemberHistoryActor.md)
@@ -1601,6 +1648,14 @@ Class | Method | HTTP request | Description
  - [PatientRelationship](docs/PatientRelationship.md)
  - [PatientRelationshipDto](docs/PatientRelationshipDto.md)
  - [PatientTimezoneResponse](docs/PatientTimezoneResponse.md)
+ - [PeerAddressDisposition](docs/PeerAddressDisposition.md)
+ - [PeerAddressRule](docs/PeerAddressRule.md)
+ - [PeerIdentityReview](docs/PeerIdentityReview.md)
+ - [PeerKeyBlock](docs/PeerKeyBlock.md)
+ - [PeerPolicy](docs/PeerPolicy.md)
+ - [PeerStatus](docs/PeerStatus.md)
+ - [PeerSummary](docs/PeerSummary.md)
+ - [PeerSuspensionReason](docs/PeerSuspensionReason.md)
  - [PendingDeliveryResponse](docs/PendingDeliveryResponse.md)
  - [PendingLinkResponse](docs/PendingLinkResponse.md)
  - [PendingLinkViewResponse](docs/PendingLinkViewResponse.md)
@@ -1695,9 +1750,23 @@ Class | Method | HTTP request | Description
  - [RecoveryEmailPromptResponse](docs/RecoveryEmailPromptResponse.md)
  - [RecoveryEmailResponse](docs/RecoveryEmailResponse.md)
  - [RecoveryIssueRefusal](docs/RecoveryIssueRefusal.md)
+ - [RecurringEventBreakdown](docs/RecurringEventBreakdown.md)
+ - [RecurringEventBreakdownKind](docs/RecurringEventBreakdownKind.md)
+ - [RecurringEventBucket](docs/RecurringEventBucket.md)
+ - [RecurringEventKind](docs/RecurringEventKind.md)
+ - [RecurringEventMealSlot](docs/RecurringEventMealSlot.md)
+ - [RecurringEventNotCheckedReason](docs/RecurringEventNotCheckedReason.md)
+ - [RecurringEventOccurrence](docs/RecurringEventOccurrence.md)
+ - [RecurringEventResult](docs/RecurringEventResult.md)
+ - [RecurringEventTimeOfDay](docs/RecurringEventTimeOfDay.md)
+ - [RecurringEventsRange](docs/RecurringEventsRange.md)
+ - [RecurringEventsReport](docs/RecurringEventsReport.md)
+ - [RecurringEventsRules](docs/RecurringEventsRules.md)
+ - [RecurringEventsWithheldReason](docs/RecurringEventsWithheldReason.md)
  - [RedeemTenantCreationInviteRequest](docs/RedeemTenantCreationInviteRequest.md)
  - [ReferencingRulesResponse](docs/ReferencingRulesResponse.md)
  - [RegisterDeviceRequest](docs/RegisterDeviceRequest.md)
+ - [ReinstatePeerRequest](docs/ReinstatePeerRequest.md)
  - [RejectedUpload](docs/RejectedUpload.md)
  - [ReleaseNotesDto](docs/ReleaseNotesDto.md)
  - [ReleaseStatusDto](docs/ReleaseStatusDto.md)
@@ -1758,8 +1827,11 @@ Class | Method | HTTP request | Description
  - [SettingsEvidenceBlock](docs/SettingsEvidenceBlock.md)
  - [SettingsEvidenceConfidence](docs/SettingsEvidenceConfidence.md)
  - [SettingsEvidenceConfidenceReason](docs/SettingsEvidenceConfidenceReason.md)
+ - [SettingsEvidenceDiaSpan](docs/SettingsEvidenceDiaSpan.md)
  - [SettingsEvidenceEpisode](docs/SettingsEvidenceEpisode.md)
  - [SettingsEvidenceFigure](docs/SettingsEvidenceFigure.md)
+ - [SettingsEvidenceInsulinAction](docs/SettingsEvidenceInsulinAction.md)
+ - [SettingsEvidenceOwnDia](docs/SettingsEvidenceOwnDia.md)
  - [SettingsEvidenceRange](docs/SettingsEvidenceRange.md)
  - [SettingsEvidenceRejection](docs/SettingsEvidenceRejection.md)
  - [SettingsEvidenceReport](docs/SettingsEvidenceReport.md)
@@ -1856,6 +1928,7 @@ Class | Method | HTTP request | Description
  - [TeamDetail](docs/TeamDetail.md)
  - [TeamGroup](docs/TeamGroup.md)
  - [TeamGroupCreated](docs/TeamGroupCreated.md)
+ - [TeamGroupMembersRequest](docs/TeamGroupMembersRequest.md)
  - [TeamGroupPerson](docs/TeamGroupPerson.md)
  - [TeamGroupStaff](docs/TeamGroupStaff.md)
  - [TeamInviteAccepted](docs/TeamInviteAccepted.md)
@@ -1864,6 +1937,8 @@ Class | Method | HTTP request | Description
  - [TeamManager](docs/TeamManager.md)
  - [TeamManagerInvite](docs/TeamManagerInvite.md)
  - [TeamNameRequest](docs/TeamNameRequest.md)
+ - [TeamPersonStaff](docs/TeamPersonStaff.md)
+ - [TeamPersonStaffList](docs/TeamPersonStaffList.md)
  - [TeamSiteAccess](docs/TeamSiteAccess.md)
  - [TeamStaffInviteCreated](docs/TeamStaffInviteCreated.md)
  - [TeamStaffInviteDetails](docs/TeamStaffInviteDetails.md)
@@ -1900,6 +1975,8 @@ Class | Method | HTTP request | Description
  - [TenantOverviewAttention](docs/TenantOverviewAttention.md)
  - [TenantOverviewAttentionKind](docs/TenantOverviewAttentionKind.md)
  - [TenantOverviewDevices](docs/TenantOverviewDevices.md)
+ - [TenantOverviewGoals](docs/TenantOverviewGoals.md)
+ - [TenantOverviewGoalsState](docs/TenantOverviewGoalsState.md)
  - [TenantOverviewItem](docs/TenantOverviewItem.md)
  - [TenantOverviewPoint](docs/TenantOverviewPoint.md)
  - [TenantOverviewReading](docs/TenantOverviewReading.md)
@@ -2020,6 +2097,8 @@ Class | Method | HTTP request | Description
  - [UpsertHeartRateRequest](docs/UpsertHeartRateRequest.md)
  - [UpsertMeterGlucoseRequest](docs/UpsertMeterGlucoseRequest.md)
  - [UpsertNoteRequest](docs/UpsertNoteRequest.md)
+ - [UpsertPeerAddressRuleRequest](docs/UpsertPeerAddressRuleRequest.md)
+ - [UpsertPeerKeyBlockRequest](docs/UpsertPeerKeyBlockRequest.md)
  - [UpsertPlatformSettingsRequest](docs/UpsertPlatformSettingsRequest.md)
  - [UpsertPumpSnapshotRequest](docs/UpsertPumpSnapshotRequest.md)
  - [UpsertSensorGlucoseRequest](docs/UpsertSensorGlucoseRequest.md)
@@ -2046,6 +2125,82 @@ Class | Method | HTTP request | Description
  - [WidgetConfig](docs/WidgetConfig.md)
  - [WidgetId](docs/WidgetId.md)
  - [WidgetPlacement](docs/WidgetPlacement.md)
+ - [WrappedAlertHero](docs/WrappedAlertHero.md)
+ - [WrappedArchetype](docs/WrappedArchetype.md)
+ - [WrappedArchetypePayload](docs/WrappedArchetypePayload.md)
+ - [WrappedAvailability](docs/WrappedAvailability.md)
+ - [WrappedBestDayPayload](docs/WrappedBestDayPayload.md)
+ - [WrappedBestMonthPayload](docs/WrappedBestMonthPayload.md)
+ - [WrappedBestNightPayload](docs/WrappedBestNightPayload.md)
+ - [WrappedBusyNightPayload](docs/WrappedBusyNightPayload.md)
+ - [WrappedCarbNumberPayload](docs/WrappedCarbNumberPayload.md)
+ - [WrappedCardFormat](docs/WrappedCardFormat.md)
+ - [WrappedChapter](docs/WrappedChapter.md)
+ - [WrappedClockMatchPayload](docs/WrappedClockMatchPayload.md)
+ - [WrappedClockReading](docs/WrappedClockReading.md)
+ - [WrappedCodaPayload](docs/WrappedCodaPayload.md)
+ - [WrappedComingBackPayload](docs/WrappedComingBackPayload.md)
+ - [WrappedCountPayload](docs/WrappedCountPayload.md)
+ - [WrappedCoverPayload](docs/WrappedCoverPayload.md)
+ - [WrappedCrewPayload](docs/WrappedCrewPayload.md)
+ - [WrappedDateMatchPayload](docs/WrappedDateMatchPayload.md)
+ - [WrappedDay](docs/WrappedDay.md)
+ - [WrappedDayValue](docs/WrappedDayValue.md)
+ - [WrappedDecisionsPayload](docs/WrappedDecisionsPayload.md)
+ - [WrappedDevice](docs/WrappedDevice.md)
+ - [WrappedDeviceKind](docs/WrappedDeviceKind.md)
+ - [WrappedDirection](docs/WrappedDirection.md)
+ - [WrappedDot](docs/WrappedDot.md)
+ - [WrappedFavouritePayload](docs/WrappedFavouritePayload.md)
+ - [WrappedFiveInARowPayload](docs/WrappedFiveInARowPayload.md)
+ - [WrappedFlattestHourPayload](docs/WrappedFlattestHourPayload.md)
+ - [WrappedGlucosePoint](docs/WrappedGlucosePoint.md)
+ - [WrappedGoldenHourPayload](docs/WrappedGoldenHourPayload.md)
+ - [WrappedGrowthFigure](docs/WrappedGrowthFigure.md)
+ - [WrappedGrowthPayload](docs/WrappedGrowthPayload.md)
+ - [WrappedHeartbeatsPayload](docs/WrappedHeartbeatsPayload.md)
+ - [WrappedKitPayload](docs/WrappedKitPayload.md)
+ - [WrappedLandmark](docs/WrappedLandmark.md)
+ - [WrappedLineupPayload](docs/WrappedLineupPayload.md)
+ - [WrappedLinkDto](docs/WrappedLinkDto.md)
+ - [WrappedLinkKind](docs/WrappedLinkKind.md)
+ - [WrappedLinkList](docs/WrappedLinkList.md)
+ - [WrappedLinkProblem](docs/WrappedLinkProblem.md)
+ - [WrappedLinkSnapshot](docs/WrappedLinkSnapshot.md)
+ - [WrappedLongestRunPayload](docs/WrappedLongestRunPayload.md)
+ - [WrappedLoopPayload](docs/WrappedLoopPayload.md)
+ - [WrappedMilestonePayload](docs/WrappedMilestonePayload.md)
+ - [WrappedNeverSeenPayload](docs/WrappedNeverSeenPayload.md)
+ - [WrappedNightChange](docs/WrappedNightChange.md)
+ - [WrappedNoonMidnightPair](docs/WrappedNoonMidnightPair.md)
+ - [WrappedNoonMidnightPayload](docs/WrappedNoonMidnightPayload.md)
+ - [WrappedPerson](docs/WrappedPerson.md)
+ - [WrappedPreBolusPayload](docs/WrappedPreBolusPayload.md)
+ - [WrappedPublicCard](docs/WrappedPublicCard.md)
+ - [WrappedPublicLink](docs/WrappedPublicLink.md)
+ - [WrappedRepeatedDigitsPayload](docs/WrappedRepeatedDigitsPayload.md)
+ - [WrappedRoute](docs/WrappedRoute.md)
+ - [WrappedSameValueRun](docs/WrappedSameValueRun.md)
+ - [WrappedSharedWorkPayload](docs/WrappedSharedWorkPayload.md)
+ - [WrappedSignatureBolusPayload](docs/WrappedSignatureBolusPayload.md)
+ - [WrappedSleptSteadyPayload](docs/WrappedSleptSteadyPayload.md)
+ - [WrappedSlide](docs/WrappedSlide.md)
+ - [WrappedSlideKind](docs/WrappedSlideKind.md)
+ - [WrappedSteadyMealsPayload](docs/WrappedSteadyMealsPayload.md)
+ - [WrappedStepsPayload](docs/WrappedStepsPayload.md)
+ - [WrappedStory](docs/WrappedStory.md)
+ - [WrappedTeacupPayload](docs/WrappedTeacupPayload.md)
+ - [WrappedTimeZonesPayload](docs/WrappedTimeZonesPayload.md)
+ - [WrappedTowerPayload](docs/WrappedTowerPayload.md)
+ - [WrappedTrait](docs/WrappedTrait.md)
+ - [WrappedTraitId](docs/WrappedTraitId.md)
+ - [WrappedTrip](docs/WrappedTrip.md)
+ - [WrappedTypicalDayPayload](docs/WrappedTypicalDayPayload.md)
+ - [WrappedUnavailableReason](docs/WrappedUnavailableReason.md)
+ - [WrappedUnit](docs/WrappedUnit.md)
+ - [WrappedWalksPayload](docs/WrappedWalksPayload.md)
+ - [WrappedWeekdayPayload](docs/WrappedWeekdayPayload.md)
+ - [WrappedZone](docs/WrappedZone.md)
  - [WriteBackHealthInfo](docs/WriteBackHealthInfo.md)
  - [WrongUnitRule](docs/WrongUnitRule.md)
  - [YearOverviewColorBoundary](docs/YearOverviewColorBoundary.md)
@@ -2076,6 +2231,7 @@ Authentication schemes defined for the API:
  - **devices.readwrite**: Read and write device status data
  - **therapy.read**: Read therapy settings
  - **therapy.readwrite**: Read and write therapy settings
+ - **settings.admin**: List the Nightscout settings documents, including app pairing keys, and receive each one as it is written
  - **heartrate.read**: Read heart rate data
  - **heartrate.readwrite**: Read and write heart rate data
  - **stepcount.read**: Read step counts

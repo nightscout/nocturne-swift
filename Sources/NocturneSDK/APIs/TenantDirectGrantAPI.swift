@@ -24,7 +24,7 @@ open class TenantDirectGrantAPI {
     /**
      Create
      - POST /api/v4/admin/tenants/{tenantId}/direct-grants
-     - Create a direct grant for an active member of the tenant. The plaintext token is returned once and cannot be retrieved again. A member who is not active is answered as a non-member is.
+     - Create a direct grant for an active member of the tenant. The plaintext token is returned once and cannot be retrieved again. A member who is not active, or whose account is on another server, is answered as a non-member is.
      - Bearer Token:
        - type: http
        - name: bearer

@@ -64,9 +64,9 @@ open class ChartDataAPI {
      - parameter startTime: (query) Start of the requested window as a Unix timestamp in milliseconds. 
      - parameter endTime: (query) End of the requested window as a Unix timestamp in milliseconds.             Must be greater than startTime. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: [BasalPoint]
+     - returns: BasalSeriesResponse
      */
-    open class func chartDataGetBasalSeries(startTime: Int64, endTime: Int64, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [BasalPoint] {
+    open class func chartDataGetBasalSeries(startTime: Int64, endTime: Int64, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> BasalSeriesResponse {
         return try await chartDataGetBasalSeriesWithRequestBuilder(startTime: startTime, endTime: endTime, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -83,9 +83,9 @@ open class ChartDataAPI {
      - parameter startTime: (query) Start of the requested window as a Unix timestamp in milliseconds. 
      - parameter endTime: (query) End of the requested window as a Unix timestamp in milliseconds.             Must be greater than startTime. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<[BasalPoint]> 
+     - returns: RequestBuilder<BasalSeriesResponse> 
      */
-    open class func chartDataGetBasalSeriesWithRequestBuilder(startTime: Int64, endTime: Int64, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[BasalPoint]> {
+    open class func chartDataGetBasalSeriesWithRequestBuilder(startTime: Int64, endTime: Int64, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<BasalSeriesResponse> {
         let localVariablePath = "/api/v4/ChartData/basal-series"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -102,7 +102,7 @@ open class ChartDataAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<[BasalPoint]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<BasalSeriesResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

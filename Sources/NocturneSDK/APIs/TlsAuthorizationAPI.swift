@@ -23,7 +23,7 @@ open class TlsAuthorizationAPI {
     /**
      Authorize
      - GET /api/v4/platform/tls-authorize
-     - Returns 200 when a certificate should be issued for domain (the apex domain, an active tenant subdomain, or a share host whose token is live), 404 otherwise.
+     - Returns 200 when a certificate should be issued for domain (the apex domain, an active tenant subdomain, a share host whose token is live, or the public year-in-review host), 404 otherwise.
      - parameter domain: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 

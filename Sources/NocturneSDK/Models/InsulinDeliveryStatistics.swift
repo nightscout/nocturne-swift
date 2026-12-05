@@ -47,10 +47,11 @@ public struct InsulinDeliveryStatistics: Sendable, Codable, Hashable {
     public var automaticBolusCount: Int?
     public var basalInjectionInsulin: Double?
     public var basalInjectionCount: Int?
+    public var isBasalEstimated: Bool?
     public var manualBoluses: [Bolus]?
     public var reliability: StatisticReliability?
 
-    public init(totalBolus: Double? = nil, manualBolus: Double? = nil, automaticBolus: Double? = nil, totalBasal: Double? = nil, scheduledBasal: Double? = nil, additionalBasal: Double? = nil, totalInsulin: Double? = nil, totalCarbs: Double? = nil, carbsPerDay: Double? = nil, manualBolusCount: Int? = nil, basalCount: Int? = nil, insulinEventCount: Int? = nil, basalPercent: Double? = nil, bolusPercent: Double? = nil, tdd: Double? = nil, manualBolusPerDay: Double? = nil, automaticBolusPerDay: Double? = nil, totalBasalPerDay: Double? = nil, totalBolusPerDay: Double? = nil, scheduledBasalPerDay: Double? = nil, avgBolus: Double? = nil, mealBoluses: Int? = nil, correctionBoluses: Int? = nil, mealBolusesPerDay: Double? = nil, correctionBolusesPerDay: Double? = nil, mealBolusPercent: Double? = nil, correctionBolusPercent: Double? = nil, icRatio: Double? = nil, unpairedCarbs: Double? = nil, bolusesPerDay: Double? = nil, windowDays: Int? = nil, startDate: String? = nil, endDate: String? = nil, carbCount: Int? = nil, carbBolusCount: Int? = nil, automaticBolusCount: Int? = nil, basalInjectionInsulin: Double? = nil, basalInjectionCount: Int? = nil, manualBoluses: [Bolus]? = nil, reliability: StatisticReliability? = nil) {
+    public init(totalBolus: Double? = nil, manualBolus: Double? = nil, automaticBolus: Double? = nil, totalBasal: Double? = nil, scheduledBasal: Double? = nil, additionalBasal: Double? = nil, totalInsulin: Double? = nil, totalCarbs: Double? = nil, carbsPerDay: Double? = nil, manualBolusCount: Int? = nil, basalCount: Int? = nil, insulinEventCount: Int? = nil, basalPercent: Double? = nil, bolusPercent: Double? = nil, tdd: Double? = nil, manualBolusPerDay: Double? = nil, automaticBolusPerDay: Double? = nil, totalBasalPerDay: Double? = nil, totalBolusPerDay: Double? = nil, scheduledBasalPerDay: Double? = nil, avgBolus: Double? = nil, mealBoluses: Int? = nil, correctionBoluses: Int? = nil, mealBolusesPerDay: Double? = nil, correctionBolusesPerDay: Double? = nil, mealBolusPercent: Double? = nil, correctionBolusPercent: Double? = nil, icRatio: Double? = nil, unpairedCarbs: Double? = nil, bolusesPerDay: Double? = nil, windowDays: Int? = nil, startDate: String? = nil, endDate: String? = nil, carbCount: Int? = nil, carbBolusCount: Int? = nil, automaticBolusCount: Int? = nil, basalInjectionInsulin: Double? = nil, basalInjectionCount: Int? = nil, isBasalEstimated: Bool? = nil, manualBoluses: [Bolus]? = nil, reliability: StatisticReliability? = nil) {
         self.totalBolus = totalBolus
         self.manualBolus = manualBolus
         self.automaticBolus = automaticBolus
@@ -89,6 +90,7 @@ public struct InsulinDeliveryStatistics: Sendable, Codable, Hashable {
         self.automaticBolusCount = automaticBolusCount
         self.basalInjectionInsulin = basalInjectionInsulin
         self.basalInjectionCount = basalInjectionCount
+        self.isBasalEstimated = isBasalEstimated
         self.manualBoluses = manualBoluses
         self.reliability = reliability
     }
@@ -132,6 +134,7 @@ public struct InsulinDeliveryStatistics: Sendable, Codable, Hashable {
         case automaticBolusCount
         case basalInjectionInsulin
         case basalInjectionCount
+        case isBasalEstimated
         case manualBoluses
         case reliability
     }
@@ -178,6 +181,7 @@ public struct InsulinDeliveryStatistics: Sendable, Codable, Hashable {
         try container.encodeIfPresent(automaticBolusCount, forKey: .automaticBolusCount)
         try container.encodeIfPresent(basalInjectionInsulin, forKey: .basalInjectionInsulin)
         try container.encodeIfPresent(basalInjectionCount, forKey: .basalInjectionCount)
+        try container.encodeIfPresent(isBasalEstimated, forKey: .isBasalEstimated)
         try container.encodeIfPresent(manualBoluses, forKey: .manualBoluses)
         try container.encodeIfPresent(reliability, forKey: .reliability)
     }

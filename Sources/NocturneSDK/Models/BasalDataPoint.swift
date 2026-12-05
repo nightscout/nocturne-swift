@@ -14,6 +14,7 @@ public struct BasalDataPoint: Sendable, Codable, Hashable {
     public var hour: Int?
     public var minute: Int?
     public var timeLabel: String?
+    /** As BasalRate. */
     public var rate: Double?
     public var isTemp: Bool?
 

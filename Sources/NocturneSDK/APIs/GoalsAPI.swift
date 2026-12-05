@@ -189,12 +189,12 @@ open class GoalsAPI {
      Get goal figure
      
      - parameter days: (query) The last N days the figure covers, 1 to 90. 
-     - parameter dataset: (query) The dataset of the fact, as the goal facts list names it. (optional)
-     - parameter field: (query) The fact: a period fact of the dataset. (optional)
+     - parameter dataset: (query) The dataset of the fact, as the goal facts list names it. 
+     - parameter field: (query) The fact: a period fact of the dataset. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: GoalFigure
      */
-    open class func goalsGetGoalFigure(days: Int, dataset: String? = nil, field: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> GoalFigure {
+    open class func goalsGetGoalFigure(days: Int, dataset: String, field: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> GoalFigure {
         return try await goalsGetGoalFigureWithRequestBuilder(days: days, dataset: dataset, field: field, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -209,12 +209,12 @@ open class GoalsAPI {
        - type: oauth2
        - name: oauth2
      - parameter days: (query) The last N days the figure covers, 1 to 90. 
-     - parameter dataset: (query) The dataset of the fact, as the goal facts list names it. (optional)
-     - parameter field: (query) The fact: a period fact of the dataset. (optional)
+     - parameter dataset: (query) The dataset of the fact, as the goal facts list names it. 
+     - parameter field: (query) The fact: a period fact of the dataset. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<GoalFigure> 
      */
-    open class func goalsGetGoalFigureWithRequestBuilder(days: Int, dataset: String? = nil, field: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<GoalFigure> {
+    open class func goalsGetGoalFigureWithRequestBuilder(days: Int, dataset: String, field: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<GoalFigure> {
         let localVariablePath = "/api/v4/goals/figure"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -222,8 +222,8 @@ open class GoalsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "days": (wrappedValue: days.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "dataset": (wrappedValue: dataset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "field": (wrappedValue: field?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dataset": (wrappedValue: dataset.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "field": (wrappedValue: field.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

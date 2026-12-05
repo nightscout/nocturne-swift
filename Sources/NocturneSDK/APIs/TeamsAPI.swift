@@ -102,22 +102,22 @@ open class TeamsAPI {
     }
 
     /**
-     Add group person
+     Add group members
      
      - parameter teamId: (path)  
      - parameter groupId: (path)  
-     - parameter tenantId: (path)  
+     - parameter teamGroupMembersRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    open class func teamsAddGroupPerson(teamId: String, groupId: String, tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
-        return try await teamsAddGroupPersonWithRequestBuilder(teamId: teamId, groupId: groupId, tenantId: tenantId, apiConfiguration: apiConfiguration).execute().body
+    open class func teamsAddGroupMembers(teamId: String, groupId: String, teamGroupMembersRequest: TeamGroupMembersRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await teamsAddGroupMembersWithRequestBuilder(teamId: teamId, groupId: groupId, teamGroupMembersRequest: teamGroupMembersRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
-     Add group person
-     - POST /api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId}
-     - Puts a site the team follows, with access that has not ended, in the team's group. One already there changes nothing.
+     Add group members
+     - POST /api/v4/me/teams/{teamId}/groups/{groupId}/members
+     - Puts sites the team follows with access that has not ended, and staff members of the team whose end has not passed, in the team's group in one change, or none of them: 404 when any one does not qualify. Ones already there change nothing.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -126,84 +126,25 @@ open class TeamsAPI {
        - name: oauth2
      - parameter teamId: (path)  
      - parameter groupId: (path)  
-     - parameter tenantId: (path)  
+     - parameter teamGroupMembersRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func teamsAddGroupPersonWithRequestBuilder(teamId: String, groupId: String, tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
-        var localVariablePath = "/api/v4/me/teams/{teamId}/groups/{groupId}/people/{tenantId}"
+    open class func teamsAddGroupMembersWithRequestBuilder(teamId: String, groupId: String, teamGroupMembersRequest: TeamGroupMembersRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        var localVariablePath = "/api/v4/me/teams/{teamId}/groups/{groupId}/members"
         let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
         let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
         let groupIdPreEscape = "\(APIHelper.mapValueToPathItem(groupId))"
         let groupIdPostEscape = groupIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{groupId}", with: groupIdPostEscape, options: .literal, range: nil)
-        let tenantIdPreEscape = "\(APIHelper.mapValueToPathItem(tenantId))"
-        let tenantIdPostEscape = tenantIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{tenantId}", with: tenantIdPostEscape, options: .literal, range: nil)
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters: [String: any Sendable]? = nil
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: teamGroupMembersRequest, codableHelper: apiConfiguration.codableHelper)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
-        ]
-
-        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
-
-        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
-
-        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
-    }
-
-    /**
-     Add group staff
-     
-     - parameter teamId: (path)  
-     - parameter groupId: (path)  
-     - parameter subjectId: (path)  
-     - parameter apiConfiguration: The configuration for the http request.
-     - returns: Void
-     */
-    open class func teamsAddGroupStaff(teamId: String, groupId: String, subjectId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
-        return try await teamsAddGroupStaffWithRequestBuilder(teamId: teamId, groupId: groupId, subjectId: subjectId, apiConfiguration: apiConfiguration).execute().body
-    }
-
-    /**
-     Add group staff
-     - POST /api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId}
-     - Puts a staff member of the team whose end has not passed in the team's group. One already there changes nothing.
-     - Bearer Token:
-       - type: http
-       - name: bearer
-     - OAuth:
-       - type: oauth2
-       - name: oauth2
-     - parameter teamId: (path)  
-     - parameter groupId: (path)  
-     - parameter subjectId: (path)  
-     - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<Void> 
-     */
-    open class func teamsAddGroupStaffWithRequestBuilder(teamId: String, groupId: String, subjectId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
-        var localVariablePath = "/api/v4/me/teams/{teamId}/groups/{groupId}/staff/{subjectId}"
-        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
-        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
-        let groupIdPreEscape = "\(APIHelper.mapValueToPathItem(groupId))"
-        let groupIdPostEscape = groupIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{groupId}", with: groupIdPostEscape, options: .literal, range: nil)
-        let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
-        let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
-        localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
-        let localVariableURLString = apiConfiguration.basePath + localVariablePath
-        let localVariableParameters: [String: any Sendable]? = nil
-
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
-
-        let localVariableNillableHeaders: [String: (any Sendable)?] = [
-            :
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
@@ -814,6 +755,57 @@ open class TeamsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<TeamDetail>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Get team person staff
+     
+     - parameter teamId: (path)  
+     - parameter tenantId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TeamPersonStaffList
+     */
+    open class func teamsGetTeamPersonStaff(teamId: String, tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TeamPersonStaffList {
+        return try await teamsGetTeamPersonStaffWithRequestBuilder(teamId: teamId, tenantId: tenantId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get team person staff
+     - GET /api/v4/me/teams/{teamId}/people/{tenantId}/staff
+     - Which of the team's staff see a site the team follows, which wait for its approval, and which cannot, for a manager of the team. Why one cannot is given only when the team caused it: a site's stop or an owner's decline reads the same as any other cause on the site's side.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter teamId: (path)  
+     - parameter tenantId: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TeamPersonStaffList> 
+     */
+    open class func teamsGetTeamPersonStaffWithRequestBuilder(teamId: String, tenantId: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TeamPersonStaffList> {
+        var localVariablePath = "/api/v4/me/teams/{teamId}/people/{tenantId}/staff"
+        let teamIdPreEscape = "\(APIHelper.mapValueToPathItem(teamId))"
+        let teamIdPostEscape = teamIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{teamId}", with: teamIdPostEscape, options: .literal, range: nil)
+        let tenantIdPreEscape = "\(APIHelper.mapValueToPathItem(tenantId))"
+        let tenantIdPostEscape = tenantIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{tenantId}", with: tenantIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TeamPersonStaffList>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

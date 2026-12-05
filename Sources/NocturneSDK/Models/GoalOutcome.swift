@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** What a goal&#39;s judgement found. */
+/**  */
 public enum GoalOutcome: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case met = "Met"
     case notMet = "NotMet"

@@ -15,16 +15,16 @@ open class SubjectAdminAPI {
      - parameter id: (path)  
      - parameter setPlatformAdminRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: URL
+     - returns: Void
      */
-    open class func subjectAdminSetPlatformAdmin(id: String, setPlatformAdminRequest: SetPlatformAdminRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> URL {
+    open class func subjectAdminSetPlatformAdmin(id: String, setPlatformAdminRequest: SetPlatformAdminRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
         return try await subjectAdminSetPlatformAdminWithRequestBuilder(id: id, setPlatformAdminRequest: setPlatformAdminRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Set platform admin
      - PUT /api/v4/admin/subjects/{id}/platform-admin
-     - Grant or revoke platform admin for a subject. Blocks self-demotion if the caller is the last platform admin.
+     - Grant or revoke platform admin for a subject. Revoking is refused while the subject is the last active platform admin.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -34,9 +34,9 @@ open class SubjectAdminAPI {
      - parameter id: (path)  
      - parameter setPlatformAdminRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<URL> 
+     - returns: RequestBuilder<Void> 
      */
-    open class func subjectAdminSetPlatformAdminWithRequestBuilder(id: String, setPlatformAdminRequest: SetPlatformAdminRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<URL> {
+    open class func subjectAdminSetPlatformAdminWithRequestBuilder(id: String, setPlatformAdminRequest: SetPlatformAdminRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
         var localVariablePath = "/api/v4/admin/subjects/{id}/platform-admin"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -52,7 +52,7 @@ open class SubjectAdminAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<URL>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

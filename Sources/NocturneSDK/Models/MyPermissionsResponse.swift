@@ -18,14 +18,17 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
     public var refusedAsDemoSubject: Bool?
     /** True when the caller is a demo subject the gate also refuses the StaffWrite writes: their saved views. */
     public var refusedStaffWritesAsDemoSubject: Bool?
+    /** The address of the caller's home server when the caller is a person from another server, whose session every RequireInteractiveSessionAttribute endpoint refuses but the one OpenToRemoteSessionAttribute names, and who cannot make or join a site here (DenyRemoteSessionAttribute). Null for any other caller. */
+    public var homeServer: String?
     /** The demo persona the caller was signed in as, a SessionPersona value, or null for any other caller, the demo's personal member included. */
     public var demoPersona: String?
 
-    public init(scopes: [String]? = nil, limitTo24Hours: Bool? = nil, refusedAsDemoSubject: Bool? = nil, refusedStaffWritesAsDemoSubject: Bool? = nil, demoPersona: String? = nil) {
+    public init(scopes: [String]? = nil, limitTo24Hours: Bool? = nil, refusedAsDemoSubject: Bool? = nil, refusedStaffWritesAsDemoSubject: Bool? = nil, homeServer: String? = nil, demoPersona: String? = nil) {
         self.scopes = scopes
         self.limitTo24Hours = limitTo24Hours
         self.refusedAsDemoSubject = refusedAsDemoSubject
         self.refusedStaffWritesAsDemoSubject = refusedStaffWritesAsDemoSubject
+        self.homeServer = homeServer
         self.demoPersona = demoPersona
     }
 
@@ -34,6 +37,7 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
         case limitTo24Hours
         case refusedAsDemoSubject
         case refusedStaffWritesAsDemoSubject
+        case homeServer
         case demoPersona
     }
 
@@ -45,6 +49,7 @@ public struct MyPermissionsResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(limitTo24Hours, forKey: .limitTo24Hours)
         try container.encodeIfPresent(refusedAsDemoSubject, forKey: .refusedAsDemoSubject)
         try container.encodeIfPresent(refusedStaffWritesAsDemoSubject, forKey: .refusedStaffWritesAsDemoSubject)
+        try container.encodeIfPresent(homeServer, forKey: .homeServer)
         try container.encodeIfPresent(demoPersona, forKey: .demoPersona)
     }
 }

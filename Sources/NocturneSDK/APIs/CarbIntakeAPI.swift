@@ -187,12 +187,12 @@ open class CarbIntakeAPI {
     /**
      Delete by sync identifier
      
-     - parameter dataSource: (query)  (optional)
-     - parameter syncIdentifier: (query)  (optional)
+     - parameter dataSource: (query)  
+     - parameter syncIdentifier: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    open class func carbIntakeDeleteBySyncIdentifier(dataSource: String? = nil, syncIdentifier: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func carbIntakeDeleteBySyncIdentifier(dataSource: String, syncIdentifier: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
         return try await carbIntakeDeleteBySyncIdentifierWithRequestBuilder(dataSource: dataSource, syncIdentifier: syncIdentifier, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -206,20 +206,20 @@ open class CarbIntakeAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter dataSource: (query)  (optional)
-     - parameter syncIdentifier: (query)  (optional)
+     - parameter dataSource: (query)  
+     - parameter syncIdentifier: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func carbIntakeDeleteBySyncIdentifierWithRequestBuilder(dataSource: String? = nil, syncIdentifier: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func carbIntakeDeleteBySyncIdentifierWithRequestBuilder(dataSource: String, syncIdentifier: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
         let localVariablePath = "/api/v4/nutrition/carbs/by-sync-id"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "dataSource": (wrappedValue: dataSource?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
-            "syncIdentifier": (wrappedValue: syncIdentifier?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "dataSource": (wrappedValue: dataSource.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "syncIdentifier": (wrappedValue: syncIdentifier.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

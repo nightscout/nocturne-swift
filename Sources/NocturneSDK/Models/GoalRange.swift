@@ -7,12 +7,10 @@
 
 import Foundation
 
-/** The glucose a goal&#39;s fact counts, in mg/dL: a null Low counts every value below High, a null High every value above Low. */
 public struct GoalRange: Sendable, Codable, Hashable {
 
     public var low: Double?
     public var high: Double?
-    /** The person's own range changes over the day, so its bounds are its widest edges. */
     public var variesOverDay: Bool
 
     public init(low: Double? = nil, high: Double? = nil, variesOverDay: Bool) {

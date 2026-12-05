@@ -10,6 +10,7 @@ import Foundation
 /** IOB data at a specific point in time */
 public struct IobData: Sendable, Codable, Hashable {
 
+    /** Null while the IOB is unknown (Iob), and so are its parts. */
     public var total: Double?
     /** The bolus part of Total; null when a device reported the total without it. */
     public var bolus: Double?

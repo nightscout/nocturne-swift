@@ -11,15 +11,18 @@ public struct PlatformPolicyUpdate: Sendable, Codable, Hashable {
 
     public var allowOwnerSlugChange: Bool?
     public var restrictTeamCreationToAdmins: Bool?
+    public var peerPolicy: PeerPolicy?
 
-    public init(allowOwnerSlugChange: Bool? = nil, restrictTeamCreationToAdmins: Bool? = nil) {
+    public init(allowOwnerSlugChange: Bool? = nil, restrictTeamCreationToAdmins: Bool? = nil, peerPolicy: PeerPolicy? = nil) {
         self.allowOwnerSlugChange = allowOwnerSlugChange
         self.restrictTeamCreationToAdmins = restrictTeamCreationToAdmins
+        self.peerPolicy = peerPolicy
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case allowOwnerSlugChange
         case restrictTeamCreationToAdmins
+        case peerPolicy
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct PlatformPolicyUpdate: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(allowOwnerSlugChange, forKey: .allowOwnerSlugChange)
         try container.encodeIfPresent(restrictTeamCreationToAdmins, forKey: .restrictTeamCreationToAdmins)
+        try container.encodeIfPresent(peerPolicy, forKey: .peerPolicy)
     }
 }
 

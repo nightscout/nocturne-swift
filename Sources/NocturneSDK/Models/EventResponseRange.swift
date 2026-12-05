@@ -13,12 +13,16 @@ public struct EventResponseRange: Sendable, Codable, Hashable {
     public var to: Date?
     public var cohorts: [EventCohortResult]?
     public var events: [EventResponseEvent]?
+    public var mealAnnouncement: MealAnnouncementProfile?
+    public var cgmActivePercent: Double?
 
-    public init(from: Date? = nil, to: Date? = nil, cohorts: [EventCohortResult]? = nil, events: [EventResponseEvent]? = nil) {
+    public init(from: Date? = nil, to: Date? = nil, cohorts: [EventCohortResult]? = nil, events: [EventResponseEvent]? = nil, mealAnnouncement: MealAnnouncementProfile? = nil, cgmActivePercent: Double? = nil) {
         self.from = from
         self.to = to
         self.cohorts = cohorts
         self.events = events
+        self.mealAnnouncement = mealAnnouncement
+        self.cgmActivePercent = cgmActivePercent
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +30,8 @@ public struct EventResponseRange: Sendable, Codable, Hashable {
         case to
         case cohorts
         case events
+        case mealAnnouncement
+        case cgmActivePercent
     }
 
     // Encodable protocol methods
@@ -36,6 +42,8 @@ public struct EventResponseRange: Sendable, Codable, Hashable {
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(cohorts, forKey: .cohorts)
         try container.encodeIfPresent(events, forKey: .events)
+        try container.encodeIfPresent(mealAnnouncement, forKey: .mealAnnouncement)
+        try container.encodeIfPresent(cgmActivePercent, forKey: .cgmActivePercent)
     }
 }
 

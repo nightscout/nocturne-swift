@@ -14,13 +14,19 @@ public struct SettingsEvidenceRange: Sendable, Codable, Hashable {
     public var basal: [BasalEvidenceBlock]?
     public var isf: [IsfEvidenceBlock]?
     public var carbRatio: [CarbRatioEvidenceBlock]?
+    public var mealAnnouncement: MealAnnouncementProfile?
+    public var cgmActivePercent: Double?
+    public var insulinAction: SettingsEvidenceInsulinAction?
 
-    public init(from: Date? = nil, to: Date? = nil, basal: [BasalEvidenceBlock]? = nil, isf: [IsfEvidenceBlock]? = nil, carbRatio: [CarbRatioEvidenceBlock]? = nil) {
+    public init(from: Date? = nil, to: Date? = nil, basal: [BasalEvidenceBlock]? = nil, isf: [IsfEvidenceBlock]? = nil, carbRatio: [CarbRatioEvidenceBlock]? = nil, mealAnnouncement: MealAnnouncementProfile? = nil, cgmActivePercent: Double? = nil, insulinAction: SettingsEvidenceInsulinAction? = nil) {
         self.from = from
         self.to = to
         self.basal = basal
         self.isf = isf
         self.carbRatio = carbRatio
+        self.mealAnnouncement = mealAnnouncement
+        self.cgmActivePercent = cgmActivePercent
+        self.insulinAction = insulinAction
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -29,6 +35,9 @@ public struct SettingsEvidenceRange: Sendable, Codable, Hashable {
         case basal
         case isf
         case carbRatio
+        case mealAnnouncement
+        case cgmActivePercent
+        case insulinAction
     }
 
     // Encodable protocol methods
@@ -40,6 +49,9 @@ public struct SettingsEvidenceRange: Sendable, Codable, Hashable {
         try container.encodeIfPresent(basal, forKey: .basal)
         try container.encodeIfPresent(isf, forKey: .isf)
         try container.encodeIfPresent(carbRatio, forKey: .carbRatio)
+        try container.encodeIfPresent(mealAnnouncement, forKey: .mealAnnouncement)
+        try container.encodeIfPresent(cgmActivePercent, forKey: .cgmActivePercent)
+        try container.encodeIfPresent(insulinAction, forKey: .insulinAction)
     }
 }
 

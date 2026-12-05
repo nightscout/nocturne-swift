@@ -12,11 +12,11 @@ open class TranslationsAPI {
     /**
      Clear drafts
      
-     - parameter locale: (query)  (optional)
+     - parameter locale: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: Void
      */
-    open class func translationsClearDrafts(locale: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+    open class func translationsClearDrafts(locale: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
         return try await translationsClearDraftsWithRequestBuilder(locale: locale, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -29,18 +29,18 @@ open class TranslationsAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter locale: (query)  (optional)
+     - parameter locale: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<Void> 
      */
-    open class func translationsClearDraftsWithRequestBuilder(locale: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+    open class func translationsClearDraftsWithRequestBuilder(locale: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
         let localVariablePath = "/api/v4/translations/drafts"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "locale": (wrappedValue: locale?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "locale": (wrappedValue: locale.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
@@ -98,11 +98,11 @@ open class TranslationsAPI {
     /**
      Get drafts
      
-     - parameter locale: (query)  (optional)
+     - parameter locale: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: [TranslationDraft]
      */
-    open class func translationsGetDrafts(locale: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [TranslationDraft] {
+    open class func translationsGetDrafts(locale: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [TranslationDraft] {
         return try await translationsGetDraftsWithRequestBuilder(locale: locale, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -115,18 +115,18 @@ open class TranslationsAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter locale: (query)  (optional)
+     - parameter locale: (query)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<[TranslationDraft]> 
      */
-    open class func translationsGetDraftsWithRequestBuilder(locale: String? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[TranslationDraft]> {
+    open class func translationsGetDraftsWithRequestBuilder(locale: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[TranslationDraft]> {
         let localVariablePath = "/api/v4/translations/drafts"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
-            "locale": (wrappedValue: locale?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "locale": (wrappedValue: locale.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

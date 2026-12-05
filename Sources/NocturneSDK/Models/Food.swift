@@ -29,8 +29,9 @@ public struct Food: Sendable, Codable, Hashable {
     public var srvModified: Int64?
     public var srvCreated: Int64?
     public var isValid: Bool?
+    public var dataSource: String?
 
-    public init(id: String? = nil, type: String? = nil, category: String? = nil, subcategory: String? = nil, name: String? = nil, portion: Double? = nil, carbs: Double? = nil, fat: Double? = nil, protein: Double? = nil, energy: Double? = nil, gi: Int? = nil, unit: String? = nil, foods: [QuickPickFood]? = nil, hideafteruse: Bool? = nil, hidden: Bool? = nil, position: Int? = nil, createdAt: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, isValid: Bool? = nil) {
+    public init(id: String? = nil, type: String? = nil, category: String? = nil, subcategory: String? = nil, name: String? = nil, portion: Double? = nil, carbs: Double? = nil, fat: Double? = nil, protein: Double? = nil, energy: Double? = nil, gi: Int? = nil, unit: String? = nil, foods: [QuickPickFood]? = nil, hideafteruse: Bool? = nil, hidden: Bool? = nil, position: Int? = nil, createdAt: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, isValid: Bool? = nil, dataSource: String? = nil) {
         self.id = id
         self.type = type
         self.category = category
@@ -51,6 +52,7 @@ public struct Food: Sendable, Codable, Hashable {
         self.srvModified = srvModified
         self.srvCreated = srvCreated
         self.isValid = isValid
+        self.dataSource = dataSource
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -74,6 +76,7 @@ public struct Food: Sendable, Codable, Hashable {
         case srvModified
         case srvCreated
         case isValid
+        case dataSource = "data_source"
     }
 
     // Encodable protocol methods
@@ -100,6 +103,7 @@ public struct Food: Sendable, Codable, Hashable {
         try container.encodeIfPresent(srvModified, forKey: .srvModified)
         try container.encodeIfPresent(srvCreated, forKey: .srvCreated)
         try container.encodeIfPresent(isValid, forKey: .isValid)
+        try container.encodeIfPresent(dataSource, forKey: .dataSource)
     }
 }
 

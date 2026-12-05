@@ -13,5 +13,6 @@ public enum UploaderPlatform: String, Sendable, Codable, CaseIterable, CaseItera
     case ios = "ios"
     case desktop = "desktop"
     case web = "web"
+    case mobile = "mobile"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

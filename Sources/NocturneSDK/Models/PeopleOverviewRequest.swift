@@ -14,17 +14,21 @@ public struct PeopleOverviewRequest: Sendable, Codable, Hashable {
     public var group: String?
     public var rules: OverviewRuleSet?
     public var query: PeopleQuery?
+    /** Whether each person carries their goals in force (Goals); not when left out. */
+    public var goals: Bool?
 
-    public init(group: String? = nil, rules: OverviewRuleSet? = nil, query: PeopleQuery? = nil) {
+    public init(group: String? = nil, rules: OverviewRuleSet? = nil, query: PeopleQuery? = nil, goals: Bool? = nil) {
         self.group = group
         self.rules = rules
         self.query = query
+        self.goals = goals
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case group
         case rules
         case query
+        case goals
     }
 
     // Encodable protocol methods
@@ -34,6 +38,7 @@ public struct PeopleOverviewRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(group, forKey: .group)
         try container.encodeIfPresent(rules, forKey: .rules)
         try container.encodeIfPresent(query, forKey: .query)
+        try container.encodeIfPresent(goals, forKey: .goals)
     }
 }
 

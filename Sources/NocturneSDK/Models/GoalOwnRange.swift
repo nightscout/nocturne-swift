@@ -7,12 +7,10 @@
 
 import Foundation
 
-/** The person&#39;s own target range an own-range figure was measured against, in mg/dL. */
 public struct GoalOwnRange: Sendable, Codable, Hashable {
 
     public var low: Double
     public var high: Double
-    /** The range changes over the day, so its low and high are its widest edges. */
     public var variesOverDay: Bool
 
     public init(low: Double, high: Double, variesOverDay: Bool) {

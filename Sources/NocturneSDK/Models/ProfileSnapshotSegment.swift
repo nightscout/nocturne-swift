@@ -16,7 +16,7 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
     public var endMills: Int64?
     /** Duration of insulin action (hours). */
     public var dia: Double?
-    /** Scheduled basal rate (U/hr). */
+    /** Scheduled basal rate (U/hr); 0 where no basal schedule is in force, as the server's oref run takes it. */
     public var basal: Double?
     /** Insulin sensitivity (mg/dL per U). */
     public var sens: Double?

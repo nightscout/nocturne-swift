@@ -14,14 +14,16 @@ public struct DailyBasalBolusRatioResponse: Sendable, Codable, Hashable {
     public var averageBolusPercent: Double?
     public var averageTdd: Double?
     public var daysWithData: Int?
+    public var isBasalEstimated: Bool?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(dailyData: [DailyBasalBolusRatioData]? = nil, averageBasalPercent: Double? = nil, averageBolusPercent: Double? = nil, averageTdd: Double? = nil, daysWithData: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(dailyData: [DailyBasalBolusRatioData]? = nil, averageBasalPercent: Double? = nil, averageBolusPercent: Double? = nil, averageTdd: Double? = nil, daysWithData: Int? = nil, isBasalEstimated: Bool? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.dailyData = dailyData
         self.averageBasalPercent = averageBasalPercent
         self.averageBolusPercent = averageBolusPercent
         self.averageTdd = averageTdd
         self.daysWithData = daysWithData
+        self.isBasalEstimated = isBasalEstimated
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
     }
 
@@ -31,6 +33,7 @@ public struct DailyBasalBolusRatioResponse: Sendable, Codable, Hashable {
         case averageBolusPercent
         case averageTdd
         case daysWithData
+        case isBasalEstimated
         case timeZoneUnavailableReason
     }
 
@@ -43,6 +46,7 @@ public struct DailyBasalBolusRatioResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(averageBolusPercent, forKey: .averageBolusPercent)
         try container.encodeIfPresent(averageTdd, forKey: .averageTdd)
         try container.encodeIfPresent(daysWithData, forKey: .daysWithData)
+        try container.encodeIfPresent(isBasalEstimated, forKey: .isBasalEstimated)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
     }
 }

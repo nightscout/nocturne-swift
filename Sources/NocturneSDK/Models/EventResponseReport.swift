@@ -17,6 +17,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
     public var primaryRange: LoopAnalysisResolvedRange?
     public var comparisonRange: LoopAnalysisResolvedRange?
     public var appliedFilters: LoopAnalysisMasks?
+    public var appliedExercise: AppliedExerciseAdjustments?
     public var ignoredFilters: [String]?
     public var withheldSeries: [LoopAnalysisSeries]?
     public var profileNames: [String]?
@@ -26,10 +27,11 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
     public var limits: EventResponseLimits?
     public var slotMinutes: [Int]?
     public var backToStartMgdl: Double?
+    public var mealAnnouncementRules: MealAnnouncementRules?
     public var primary: EventResponseRange?
     public var comparison: EventResponseRange?
 
-    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, definition: EventResponseDefinition? = nil, unavailableAnchors: [EventUnavailableAnchor]? = nil, limits: EventResponseLimits? = nil, slotMinutes: [Int]? = nil, backToStartMgdl: Double? = nil, primary: EventResponseRange? = nil, comparison: EventResponseRange? = nil) {
+    public init(historyClamped: Bool? = nil, rangeOutsideHistory: Bool? = nil, narrowerThanHistoryWindow: Bool? = nil, historyWindowHours: Int? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil, primaryRange: LoopAnalysisResolvedRange? = nil, comparisonRange: LoopAnalysisResolvedRange? = nil, appliedFilters: LoopAnalysisMasks? = nil, appliedExercise: AppliedExerciseAdjustments? = nil, ignoredFilters: [String]? = nil, withheldSeries: [LoopAnalysisSeries]? = nil, profileNames: [String]? = nil, unavailableFilters: [LoopAnalysisUnavailableFilter]? = nil, definition: EventResponseDefinition? = nil, unavailableAnchors: [EventUnavailableAnchor]? = nil, limits: EventResponseLimits? = nil, slotMinutes: [Int]? = nil, backToStartMgdl: Double? = nil, mealAnnouncementRules: MealAnnouncementRules? = nil, primary: EventResponseRange? = nil, comparison: EventResponseRange? = nil) {
         self.historyClamped = historyClamped
         self.rangeOutsideHistory = rangeOutsideHistory
         self.narrowerThanHistoryWindow = narrowerThanHistoryWindow
@@ -38,6 +40,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         self.primaryRange = primaryRange
         self.comparisonRange = comparisonRange
         self.appliedFilters = appliedFilters
+        self.appliedExercise = appliedExercise
         self.ignoredFilters = ignoredFilters
         self.withheldSeries = withheldSeries
         self.profileNames = profileNames
@@ -47,6 +50,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         self.limits = limits
         self.slotMinutes = slotMinutes
         self.backToStartMgdl = backToStartMgdl
+        self.mealAnnouncementRules = mealAnnouncementRules
         self.primary = primary
         self.comparison = comparison
     }
@@ -60,6 +64,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         case primaryRange
         case comparisonRange
         case appliedFilters
+        case appliedExercise
         case ignoredFilters
         case withheldSeries
         case profileNames
@@ -69,6 +74,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         case limits
         case slotMinutes
         case backToStartMgdl
+        case mealAnnouncementRules
         case primary
         case comparison
     }
@@ -85,6 +91,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         try container.encodeIfPresent(primaryRange, forKey: .primaryRange)
         try container.encodeIfPresent(comparisonRange, forKey: .comparisonRange)
         try container.encodeIfPresent(appliedFilters, forKey: .appliedFilters)
+        try container.encodeIfPresent(appliedExercise, forKey: .appliedExercise)
         try container.encodeIfPresent(ignoredFilters, forKey: .ignoredFilters)
         try container.encodeIfPresent(withheldSeries, forKey: .withheldSeries)
         try container.encodeIfPresent(profileNames, forKey: .profileNames)
@@ -94,6 +101,7 @@ public struct EventResponseReport: Sendable, Codable, Hashable {
         try container.encodeIfPresent(limits, forKey: .limits)
         try container.encodeIfPresent(slotMinutes, forKey: .slotMinutes)
         try container.encodeIfPresent(backToStartMgdl, forKey: .backToStartMgdl)
+        try container.encodeIfPresent(mealAnnouncementRules, forKey: .mealAnnouncementRules)
         try container.encodeIfPresent(primary, forKey: .primary)
         try container.encodeIfPresent(comparison, forKey: .comparison)
     }

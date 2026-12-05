@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** Why a reader cannot set a goal, and can at most propose one. */
+/**  */
 public enum GoalSetRefusal: String, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
     case noWriteAccess = "NoWriteAccess"
     case notOwner = "NotOwner"

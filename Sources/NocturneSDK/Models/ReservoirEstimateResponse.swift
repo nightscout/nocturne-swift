@@ -16,7 +16,7 @@ public struct ReservoirEstimateResponse: Sendable, Codable, Hashable {
     public var units: Double?
     /** True when the value only proves the reservoir holds at least this much             (capped reading like \"50+\", or a bound overriding a lower estimate). */
     public var isLowerBound: Bool?
-    /** True when the value was projected from an older reading rather than             taken directly from the newest snapshot. */
+    /** True when the value was projected from an older reading rather than             taken directly from the newest snapshot, or when there is no basal schedule to count the             basal delivered since that reading. */
     public var isEstimated: Bool?
 
     public init(found: Bool? = nil, units: Double? = nil, isLowerBound: Bool? = nil, isEstimated: Bool? = nil) {

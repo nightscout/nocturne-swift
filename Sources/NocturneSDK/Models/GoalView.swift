@@ -7,7 +7,6 @@
 
 import Foundation
 
-/** A goal, its record, its chain of steps, and its progress for the reader. */
 public struct GoalView: Sendable, Codable, Hashable {
 
     public static let idRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -20,7 +19,6 @@ public struct GoalView: Sendable, Codable, Hashable {
     public var days: Int
     public var comparison: GoalComparison
     public var value: Double
-    /** The unit of Value: the fact's own, mg/dL for glucose; null for a fact without one. */
     public var unit: String?
     public var dueOn: Date?
     public var state: GoalState
@@ -30,25 +28,17 @@ public struct GoalView: Sendable, Codable, Hashable {
     public var agreedAt: Date?
     public var endedAt: Date?
     public var createdAt: Date
-    /** When the daily judging first found it met; null when it never has, or the reader cannot check its fact. */
     public var reachedAt: Date?
-    /** Who set, proposed, agreed to, declined, retired and replaced it, and when it was reached, newest first. */
     public var record: [GoalRecordEntry]
-    /** The goals this one follows and the goal itself, the first step first. */
     public var steps: [GoalStep]
     public var progress: GoalProgress?
     public var uncheckable: GoalUncheckableReason?
-    /** The scope the reader lacks, when Uncheckable is a missing scope. */
     public var missingScope: String?
-    /** Whether the reader may put the goal in force now: CannotAccept is null. */
     public var canAccept: Bool
-    /** The fact's label; the stored field name for a fact the engine no longer has. */
     public var label: String
     public var color: ChartColor?
-    /** The top of the pin's bar, in Unit; a figure above it draws at the top. Null for a fact the engine no longer has. */
     public var scaleMax: Double?
     public var range: GoalRange?
-    /** The goal is in force and its due date is before today on the person's calendar. It says nothing of whether the goal is met: Progress does. */
     public var overdue: Bool
     public var cannotAccept: GoalAcceptRefusal?
 

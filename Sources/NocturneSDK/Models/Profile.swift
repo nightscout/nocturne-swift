@@ -20,11 +20,23 @@ public struct Profile: Sendable, Codable, Hashable {
     public var units: String?
     public var store: [String: ProfileData]?
     public var enteredBy: String?
+    public var dataSource: String?
     public var loopSettings: LoopProfileSettings?
     public var isAPNSProduction: Bool?
+    public var deviceToken: String?
+    public var bundleIdentifier: String?
+    public var teamID: String?
+    public var expirationDate: JSONValue?
+    public var overridePresets: JSONValue?
+    public var remoteCommands: JSONValue?
+    public var profileEditLimits: JSONValue?
+    public var scheduledSwitches: JSONValue?
+    public var scheduledSwitchesFingerprint: String?
+    public var profileFingerprints: JSONValue?
+    public var NSCLIENT_ID: JSONValue?
     public var isExternallyManaged: Bool?
 
-    public init(id: String? = nil, defaultProfile: String? = nil, startDate: String? = nil, mills: Int64? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, createdAt: String? = nil, isValid: Bool? = nil, units: String? = nil, store: [String: ProfileData]? = nil, enteredBy: String? = nil, loopSettings: LoopProfileSettings? = nil, isAPNSProduction: Bool? = nil, isExternallyManaged: Bool? = nil) {
+    public init(id: String? = nil, defaultProfile: String? = nil, startDate: String? = nil, mills: Int64? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, createdAt: String? = nil, isValid: Bool? = nil, units: String? = nil, store: [String: ProfileData]? = nil, enteredBy: String? = nil, dataSource: String? = nil, loopSettings: LoopProfileSettings? = nil, isAPNSProduction: Bool? = nil, deviceToken: String? = nil, bundleIdentifier: String? = nil, teamID: String? = nil, expirationDate: JSONValue? = nil, overridePresets: JSONValue? = nil, remoteCommands: JSONValue? = nil, profileEditLimits: JSONValue? = nil, scheduledSwitches: JSONValue? = nil, scheduledSwitchesFingerprint: String? = nil, profileFingerprints: JSONValue? = nil, NSCLIENT_ID: JSONValue? = nil, isExternallyManaged: Bool? = nil) {
         self.id = id
         self.defaultProfile = defaultProfile
         self.startDate = startDate
@@ -36,8 +48,20 @@ public struct Profile: Sendable, Codable, Hashable {
         self.units = units
         self.store = store
         self.enteredBy = enteredBy
+        self.dataSource = dataSource
         self.loopSettings = loopSettings
         self.isAPNSProduction = isAPNSProduction
+        self.deviceToken = deviceToken
+        self.bundleIdentifier = bundleIdentifier
+        self.teamID = teamID
+        self.expirationDate = expirationDate
+        self.overridePresets = overridePresets
+        self.remoteCommands = remoteCommands
+        self.profileEditLimits = profileEditLimits
+        self.scheduledSwitches = scheduledSwitches
+        self.scheduledSwitchesFingerprint = scheduledSwitchesFingerprint
+        self.profileFingerprints = profileFingerprints
+        self.NSCLIENT_ID = NSCLIENT_ID
         self.isExternallyManaged = isExternallyManaged
     }
 
@@ -53,8 +77,20 @@ public struct Profile: Sendable, Codable, Hashable {
         case units
         case store
         case enteredBy
+        case dataSource = "data_source"
         case loopSettings
         case isAPNSProduction
+        case deviceToken
+        case bundleIdentifier
+        case teamID
+        case expirationDate
+        case overridePresets
+        case remoteCommands
+        case profileEditLimits
+        case scheduledSwitches
+        case scheduledSwitchesFingerprint
+        case profileFingerprints
+        case NSCLIENT_ID
         case isExternallyManaged
     }
 
@@ -73,8 +109,20 @@ public struct Profile: Sendable, Codable, Hashable {
         try container.encodeIfPresent(units, forKey: .units)
         try container.encodeIfPresent(store, forKey: .store)
         try container.encodeIfPresent(enteredBy, forKey: .enteredBy)
+        try container.encodeIfPresent(dataSource, forKey: .dataSource)
         try container.encodeIfPresent(loopSettings, forKey: .loopSettings)
         try container.encodeIfPresent(isAPNSProduction, forKey: .isAPNSProduction)
+        try container.encodeIfPresent(deviceToken, forKey: .deviceToken)
+        try container.encodeIfPresent(bundleIdentifier, forKey: .bundleIdentifier)
+        try container.encodeIfPresent(teamID, forKey: .teamID)
+        try container.encodeIfPresent(expirationDate, forKey: .expirationDate)
+        try container.encodeIfPresent(overridePresets, forKey: .overridePresets)
+        try container.encodeIfPresent(remoteCommands, forKey: .remoteCommands)
+        try container.encodeIfPresent(profileEditLimits, forKey: .profileEditLimits)
+        try container.encodeIfPresent(scheduledSwitches, forKey: .scheduledSwitches)
+        try container.encodeIfPresent(scheduledSwitchesFingerprint, forKey: .scheduledSwitchesFingerprint)
+        try container.encodeIfPresent(profileFingerprints, forKey: .profileFingerprints)
+        try container.encodeIfPresent(NSCLIENT_ID, forKey: .NSCLIENT_ID)
         try container.encodeIfPresent(isExternallyManaged, forKey: .isExternallyManaged)
     }
 }

@@ -72,7 +72,7 @@ open class TenantAPI {
     /**
      Attach oidc identity
      - POST /api/v4/admin/tenants/{id}/members/{subjectId}/credentials/oidc
-     - Attaches an OIDC identity to a member subject.
+     - Attaches an OIDC identity to a member subject. Returns 404 for a subject whose account is on another server, which holds no way to sign in here.
      - Bearer Token:
        - type: http
        - name: bearer
