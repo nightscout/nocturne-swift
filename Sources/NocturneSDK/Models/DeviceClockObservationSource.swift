@@ -9,7 +9,7 @@ import Foundation
 
 /**  */
 public enum DeviceClockObservationSource: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
+    case profile = 0
+    case uploadBatch = 1
     case unknownDefaultOpenApi = 11184809
 }

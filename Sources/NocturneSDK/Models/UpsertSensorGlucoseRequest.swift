@@ -37,6 +37,9 @@ public struct UpsertSensorGlucoseRequest: Sendable, Codable, Hashable {
     public var delta: Double?
     /** Received signal strength the uploader reported for the reading */
     public var rssi: Int?
+    public var quality: SensorGlucoseQuality?
+    /** The vendor's raw state behind Quality, e.g. G7:Errors/info2. */
+    public var sensorStatus: String?
     /** Whether this glucose value is smoothed or unsmoothed. Accepted values: \"Smoothed\", \"Unsmoothed\". Case-insensitive. Null for unknown. */
     public var glucoseProcessing: String?
     /** Smoothed glucose value in mg/dL, when known. */
@@ -46,7 +49,7 @@ public struct UpsertSensorGlucoseRequest: Sendable, Codable, Hashable {
     /** Upstream record identifier within DataSource. A create whose pair matches a stored reading updates it in place, so a re-upload does not duplicate it. Ignored on update: the stored value is kept. */
     public var syncIdentifier: String?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, patientDeviceId: String? = nil, app: String? = nil, dataSource: String? = nil, mgdl: Double? = nil, direction: GlucoseDirection? = nil, trendRate: Double? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, delta: Double? = nil, rssi: Int? = nil, glucoseProcessing: String? = nil, smoothedMgdl: Double? = nil, unsmoothedMgdl: Double? = nil, syncIdentifier: String? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, patientDeviceId: String? = nil, app: String? = nil, dataSource: String? = nil, mgdl: Double? = nil, direction: GlucoseDirection? = nil, trendRate: Double? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, delta: Double? = nil, rssi: Int? = nil, quality: SensorGlucoseQuality? = nil, sensorStatus: String? = nil, glucoseProcessing: String? = nil, smoothedMgdl: Double? = nil, unsmoothedMgdl: Double? = nil, syncIdentifier: String? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
@@ -61,6 +64,8 @@ public struct UpsertSensorGlucoseRequest: Sendable, Codable, Hashable {
         self.unfiltered = unfiltered
         self.delta = delta
         self.rssi = rssi
+        self.quality = quality
+        self.sensorStatus = sensorStatus
         self.glucoseProcessing = glucoseProcessing
         self.smoothedMgdl = smoothedMgdl
         self.unsmoothedMgdl = unsmoothedMgdl
@@ -82,6 +87,8 @@ public struct UpsertSensorGlucoseRequest: Sendable, Codable, Hashable {
         case unfiltered
         case delta
         case rssi
+        case quality
+        case sensorStatus
         case glucoseProcessing
         case smoothedMgdl
         case unsmoothedMgdl
@@ -106,6 +113,8 @@ public struct UpsertSensorGlucoseRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(unfiltered, forKey: .unfiltered)
         try container.encodeIfPresent(delta, forKey: .delta)
         try container.encodeIfPresent(rssi, forKey: .rssi)
+        try container.encodeIfPresent(quality, forKey: .quality)
+        try container.encodeIfPresent(sensorStatus, forKey: .sensorStatus)
         try container.encodeIfPresent(glucoseProcessing, forKey: .glucoseProcessing)
         try container.encodeIfPresent(smoothedMgdl, forKey: .smoothedMgdl)
         try container.encodeIfPresent(unsmoothedMgdl, forKey: .unsmoothedMgdl)

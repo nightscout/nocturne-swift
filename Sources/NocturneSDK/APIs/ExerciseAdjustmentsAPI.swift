@@ -64,7 +64,7 @@ open class ExerciseAdjustmentsAPI {
     /**
      Save exercise adjustments
      - PUT /api/v4/loop-analysis/exercise-adjustments
-     - Replaces the identities Loop Analysis counts as exercise with marked; an empty list keeps only exercise spans. Needs tenant.settings.
+     - Replaces the identities Loop Analysis counts as exercise with marked, and the overrides it leaves out with notExercise. Empty lists keep only exercise spans and overrides named like exercise. Needs tenant.settings.
      - Bearer Token:
        - type: http
        - name: bearer

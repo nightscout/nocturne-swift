@@ -14,14 +14,16 @@ public struct ReportAnalysisResult: Sendable, Codable, Hashable {
     public var hourlyBandThresholds: GlycemicThresholds?
     public var contributingDevices: [ContributingDevice]?
     public var personalRange: PersonalRangeTimeInRange?
+    public var personalTargetSteps: [PersonalTargetStep]?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(analysis: ExtendedGlucoseAnalytics? = nil, averagedStats: [AveragedStats]? = nil, hourlyBandThresholds: GlycemicThresholds? = nil, contributingDevices: [ContributingDevice]? = nil, personalRange: PersonalRangeTimeInRange? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(analysis: ExtendedGlucoseAnalytics? = nil, averagedStats: [AveragedStats]? = nil, hourlyBandThresholds: GlycemicThresholds? = nil, contributingDevices: [ContributingDevice]? = nil, personalRange: PersonalRangeTimeInRange? = nil, personalTargetSteps: [PersonalTargetStep]? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
         self.analysis = analysis
         self.averagedStats = averagedStats
         self.hourlyBandThresholds = hourlyBandThresholds
         self.contributingDevices = contributingDevices
         self.personalRange = personalRange
+        self.personalTargetSteps = personalTargetSteps
         self.timeZoneUnavailableReason = timeZoneUnavailableReason
     }
 
@@ -31,6 +33,7 @@ public struct ReportAnalysisResult: Sendable, Codable, Hashable {
         case hourlyBandThresholds
         case contributingDevices
         case personalRange
+        case personalTargetSteps
         case timeZoneUnavailableReason
     }
 
@@ -43,6 +46,7 @@ public struct ReportAnalysisResult: Sendable, Codable, Hashable {
         try container.encodeIfPresent(hourlyBandThresholds, forKey: .hourlyBandThresholds)
         try container.encodeIfPresent(contributingDevices, forKey: .contributingDevices)
         try container.encodeIfPresent(personalRange, forKey: .personalRange)
+        try container.encodeIfPresent(personalTargetSteps, forKey: .personalTargetSteps)
         try container.encodeIfPresent(timeZoneUnavailableReason, forKey: .timeZoneUnavailableReason)
     }
 }

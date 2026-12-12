@@ -20,7 +20,7 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
     public var patientDeviceId: String?
     /** Name of the application that submitted this record. */
     public var app: String?
-    /** Upstream data source identifier; required when SyncIdentifier is supplied. */
+    /** Upstream data source identifier. */
     public var dataSource: String?
     /** Total insulin amount in units. */
     public var insulin: Double?
@@ -32,8 +32,6 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
     public var automatic: Bool?
     /** Extended/square bolus duration in minutes. */
     public var duration: Double?
-    /** Upstream sync identifier for deduplication, paired with DataSource. */
-    public var syncIdentifier: String?
     /** Type or brand of insulin used (e.g. \"Humalog\", \"NovoRapid\"). */
     public var insulinType: String?
     /** Optional reference to a PatientInsulin. When provided, the server resolves it to a TreatmentInsulinContext snapshot and overwrites InsulinType with the insulin's name. */
@@ -47,7 +45,7 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
     /** Correlation identifier for grouping related events. */
     public var correlationId: String?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, patientDeviceId: String? = nil, app: String? = nil, dataSource: String? = nil, insulin: Double? = nil, programmed: Double? = nil, delivered: Double? = nil, automatic: Bool? = nil, duration: Double? = nil, syncIdentifier: String? = nil, insulinType: String? = nil, patientInsulinId: String? = nil, unabsorbed: Double? = nil, bolusCalculationId: String? = nil, apsSnapshotId: String? = nil, correlationId: String? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, patientDeviceId: String? = nil, app: String? = nil, dataSource: String? = nil, insulin: Double? = nil, programmed: Double? = nil, delivered: Double? = nil, automatic: Bool? = nil, duration: Double? = nil, insulinType: String? = nil, patientInsulinId: String? = nil, unabsorbed: Double? = nil, bolusCalculationId: String? = nil, apsSnapshotId: String? = nil, correlationId: String? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
@@ -59,7 +57,6 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
         self.delivered = delivered
         self.automatic = automatic
         self.duration = duration
-        self.syncIdentifier = syncIdentifier
         self.insulinType = insulinType
         self.patientInsulinId = patientInsulinId
         self.unabsorbed = unabsorbed
@@ -80,7 +77,6 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
         case delivered
         case automatic
         case duration
-        case syncIdentifier
         case insulinType
         case patientInsulinId
         case unabsorbed
@@ -104,7 +100,6 @@ public struct UpdateBolusRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(delivered, forKey: .delivered)
         try container.encodeIfPresent(automatic, forKey: .automatic)
         try container.encodeIfPresent(duration, forKey: .duration)
-        try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
         try container.encodeIfPresent(insulinType, forKey: .insulinType)
         try container.encodeIfPresent(patientInsulinId, forKey: .patientInsulinId)
         try container.encodeIfPresent(unabsorbed, forKey: .unabsorbed)

@@ -13,9 +13,9 @@ open class TransmitterStatusAPI {
      Get transmitter status
      
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: TransmitterStatus?
+     - returns: CurrentTransmitterStatusResponse
      */
-    open class func transmitterStatusGetTransmitterStatus(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TransmitterStatus? {
+    open class func transmitterStatusGetTransmitterStatus(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> CurrentTransmitterStatusResponse {
         return try await transmitterStatusGetTransmitterStatusWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -30,9 +30,9 @@ open class TransmitterStatusAPI {
        - type: oauth2
        - name: oauth2
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<TransmitterStatus?> 
+     - returns: RequestBuilder<CurrentTransmitterStatusResponse> 
      */
-    open class func transmitterStatusGetTransmitterStatusWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TransmitterStatus?> {
+    open class func transmitterStatusGetTransmitterStatusWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<CurrentTransmitterStatusResponse> {
         let localVariablePath = "/api/v4/device-status/transmitter"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -45,7 +45,7 @@ open class TransmitterStatusAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<TransmitterStatus?>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<CurrentTransmitterStatusResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

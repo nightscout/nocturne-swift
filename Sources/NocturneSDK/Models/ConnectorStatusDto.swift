@@ -28,6 +28,7 @@ public struct ConnectorStatusDto: Sendable, Codable, Hashable {
     public var state: String?
     /** Optional message providing detail about the current state (e.g. error description). */
     public var stateMessage: String?
+    public var writeBackPause: ConnectorWriteBackPause?
     /** Whether the connector is considered healthy based on recent sync activity. */
     public var isHealthy: Bool?
     /** When the connector last attempted to sync */
@@ -47,7 +48,7 @@ public struct ConnectorStatusDto: Sendable, Codable, Hashable {
     /** Breakdown of items processed in the last 24 hours by data type Keys are data type names (e.g., \"Glucose\", \"Treatments\", \"Food\") */
     public var itemsLast24HoursBreakdown: [String: Int]?
 
-    public init(id: String? = nil, name: String? = nil, status: String? = nil, totalEntries: Int64? = nil, totalEntriesWindowDays: Int? = nil, lastEntryTime: Date? = nil, entriesLast24Hours: Int? = nil, state: String? = nil, stateMessage: String? = nil, isHealthy: Bool? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorAt: Date? = nil, isEnabled: Bool? = nil, hasDatabaseConfig: Bool? = nil, hasSecrets: Bool? = nil, totalItemsBreakdown: [String: Int64]? = nil, itemsLast24HoursBreakdown: [String: Int]? = nil) {
+    public init(id: String? = nil, name: String? = nil, status: String? = nil, totalEntries: Int64? = nil, totalEntriesWindowDays: Int? = nil, lastEntryTime: Date? = nil, entriesLast24Hours: Int? = nil, state: String? = nil, stateMessage: String? = nil, writeBackPause: ConnectorWriteBackPause? = nil, isHealthy: Bool? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorAt: Date? = nil, isEnabled: Bool? = nil, hasDatabaseConfig: Bool? = nil, hasSecrets: Bool? = nil, totalItemsBreakdown: [String: Int64]? = nil, itemsLast24HoursBreakdown: [String: Int]? = nil) {
         self.id = id
         self.name = name
         self.status = status
@@ -57,6 +58,7 @@ public struct ConnectorStatusDto: Sendable, Codable, Hashable {
         self.entriesLast24Hours = entriesLast24Hours
         self.state = state
         self.stateMessage = stateMessage
+        self.writeBackPause = writeBackPause
         self.isHealthy = isHealthy
         self.lastSyncAttempt = lastSyncAttempt
         self.lastSuccessfulSync = lastSuccessfulSync
@@ -78,6 +80,7 @@ public struct ConnectorStatusDto: Sendable, Codable, Hashable {
         case entriesLast24Hours
         case state
         case stateMessage
+        case writeBackPause
         case isHealthy
         case lastSyncAttempt
         case lastSuccessfulSync
@@ -102,6 +105,7 @@ public struct ConnectorStatusDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(entriesLast24Hours, forKey: .entriesLast24Hours)
         try container.encodeIfPresent(state, forKey: .state)
         try container.encodeIfPresent(stateMessage, forKey: .stateMessage)
+        try container.encodeIfPresent(writeBackPause, forKey: .writeBackPause)
         try container.encodeIfPresent(isHealthy, forKey: .isHealthy)
         try container.encodeIfPresent(lastSyncAttempt, forKey: .lastSyncAttempt)
         try container.encodeIfPresent(lastSuccessfulSync, forKey: .lastSuccessfulSync)

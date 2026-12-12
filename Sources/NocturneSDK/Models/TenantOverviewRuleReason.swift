@@ -16,6 +16,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
     public var field: String?
     public var label: String?
     public var unit: String?
+    public var glucose: FlagFactGlucose?
     public var range: String?
     public var value: Double?
     public var comparison: FlagRuleComparison?
@@ -25,8 +26,9 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
     public var to: Date?
     public var bound: TenantOverviewRuleBound?
     public var coverage: Double?
+    public var band: TenantOverviewRuleBand?
 
-    public init(ruleId: String? = nil, source: FlagRuleSource? = nil, team: TenantOverviewRuleTeam? = nil, dataset: String? = nil, field: String? = nil, label: String? = nil, unit: String? = nil, range: String? = nil, value: Double? = nil, comparison: FlagRuleComparison? = nil, ruleValue: Double? = nil, days: Int? = nil, from: Date? = nil, to: Date? = nil, bound: TenantOverviewRuleBound? = nil, coverage: Double? = nil) {
+    public init(ruleId: String? = nil, source: FlagRuleSource? = nil, team: TenantOverviewRuleTeam? = nil, dataset: String? = nil, field: String? = nil, label: String? = nil, unit: String? = nil, glucose: FlagFactGlucose? = nil, range: String? = nil, value: Double? = nil, comparison: FlagRuleComparison? = nil, ruleValue: Double? = nil, days: Int? = nil, from: Date? = nil, to: Date? = nil, bound: TenantOverviewRuleBound? = nil, coverage: Double? = nil, band: TenantOverviewRuleBand? = nil) {
         self.ruleId = ruleId
         self.source = source
         self.team = team
@@ -34,6 +36,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         self.field = field
         self.label = label
         self.unit = unit
+        self.glucose = glucose
         self.range = range
         self.value = value
         self.comparison = comparison
@@ -43,6 +46,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         self.to = to
         self.bound = bound
         self.coverage = coverage
+        self.band = band
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -53,6 +57,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         case field
         case label
         case unit
+        case glucose
         case range
         case value
         case comparison
@@ -62,6 +67,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         case to
         case bound
         case coverage
+        case band
     }
 
     // Encodable protocol methods
@@ -75,6 +81,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         try container.encodeIfPresent(field, forKey: .field)
         try container.encodeIfPresent(label, forKey: .label)
         try container.encodeIfPresent(unit, forKey: .unit)
+        try container.encodeIfPresent(glucose, forKey: .glucose)
         try container.encodeIfPresent(range, forKey: .range)
         try container.encodeIfPresent(value, forKey: .value)
         try container.encodeIfPresent(comparison, forKey: .comparison)
@@ -84,6 +91,7 @@ public struct TenantOverviewRuleReason: Sendable, Codable, Hashable {
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(bound, forKey: .bound)
         try container.encodeIfPresent(coverage, forKey: .coverage)
+        try container.encodeIfPresent(band, forKey: .band)
     }
 }
 

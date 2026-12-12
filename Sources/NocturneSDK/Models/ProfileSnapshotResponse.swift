@@ -14,7 +14,7 @@ public struct ProfileSnapshotResponse: Sendable, Codable, Hashable {
     public var fetchedAtMills: Int64?
     /** Ascending, contiguous, gap/overlap-free segments covering [now, now+24h). */
     public var segments: [ProfileSnapshotSegment]?
-    /** True when the tenant has no therapy data, so basal, sensitivity, carb ratio and targets are defaults; a client sends no targets to its alert engine for it, as the server leaves them absent. */
+    /** Always false. A tenant with no therapy data has no carb ratio, so it gets no snapshot; the field stays for devices that read it. */
     public var usesDefaults: Bool?
 
     public init(fetchedAtMills: Int64? = nil, segments: [ProfileSnapshotSegment]? = nil, usesDefaults: Bool? = nil) {

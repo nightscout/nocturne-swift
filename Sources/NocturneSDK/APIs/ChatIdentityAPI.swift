@@ -65,7 +65,7 @@ open class ChatIdentityAPI {
     /**
      Get links
      - GET /api/v4/chat-identity
-     - List active chat identity links for the current tenant, including other members' links. The chat account ID is withheld on other members' links, and the default-link label is filled in only for the caller's own.
+     - List the chat identity links for the current tenant, including other members' links. The chat account ID is withheld on other members' links, and the default-link label is filled in only for the caller's own.
      - Bearer Token:
        - type: http
        - name: bearer

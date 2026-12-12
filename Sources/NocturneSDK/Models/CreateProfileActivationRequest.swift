@@ -10,6 +10,9 @@ import Foundation
 /** A profile switch a person records in Nocturne, starting now. */
 public struct CreateProfileActivationRequest: Sendable, Codable, Hashable {
 
+    public static let percentageRule = NumericRule<Int>(minimum: 30, exclusiveMinimum: false, maximum: 250, exclusiveMaximum: false, multipleOf: nil)
+    public static let timeshiftHoursRule = NumericRule<Int>(minimum: -23, exclusiveMinimum: false, maximum: 23, exclusiveMaximum: false, multipleOf: nil)
+    public static let durationMinutesRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 10080, exclusiveMaximum: false, multipleOf: nil)
     /** A profile in the profile store, by exact name. */
     public var baseProfileName: String?
     public var percentage: Int?

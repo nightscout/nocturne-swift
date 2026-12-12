@@ -47,6 +47,8 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
     public var sensitivityRatio: Double?
     /** Whether the algorithm's suggestion was enacted (confirmed by pump) */
     public var enacted: Bool?
+    /** Whether the loop was closed at this cycle: false when it was open, true when closed. Leave it out to keep the value already stored, or to leave a new row unknown, which reads as closed. Ignored for Loop, whose value is stamped from its dosing setting. */
+    public var closedLoop: Bool?
     /** Enacted temp basal rate in U/hr */
     public var enactedRate: Double?
     /** Enacted temp basal duration in minutes */
@@ -76,7 +78,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
     /** Catch-all for fields not mapped to dedicated columns */
     public var additionalProperties: [String: JSONValue]?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, correlationId: String? = nil, aidAlgorithm: AidAlgorithm? = nil, aidVersion: String? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, loopJson: String? = nil, overrideJson: String? = nil, additionalProperties: [String: JSONValue]? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, correlationId: String? = nil, aidAlgorithm: AidAlgorithm? = nil, aidVersion: String? = nil, iob: Double? = nil, basalIob: Double? = nil, bolusIob: Double? = nil, cob: Double? = nil, currentBg: Double? = nil, eventualBg: Double? = nil, targetBg: Double? = nil, recommendedBolus: Double? = nil, sensitivityRatio: Double? = nil, enacted: Bool? = nil, closedLoop: Bool? = nil, enactedRate: Double? = nil, enactedDuration: Int? = nil, enactedBolusVolume: Double? = nil, suggestedJson: String? = nil, enactedJson: String? = nil, predictedDefaultJson: String? = nil, predictedIobJson: String? = nil, predictedZtJson: String? = nil, predictedCobJson: String? = nil, predictedUamJson: String? = nil, predictedStartTimestamp: Date? = nil, loopJson: String? = nil, overrideJson: String? = nil, additionalProperties: [String: JSONValue]? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
@@ -96,6 +98,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         self.recommendedBolus = recommendedBolus
         self.sensitivityRatio = sensitivityRatio
         self.enacted = enacted
+        self.closedLoop = closedLoop
         self.enactedRate = enactedRate
         self.enactedDuration = enactedDuration
         self.enactedBolusVolume = enactedBolusVolume
@@ -132,6 +135,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         case recommendedBolus
         case sensitivityRatio
         case enacted
+        case closedLoop
         case enactedRate
         case enactedDuration
         case enactedBolusVolume
@@ -171,6 +175,7 @@ public struct UpsertApsSnapshotRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(recommendedBolus, forKey: .recommendedBolus)
         try container.encodeIfPresent(sensitivityRatio, forKey: .sensitivityRatio)
         try container.encodeIfPresent(enacted, forKey: .enacted)
+        try container.encodeIfPresent(closedLoop, forKey: .closedLoop)
         try container.encodeIfPresent(enactedRate, forKey: .enactedRate)
         try container.encodeIfPresent(enactedDuration, forKey: .enactedDuration)
         try container.encodeIfPresent(enactedBolusVolume, forKey: .enactedBolusVolume)

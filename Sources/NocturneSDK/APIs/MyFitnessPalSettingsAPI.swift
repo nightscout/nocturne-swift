@@ -10,17 +10,17 @@ import Foundation
 open class MyFitnessPalSettingsAPI {
 
     /**
-     Get settings
+     Get my fitness pal settings
      
      - parameter apiConfiguration: The configuration for the http request.
      - returns: MyFitnessPalMatchingSettings
      */
-    open class func myFitnessPalSettingsGetSettings(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> MyFitnessPalMatchingSettings {
-        return try await myFitnessPalSettingsGetSettingsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    open class func myFitnessPalSettingsGetMyFitnessPalSettings(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> MyFitnessPalMatchingSettings {
+        return try await myFitnessPalSettingsGetMyFitnessPalSettingsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
-     Get settings
+     Get my fitness pal settings
      - GET /api/v4/connectors/myfitnesspal/settings
      - Get global MyFitnessPal matching settings.
      - Bearer Token:
@@ -32,7 +32,7 @@ open class MyFitnessPalSettingsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<MyFitnessPalMatchingSettings> 
      */
-    open class func myFitnessPalSettingsGetSettingsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<MyFitnessPalMatchingSettings> {
+    open class func myFitnessPalSettingsGetMyFitnessPalSettingsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<MyFitnessPalMatchingSettings> {
         let localVariablePath = "/api/v4/connectors/myfitnesspal/settings"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -51,18 +51,18 @@ open class MyFitnessPalSettingsAPI {
     }
 
     /**
-     Save settings
+     Save my fitness pal settings
      
      - parameter myFitnessPalMatchingSettings: (body)  
      - parameter apiConfiguration: The configuration for the http request.
      - returns: MyFitnessPalMatchingSettings
      */
-    open class func myFitnessPalSettingsSaveSettings(myFitnessPalMatchingSettings: MyFitnessPalMatchingSettings, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> MyFitnessPalMatchingSettings {
-        return try await myFitnessPalSettingsSaveSettingsWithRequestBuilder(myFitnessPalMatchingSettings: myFitnessPalMatchingSettings, apiConfiguration: apiConfiguration).execute().body
+    open class func myFitnessPalSettingsSaveMyFitnessPalSettings(myFitnessPalMatchingSettings: MyFitnessPalMatchingSettings, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> MyFitnessPalMatchingSettings {
+        return try await myFitnessPalSettingsSaveMyFitnessPalSettingsWithRequestBuilder(myFitnessPalMatchingSettings: myFitnessPalMatchingSettings, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
-     Save settings
+     Save my fitness pal settings
      - PUT /api/v4/connectors/myfitnesspal/settings
      - Update global MyFitnessPal matching settings.
      - Bearer Token:
@@ -75,7 +75,7 @@ open class MyFitnessPalSettingsAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<MyFitnessPalMatchingSettings> 
      */
-    open class func myFitnessPalSettingsSaveSettingsWithRequestBuilder(myFitnessPalMatchingSettings: MyFitnessPalMatchingSettings, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<MyFitnessPalMatchingSettings> {
+    open class func myFitnessPalSettingsSaveMyFitnessPalSettingsWithRequestBuilder(myFitnessPalMatchingSettings: MyFitnessPalMatchingSettings, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<MyFitnessPalMatchingSettings> {
         let localVariablePath = "/api/v4/connectors/myfitnesspal/settings"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: myFitnessPalMatchingSettings, codableHelper: apiConfiguration.codableHelper)

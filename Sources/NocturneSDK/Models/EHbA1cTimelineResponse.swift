@@ -9,12 +9,16 @@ import Foundation
 
 public struct EHbA1cTimelineResponse: Sendable, Codable, Hashable {
 
+    public var sensorReadingCount: Int?
+    public var meterReadingCount: Int?
     public var a1cReferences: A1cDisplayReferences?
     public var year: Int?
     public var points: [EHbA1cPoint]?
     public var timeZoneUnavailableReason: TimeZoneUnavailableReason?
 
-    public init(a1cReferences: A1cDisplayReferences? = nil, year: Int? = nil, points: [EHbA1cPoint]? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+    public init(sensorReadingCount: Int? = nil, meterReadingCount: Int? = nil, a1cReferences: A1cDisplayReferences? = nil, year: Int? = nil, points: [EHbA1cPoint]? = nil, timeZoneUnavailableReason: TimeZoneUnavailableReason? = nil) {
+        self.sensorReadingCount = sensorReadingCount
+        self.meterReadingCount = meterReadingCount
         self.a1cReferences = a1cReferences
         self.year = year
         self.points = points
@@ -22,6 +26,8 @@ public struct EHbA1cTimelineResponse: Sendable, Codable, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case sensorReadingCount
+        case meterReadingCount
         case a1cReferences
         case year
         case points
@@ -32,6 +38,8 @@ public struct EHbA1cTimelineResponse: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(sensorReadingCount, forKey: .sensorReadingCount)
+        try container.encodeIfPresent(meterReadingCount, forKey: .meterReadingCount)
         try container.encodeIfPresent(a1cReferences, forKey: .a1cReferences)
         try container.encodeIfPresent(year, forKey: .year)
         try container.encodeIfPresent(points, forKey: .points)

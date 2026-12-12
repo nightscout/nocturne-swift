@@ -12,7 +12,7 @@ open class StatisticsAPI {
     /**
      Analyze glucose data
      
-     - parameter glucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, and configuration 
+     - parameter glucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, and carb intakes. The result is judged by the person&#39;s target group. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: GlucoseAnalytics
      */
@@ -30,7 +30,7 @@ open class StatisticsAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter glucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, and configuration 
+     - parameter glucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, and carb intakes. The result is judged by the person&#39;s target group. 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<GlucoseAnalytics> 
      */
@@ -55,7 +55,7 @@ open class StatisticsAPI {
     /**
      Analyze glucose data extended
      
-     - parameter extendedGlucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, population type, and configuration 
+     - parameter extendedGlucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, and an optional population type 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ExtendedGlucoseAnalytics
      */
@@ -73,7 +73,7 @@ open class StatisticsAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter extendedGlucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, population type, and configuration 
+     - parameter extendedGlucoseAnalyticsRequest: (body) Request containing sensor glucose readings, boluses, carb intakes, and an optional population type 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ExtendedGlucoseAnalytics> 
      */
@@ -98,7 +98,7 @@ open class StatisticsAPI {
     /**
      Assess against targets
      
-     - parameter clinicalAssessmentRequest: (body) Request containing analytics and population type 
+     - parameter clinicalAssessmentRequest: (body) Request containing the analytics to assess 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ClinicalTargetAssessment
      */
@@ -109,14 +109,14 @@ open class StatisticsAPI {
     /**
      Assess against targets
      - POST /api/v4/Statistics/clinical-assessment
-     - Assess glucose data against clinical targets for a specific population
+     - Assess glucose data against the clinical targets of the person's target group
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter clinicalAssessmentRequest: (body) Request containing analytics and population type 
+     - parameter clinicalAssessmentRequest: (body) Request containing the analytics to assess 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ClinicalTargetAssessment> 
      */
@@ -577,7 +577,7 @@ open class StatisticsAPI {
     /**
      Calculate time in range
      
-     - parameter timeInRangeRequest: (body) Request containing entries and optional thresholds 
+     - parameter timeInRangeRequest: (body) Request containing entries 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: TimeInRangeMetrics
      */
@@ -588,14 +588,14 @@ open class StatisticsAPI {
     /**
      Calculate time in range
      - POST /api/v4/Statistics/time-in-range
-     - Calculate time in range metrics
+     - Calculate time in range metrics, judged by the person's target group
      - Bearer Token:
        - type: http
        - name: bearer
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter timeInRangeRequest: (body) Request containing entries and optional thresholds 
+     - parameter timeInRangeRequest: (body) Request containing entries 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<TimeInRangeMetrics> 
      */
@@ -804,7 +804,7 @@ open class StatisticsAPI {
     /**
      Get clinical targets
      
-     - parameter population: (path) Population type (Type1Adult, Type2Adult, Elderly, Pregnancy, etc.) 
+     - parameter population: (path) Population type: Type1Adult (0), Elderly (3), Pregnancy (4) or PregnancyType1 (5), by name or number 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ClinicalTargets
      */
@@ -822,7 +822,7 @@ open class StatisticsAPI {
      - OAuth:
        - type: oauth2
        - name: oauth2
-     - parameter population: (path) Population type (Type1Adult, Type2Adult, Elderly, Pregnancy, etc.) 
+     - parameter population: (path) Population type: Type1Adult (0), Elderly (3), Pregnancy (4) or PregnancyType1 (5), by name or number 
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ClinicalTargets> 
      */
@@ -892,6 +892,55 @@ open class StatisticsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<DailyBasalBolusRatioResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Get excluded time
+     
+     - parameter startDate: (query) Start of the period (inclusive, UTC). 
+     - parameter endDate: (query) End of the period (exclusive, UTC). 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ExcludedTimeSummary
+     */
+    open class func statisticsGetExcludedTime(startDate: Date, endDate: Date, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ExcludedTimeSummary {
+        return try await statisticsGetExcludedTimeWithRequestBuilder(startDate: startDate, endDate: endDate, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get excluded time
+     - GET /api/v4/Statistics/excluded-time
+     - The time in [startDate, endDate), up to now, that statistics leave out, so a report can say how much of its period its figures do not use.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter startDate: (query) Start of the period (inclusive, UTC). 
+     - parameter endDate: (query) End of the period (exclusive, UTC). 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ExcludedTimeSummary> 
+     */
+    open class func statisticsGetExcludedTimeWithRequestBuilder(startDate: Date, endDate: Date, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ExcludedTimeSummary> {
+        let localVariablePath = "/api/v4/Statistics/excluded-time"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "startDate": (wrappedValue: startDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "endDate": (wrappedValue: endDate.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ExcludedTimeSummary>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -1059,7 +1108,7 @@ open class StatisticsAPI {
     /**
      Get multi period statistics
      - GET /api/v4/Statistics/periods
-     - Gets comprehensive statistics for multiple time periods (1, 3, 7, 30, and 90 days). Reads sensor glucose, bolus, carb, and temp-basal data for the 90-day window once and slices each period from it, computes GlucoseAnalytics, TreatmentSummary, and InsulinDeliveryStatistics, and caches the result for 5 minutes. Profile basal stands in for the time a period's temp basals leave uncovered. GMI reliability is assessed per period against a recommended-days minimum suited to the period's length. Each response is narrowed to the caller's read scopes.
+     - Gets comprehensive statistics for multiple time periods (1, 3, 7, 30, and 90 days). Reads sensor glucose, bolus, carb, and temp-basal data for the 90-day window once and slices each period from it, computes GlucoseAnalytics, TreatmentSummary, and InsulinDeliveryStatistics, and caches the result for 5 minutes. Profile basal stands in for the time a period's temp basals leave uncovered. GMI reliability is assessed per period against a recommended-days minimum suited to the period's length. Time in range is judged by the person's target group, which a public share never reads (it gets the default 70-180 group). Each response is narrowed to the caller's read scopes.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -1200,7 +1249,7 @@ open class StatisticsAPI {
      
      - parameter startDate: (query) Start of the window (inclusive, UTC). 
      - parameter endDate: (query) End of the window (exclusive, UTC). 
-     - parameter population: (query) Diabetes population for clinical target assessment. Defaults to Type 1 adult. (optional)
+     - parameter population: (query) Diabetes population for clinical target assessment. Defaults to the person&#39;s target group. (optional)
      - parameter patientDeviceId: (query) Restricts glucose to readings from this one patient device,             in place of the canonical stream selected across all devices. Boluses and carb intakes are             not filtered. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ReportAnalysisResult
@@ -1212,7 +1261,7 @@ open class StatisticsAPI {
     /**
      Get range analytics
      - GET /api/v4/Statistics/range-analytics
-     - Extended glucose analytics for a date range, computed server-side. Fetches glucose, manual boluses, and carb intakes for the window from the database and runs AnalyzeGlucoseDataExtended plus CalculateAveragedStats.
+     - Extended glucose analytics for a date range, computed server-side. Fetches glucose, manual boluses, and carb intakes for the window from the database and runs AnalyzeGlucoseDataExtended plus CalculateAveragedStats. The target range schedule is withheld without therapy.read (RangeAnalyticsReadScopeGuard).
      - Bearer Token:
        - type: http
        - name: bearer
@@ -1221,7 +1270,7 @@ open class StatisticsAPI {
        - name: oauth2
      - parameter startDate: (query) Start of the window (inclusive, UTC). 
      - parameter endDate: (query) End of the window (exclusive, UTC). 
-     - parameter population: (query) Diabetes population for clinical target assessment. Defaults to Type 1 adult. (optional)
+     - parameter population: (query) Diabetes population for clinical target assessment. Defaults to the person&#39;s target group. (optional)
      - parameter patientDeviceId: (query) Restricts glucose to readings from this one patient device,             in place of the canonical stream selected across all devices. Boluses and carb intakes are             not filtered. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ReportAnalysisResult> 

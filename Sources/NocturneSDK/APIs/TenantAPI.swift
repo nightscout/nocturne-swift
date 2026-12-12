@@ -692,6 +692,59 @@ open class TenantAPI {
     }
 
     /**
+     Set member email
+     
+     - parameter id: (path)  
+     - parameter subjectId: (path)  
+     - parameter adminSetEmailRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: EmailConfirmedDto
+     */
+    open class func tenantSetMemberEmail(id: String, subjectId: String, adminSetEmailRequest: AdminSetEmailRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> EmailConfirmedDto {
+        return try await tenantSetMemberEmailWithRequestBuilder(id: id, subjectId: subjectId, adminSetEmailRequest: adminSetEmailRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set member email
+     - PUT /api/v4/admin/tenants/{id}/members/{subjectId}/email
+     - Sets the address a member holds, confirmed, replacing any address on the account, confirmed or not. Only the instance key may call it: a confirmed address receives recovery links. For an operator that has proved the person controls the new inbox. Setting the address already held and confirmed answers the same and keeps the first time. Nocturne sends nothing to either address, so an operator that replaces an address tells the old one itself; nor is the write sent back on EmailConfirmedWebhookUrl.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter id: (path)  
+     - parameter subjectId: (path)  
+     - parameter adminSetEmailRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<EmailConfirmedDto> 
+     */
+    open class func tenantSetMemberEmailWithRequestBuilder(id: String, subjectId: String, adminSetEmailRequest: AdminSetEmailRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<EmailConfirmedDto> {
+        var localVariablePath = "/api/v4/admin/tenants/{id}/members/{subjectId}/email"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let subjectIdPreEscape = "\(APIHelper.mapValueToPathItem(subjectId))"
+        let subjectIdPostEscape = subjectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{subjectId}", with: subjectIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: adminSetEmailRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<EmailConfirmedDto>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Update
      
      - parameter id: (path)  

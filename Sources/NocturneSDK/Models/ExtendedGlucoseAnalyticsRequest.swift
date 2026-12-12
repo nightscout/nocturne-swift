@@ -17,18 +17,16 @@ public struct ExtendedGlucoseAnalyticsRequest: Sendable, Codable, Hashable {
     /** Optional collection of carb intakes */
     public var carbIntakes: [CarbIntake]?
     public var population: DiabetesPopulation?
-    public var config: ExtendedAnalysisConfig?
     /** Start of the window the readings were requested for. With EndDate it sets the reliability minimum, and the time the sensor was worn is measured over it. Without it, from the first reading. */
     public var startDate: Date?
     /** End of the window the readings were requested for. Without it, to the last reading. */
     public var endDate: Date?
 
-    public init(entries: [SensorGlucose]? = nil, boluses: [Bolus]? = nil, carbIntakes: [CarbIntake]? = nil, population: DiabetesPopulation? = nil, config: ExtendedAnalysisConfig? = nil, startDate: Date? = nil, endDate: Date? = nil) {
+    public init(entries: [SensorGlucose]? = nil, boluses: [Bolus]? = nil, carbIntakes: [CarbIntake]? = nil, population: DiabetesPopulation? = nil, startDate: Date? = nil, endDate: Date? = nil) {
         self.entries = entries
         self.boluses = boluses
         self.carbIntakes = carbIntakes
         self.population = population
-        self.config = config
         self.startDate = startDate
         self.endDate = endDate
     }
@@ -38,7 +36,6 @@ public struct ExtendedGlucoseAnalyticsRequest: Sendable, Codable, Hashable {
         case boluses
         case carbIntakes
         case population
-        case config
         case startDate
         case endDate
     }
@@ -51,7 +48,6 @@ public struct ExtendedGlucoseAnalyticsRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(boluses, forKey: .boluses)
         try container.encodeIfPresent(carbIntakes, forKey: .carbIntakes)
         try container.encodeIfPresent(population, forKey: .population)
-        try container.encodeIfPresent(config, forKey: .config)
         try container.encodeIfPresent(startDate, forKey: .startDate)
         try container.encodeIfPresent(endDate, forKey: .endDate)
     }

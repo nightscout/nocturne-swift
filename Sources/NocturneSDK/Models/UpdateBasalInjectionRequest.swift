@@ -18,10 +18,8 @@ public struct UpdateBasalInjectionRequest: Sendable, Codable, Hashable {
     public var device: String?
     /** Name of the application that submitted this record. */
     public var app: String?
-    /** Upstream data source identifier; required when SyncIdentifier is supplied. */
+    /** Upstream data source identifier. */
     public var dataSource: String?
-    /** Upstream sync identifier for deduplication, paired with DataSource. */
-    public var syncIdentifier: String?
     /** Optional reference to the PatientInsulin used for this injection. When supplied, the referenced insulin must exist, carry role Basal or Both, and be active at Timestamp; the server resolves it to a TreatmentInsulinContext snapshot at write time and rejects the request with 400 Bad Request otherwise. When omitted, no insulin is resolved and the record's InsulinContext is cleared to null — the shape uploader clients produce when they know nothing about the patient's insulin catalog. */
     public var patientInsulinId: String?
     /** Insulin units injected. Must be greater than zero. */
@@ -31,13 +29,12 @@ public struct UpdateBasalInjectionRequest: Sendable, Codable, Hashable {
     /** Correlation identifier for grouping related events. */
     public var correlationId: String?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, patientInsulinId: String? = nil, units: Double? = nil, notes: String? = nil, correlationId: String? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, patientInsulinId: String? = nil, units: Double? = nil, notes: String? = nil, correlationId: String? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
         self.app = app
         self.dataSource = dataSource
-        self.syncIdentifier = syncIdentifier
         self.patientInsulinId = patientInsulinId
         self.units = units
         self.notes = notes
@@ -50,7 +47,6 @@ public struct UpdateBasalInjectionRequest: Sendable, Codable, Hashable {
         case device
         case app
         case dataSource
-        case syncIdentifier
         case patientInsulinId
         case units
         case notes
@@ -66,7 +62,6 @@ public struct UpdateBasalInjectionRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(device, forKey: .device)
         try container.encodeIfPresent(app, forKey: .app)
         try container.encodeIfPresent(dataSource, forKey: .dataSource)
-        try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
         try container.encodeIfPresent(patientInsulinId, forKey: .patientInsulinId)
         try container.encodeIfPresent(units, forKey: .units)
         try container.encodeIfPresent(notes, forKey: .notes)

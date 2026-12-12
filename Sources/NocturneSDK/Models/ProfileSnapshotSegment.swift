@@ -20,7 +20,7 @@ public struct ProfileSnapshotSegment: Sendable, Codable, Hashable {
     public var basal: Double?
     /** Insulin sensitivity (mg/dL per U). */
     public var sens: Double?
-    /** Carb ratio (g/U). */
+    /** Carb ratio (g/U); null where none is set, and the device then forecasts without COB. */
     public var carbRatio: Double?
     /** Low BG target (mg/dL). */
     public var minBg: Double?

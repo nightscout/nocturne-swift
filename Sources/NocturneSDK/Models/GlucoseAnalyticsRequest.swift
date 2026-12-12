@@ -16,20 +16,17 @@ public struct GlucoseAnalyticsRequest: Sendable, Codable, Hashable {
     public var boluses: [Bolus]?
     /** Optional collection of carb intakes */
     public var carbIntakes: [CarbIntake]?
-    public var config: ExtendedAnalysisConfig?
 
-    public init(entries: [SensorGlucose]? = nil, boluses: [Bolus]? = nil, carbIntakes: [CarbIntake]? = nil, config: ExtendedAnalysisConfig? = nil) {
+    public init(entries: [SensorGlucose]? = nil, boluses: [Bolus]? = nil, carbIntakes: [CarbIntake]? = nil) {
         self.entries = entries
         self.boluses = boluses
         self.carbIntakes = carbIntakes
-        self.config = config
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case entries
         case boluses
         case carbIntakes
-        case config
     }
 
     // Encodable protocol methods
@@ -39,7 +36,6 @@ public struct GlucoseAnalyticsRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(entries, forKey: .entries)
         try container.encodeIfPresent(boluses, forKey: .boluses)
         try container.encodeIfPresent(carbIntakes, forKey: .carbIntakes)
-        try container.encodeIfPresent(config, forKey: .config)
     }
 }
 

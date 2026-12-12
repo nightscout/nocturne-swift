@@ -23,15 +23,17 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
     public var scopes: [String]
     /** The longest range a condition on it takes, in days; null for a live fact. */
     public var maxDays: Int?
+    public var glucose: FlagFactGlucose
     public var band: CustomReportFlagFactBand?
 
-    public init(dataset: String, field: CustomReportField, kind: String, range: String? = nil, scopes: [String], maxDays: Int? = nil, band: CustomReportFlagFactBand? = nil) {
+    public init(dataset: String, field: CustomReportField, kind: String, range: String? = nil, scopes: [String], maxDays: Int? = nil, glucose: FlagFactGlucose, band: CustomReportFlagFactBand? = nil) {
         self.dataset = dataset
         self.field = field
         self.kind = kind
         self.range = range
         self.scopes = scopes
         self.maxDays = maxDays
+        self.glucose = glucose
         self.band = band
     }
 
@@ -42,6 +44,7 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
         case range
         case scopes
         case maxDays
+        case glucose
         case band
     }
 
@@ -55,6 +58,7 @@ public struct CustomReportFlagFact: Sendable, Codable, Hashable {
         try container.encodeIfPresent(range, forKey: .range)
         try container.encode(scopes, forKey: .scopes)
         try container.encodeIfPresent(maxDays, forKey: .maxDays)
+        try container.encode(glucose, forKey: .glucose)
         try container.encodeIfPresent(band, forKey: .band)
     }
 }

@@ -299,6 +299,68 @@ open class SensorGlucoseAPI {
     }
 
     /**
+     Get trusted
+     
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 100)
+     - parameter offset: (query)  (optional, default to 0)
+     - parameter sort: (query)  (optional, default to "timestamp_desc")
+     - parameter includeTotal: (query)  (optional, default to false)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: PaginatedResponseOfSensorGlucose
+     */
+    open class func sensorGlucoseGetTrusted(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, includeTotal: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> PaginatedResponseOfSensorGlucose {
+        return try await sensorGlucoseGetTrustedWithRequestBuilder(from: from, to: to, limit: limit, offset: offset, sort: sort, includeTotal: includeTotal, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get trusted
+     - GET /api/v4/glucose/sensor/trusted
+     - Lists the sensor glucose readings that count: the canonical stream's readings except the ones the sensor or uploader marked invalid. Use it for a current value, a delta or a list of recent readings, which must not show an invalid reading as the patient's glucose.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter from: (query)  (optional)
+     - parameter to: (query)  (optional)
+     - parameter limit: (query)  (optional, default to 100)
+     - parameter offset: (query)  (optional, default to 0)
+     - parameter sort: (query)  (optional, default to "timestamp_desc")
+     - parameter includeTotal: (query)  (optional, default to false)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<PaginatedResponseOfSensorGlucose> 
+     */
+    open class func sensorGlucoseGetTrustedWithRequestBuilder(from: Date? = nil, to: Date? = nil, limit: Int? = nil, offset: Int? = nil, sort: String? = nil, includeTotal: Bool? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<PaginatedResponseOfSensorGlucose> {
+        let localVariablePath = "/api/v4/glucose/sensor/trusted"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let _qp2: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "from": (wrappedValue: from?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "to": (wrappedValue: to?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "offset": (wrappedValue: offset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "sort": (wrappedValue: sort?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "includeTotal": (wrappedValue: includeTotal?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(_qp2)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PaginatedResponseOfSensorGlucose>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      List deleted
      
      - parameter limit: (query) Maximum number of records to return. Defaults to &#x60;100&#x60;. (optional, default to 100)

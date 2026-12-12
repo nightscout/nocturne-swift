@@ -9,6 +9,9 @@ import Foundation
 
 public struct MyFitnessPalMatchingSettings: Sendable, Codable, Hashable {
 
+    public static let matchTimeWindowMinutesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 1440, exclusiveMaximum: false, multipleOf: nil)
+    public static let matchCarbTolerancePercentRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
+    public static let matchCarbToleranceGramsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 1000, exclusiveMaximum: false, multipleOf: nil)
     public var matchTimeWindowMinutes: Int?
     public var matchCarbTolerancePercent: Int?
     public var matchCarbToleranceGrams: Int?

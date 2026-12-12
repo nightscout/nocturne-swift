@@ -13,13 +13,15 @@ public struct ConnectorStatusInfo: Sendable, Codable, Hashable {
     public var isEnabled: Bool?
     public var hasDatabaseConfig: Bool?
     public var hasSecrets: Bool?
+    public var storedSecrets: [String]?
     public var lastModified: Date?
 
-    public init(connectorName: String? = nil, isEnabled: Bool? = nil, hasDatabaseConfig: Bool? = nil, hasSecrets: Bool? = nil, lastModified: Date? = nil) {
+    public init(connectorName: String? = nil, isEnabled: Bool? = nil, hasDatabaseConfig: Bool? = nil, hasSecrets: Bool? = nil, storedSecrets: [String]? = nil, lastModified: Date? = nil) {
         self.connectorName = connectorName
         self.isEnabled = isEnabled
         self.hasDatabaseConfig = hasDatabaseConfig
         self.hasSecrets = hasSecrets
+        self.storedSecrets = storedSecrets
         self.lastModified = lastModified
     }
 
@@ -28,6 +30,7 @@ public struct ConnectorStatusInfo: Sendable, Codable, Hashable {
         case isEnabled
         case hasDatabaseConfig
         case hasSecrets
+        case storedSecrets
         case lastModified
     }
 
@@ -39,6 +42,7 @@ public struct ConnectorStatusInfo: Sendable, Codable, Hashable {
         try container.encodeIfPresent(isEnabled, forKey: .isEnabled)
         try container.encodeIfPresent(hasDatabaseConfig, forKey: .hasDatabaseConfig)
         try container.encodeIfPresent(hasSecrets, forKey: .hasSecrets)
+        try container.encodeIfPresent(storedSecrets, forKey: .storedSecrets)
         try container.encodeIfPresent(lastModified, forKey: .lastModified)
     }
 }

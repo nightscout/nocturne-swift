@@ -110,7 +110,7 @@ open class ConfigurationAPI {
     /**
      Get configuration
      - GET /api/v4/connectors/config/{connectorName}
-     - Gets the configuration for a specific connector. Returns runtime configuration only (secrets are not included), with each address in its shown form (ConnectorAddresses).
+     - Gets the configuration for a specific connector. Returns runtime configuration only (secrets are not included), with each address in its shown form (ConnectorAddresses). An address that does not decrypt is blank and named in UnreadableAddresses.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -243,7 +243,7 @@ open class ConfigurationAPI {
     /**
      Save configuration
      - PUT /api/v4/connectors/config/{connectorName}
-     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. A value the connector sends in a request header is saved without the whitespace around it, and refused when no header carries what remains (ConnectorHeaderValue). An address the configuration leaves out keeps its stored value (ConnectorAddresses), and the saved configuration is returned with each address in its shown form. Refused for Google Health, whose options are saved by the Google Health endpoint. A delegated credential, and a caller without tenant.settings, is refused the changes DelegatedConfigurationGuard lists.
+     - Saves or updates runtime configuration for a connector. Only properties marked with [RuntimeConfigurable] are accepted. Validates the configuration against the connector's schema before saving. A value the connector sends in a request header is saved without the whitespace around it, and refused when no header carries what remains (ConnectorHeaderValue). An address the configuration leaves out keeps its stored value (ConnectorAddresses), and the saved configuration is returned with each address in its shown form. An address with anything after its origin is refused while secret encryption is not configured (SaveConfigurationAsync), and so is every save of a connector that keeps such an address stored as plaintext, until a key is configured. A save that would keep a required stored address that does not decrypt is refused: that address must be entered again. An optional one the save leaves out keeps its ciphertext as stored, so it reads again if the earlier key returns, and a blank clears it. Refused for Google Health, whose options are saved by the Google Health endpoint. A delegated credential, and a caller without tenant.settings, is refused the changes DelegatedConfigurationGuard lists.
      - Bearer Token:
        - type: http
        - name: bearer

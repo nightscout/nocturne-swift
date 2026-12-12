@@ -9,13 +9,13 @@ import Foundation
 
 /**  */
 public enum ResponseMatchType: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
-    case _3 = 3
-    case _4 = 4
-    case _5 = 5
-    case _6 = 6
-    case _7 = 7
+    case perfect = 0
+    case minorDifferences = 1
+    case majorDifferences = 2
+    case criticalDifferences = 3
+    case nightscoutMissing = 4
+    case nocturneMissing = 5
+    case bothMissing = 6
+    case comparisonError = 7
     case unknownDefaultOpenApi = 11184809
 }

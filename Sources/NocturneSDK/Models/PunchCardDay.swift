@@ -13,6 +13,8 @@ public struct PunchCardDay: Sendable, Codable, Hashable {
     public var timestamp: Int64?
     public var endTimestamp: Int64?
     public var totalReadings: Int?
+    public var coveragePercent: Double?
+    public var isLowCoverage: Bool?
     public var inRangeCount: Int?
     public var veryLowCount: Int?
     public var lowCount: Int?
@@ -31,11 +33,13 @@ public struct PunchCardDay: Sendable, Codable, Hashable {
     public var carbToInsulinRatio: Double?
     public var entries: [PunchCardEntry]?
 
-    public init(date: String? = nil, timestamp: Int64? = nil, endTimestamp: Int64? = nil, totalReadings: Int? = nil, inRangeCount: Int? = nil, veryLowCount: Int? = nil, lowCount: Int? = nil, highCount: Int? = nil, veryHighCount: Int? = nil, inRangePercent: Double? = nil, veryLowPercent: Double? = nil, lowPercent: Double? = nil, highPercent: Double? = nil, veryHighPercent: Double? = nil, averageGlucose: Double? = nil, totalCarbs: Double? = nil, totalInsulin: Double? = nil, totalBolus: Double? = nil, totalBasal: Double? = nil, carbToInsulinRatio: Double? = nil, entries: [PunchCardEntry]? = nil) {
+    public init(date: String? = nil, timestamp: Int64? = nil, endTimestamp: Int64? = nil, totalReadings: Int? = nil, coveragePercent: Double? = nil, isLowCoverage: Bool? = nil, inRangeCount: Int? = nil, veryLowCount: Int? = nil, lowCount: Int? = nil, highCount: Int? = nil, veryHighCount: Int? = nil, inRangePercent: Double? = nil, veryLowPercent: Double? = nil, lowPercent: Double? = nil, highPercent: Double? = nil, veryHighPercent: Double? = nil, averageGlucose: Double? = nil, totalCarbs: Double? = nil, totalInsulin: Double? = nil, totalBolus: Double? = nil, totalBasal: Double? = nil, carbToInsulinRatio: Double? = nil, entries: [PunchCardEntry]? = nil) {
         self.date = date
         self.timestamp = timestamp
         self.endTimestamp = endTimestamp
         self.totalReadings = totalReadings
+        self.coveragePercent = coveragePercent
+        self.isLowCoverage = isLowCoverage
         self.inRangeCount = inRangeCount
         self.veryLowCount = veryLowCount
         self.lowCount = lowCount
@@ -60,6 +64,8 @@ public struct PunchCardDay: Sendable, Codable, Hashable {
         case timestamp
         case endTimestamp
         case totalReadings
+        case coveragePercent
+        case isLowCoverage
         case inRangeCount
         case veryLowCount
         case lowCount
@@ -87,6 +93,8 @@ public struct PunchCardDay: Sendable, Codable, Hashable {
         try container.encodeIfPresent(timestamp, forKey: .timestamp)
         try container.encodeIfPresent(endTimestamp, forKey: .endTimestamp)
         try container.encodeIfPresent(totalReadings, forKey: .totalReadings)
+        try container.encodeIfPresent(coveragePercent, forKey: .coveragePercent)
+        try container.encodeIfPresent(isLowCoverage, forKey: .isLowCoverage)
         try container.encodeIfPresent(inRangeCount, forKey: .inRangeCount)
         try container.encodeIfPresent(veryLowCount, forKey: .veryLowCount)
         try container.encodeIfPresent(lowCount, forKey: .lowCount)

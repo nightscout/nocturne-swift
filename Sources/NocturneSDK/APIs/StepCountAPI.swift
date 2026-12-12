@@ -23,7 +23,7 @@ open class StepCountAPI {
     /**
      Create step counts
      - POST /api/v4/StepCount
-     - Create one or more step count records
+     - Create one or more step count records.
      - Bearer Token:
        - type: http
        - name: bearer

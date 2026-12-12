@@ -7,10 +7,10 @@
 
 import Foundation
 
-/** Every temporary target and override the tenant has used, its Loop override presets that never ran, and which of them count as exercise in Loop Analysis. Read over all of history, so it does not change with a report&#39;s range. */
+/** Every temporary target and override the tenant has used, its Loop override presets that never ran, and which of them count as exercise in Loop Analysis, whether the tenant marked them or their name does. Read over all of history, so it does not change with a report&#39;s range. */
 public struct ExerciseAdjustmentList: Sendable, Codable, Hashable {
 
-    /** Whether the tenant has saved a choice. Until it has, nothing is marked and Loop Analysis counts only Exercise spans as exercise; Suggested is the choice the picker starts from. */
+    /** Whether the tenant has saved a choice. Until it has, nothing is marked and Loop Analysis counts only Exercise spans and overrides named like exercise (NamedLikeExercise); Suggested is the choice the picker starts from. */
     public var saved: Bool?
     /** The lowest target, in mg/dL, of a temporary target Suggested ticks. */
     public var raisedTargetMgdl: Int?

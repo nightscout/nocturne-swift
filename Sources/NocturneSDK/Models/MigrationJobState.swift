@@ -9,11 +9,11 @@ import Foundation
 
 /** Lifecycle state of a MigrationJobInfo. Transitions are: Pending → Running → Completed|Failed, or a live state → Cancelled. */
 public enum MigrationJobState: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _2 = 2
-    case _3 = 3
-    case _4 = 4
-    case _5 = 5
-    case _6 = 6
+    case pending = 0
+    case running = 2
+    case completed = 3
+    case failed = 4
+    case cancelled = 5
+    case interrupted = 6
     case unknownDefaultOpenApi = 11184809
 }

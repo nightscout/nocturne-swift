@@ -99,6 +99,55 @@ open class ProfileActivationsAPI {
     }
 
     /**
+     Delete uploaded activation
+     
+     - parameter dataSource: (query) The uploader that sent the switch. 
+     - parameter syncIdentifier: (query) The switch&#39;s identifier within dataSource. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func profileActivationsDeleteUploadedActivation(dataSource: String, syncIdentifier: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await profileActivationsDeleteUploadedActivationWithRequestBuilder(dataSource: dataSource, syncIdentifier: syncIdentifier, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Delete uploaded activation
+     - DELETE /api/v4/profile/activations/uploads
+     - Deletes the switch an uploader sent under syncIdentifier, and settles again the switches it ended. As for any record deleted through the API, the key is not uploaded again.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter dataSource: (query) The uploader that sent the switch. 
+     - parameter syncIdentifier: (query) The switch&#39;s identifier within dataSource. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func profileActivationsDeleteUploadedActivationWithRequestBuilder(dataSource: String, syncIdentifier: String, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        let localVariablePath = "/api/v4/profile/activations/uploads"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "dataSource": (wrappedValue: dataSource.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "syncIdentifier": (wrappedValue: syncIdentifier.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      End activation
      
      - parameter id: (path)  
@@ -242,16 +291,16 @@ open class ProfileActivationsAPI {
      
      - parameter at: (query) The moment; now when omitted. (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: ProfileActivationDto?
+     - returns: ActiveProfileActivationResponse
      */
-    open class func profileActivationsGetActiveActivation(at: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ProfileActivationDto? {
+    open class func profileActivationsGetActiveActivation(at: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ActiveProfileActivationResponse {
         return try await profileActivationsGetActiveActivationWithRequestBuilder(at: at, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Get active activation
      - GET /api/v4/profile/activations/active
-     - The activation in force at at, or no content when the profile store's default is.
+     - The activation in force at at, or a null activation when the profile store's default is.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -260,9 +309,9 @@ open class ProfileActivationsAPI {
        - name: oauth2
      - parameter at: (query) The moment; now when omitted. (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<ProfileActivationDto?> 
+     - returns: RequestBuilder<ActiveProfileActivationResponse> 
      */
-    open class func profileActivationsGetActiveActivationWithRequestBuilder(at: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ProfileActivationDto?> {
+    open class func profileActivationsGetActiveActivationWithRequestBuilder(at: Date? = nil, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ActiveProfileActivationResponse> {
         let localVariablePath = "/api/v4/profile/activations/active"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -278,7 +327,7 @@ open class ProfileActivationsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<ProfileActivationDto?>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ActiveProfileActivationResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -320,6 +369,49 @@ open class ProfileActivationsAPI {
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ProfileActivationDto>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Upsert uploaded activation
+     
+     - parameter upsertProfileActivationRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ProfileActivationDto
+     */
+    open class func profileActivationsUpsertUploadedActivation(upsertProfileActivationRequest: UpsertProfileActivationRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> ProfileActivationDto {
+        return try await profileActivationsUpsertUploadedActivationWithRequestBuilder(upsertProfileActivationRequest: upsertProfileActivationRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Upsert uploaded activation
+     - POST /api/v4/profile/activations/uploads
+     - Writes a profile switch an AID uploader made, or updates in place the one its (dataSource, syncIdentifier) already names. It supersedes, and is superseded by, only that uploader's switches, and like a connector's it is not served on the v1 or v3 treatments feeds (UploadedProfileSwitches).
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter upsertProfileActivationRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ProfileActivationDto> 
+     */
+    open class func profileActivationsUpsertUploadedActivationWithRequestBuilder(upsertProfileActivationRequest: UpsertProfileActivationRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<ProfileActivationDto> {
+        let localVariablePath = "/api/v4/profile/activations/uploads"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: upsertProfileActivationRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
         ]
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)

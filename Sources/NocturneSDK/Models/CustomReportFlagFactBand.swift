@@ -11,7 +11,7 @@ import Foundation
 public struct CustomReportFlagFactBand: Sendable, Codable, Hashable {
 
     public var kind: FlagFactBandKind
-    /** The band's low edge in mg/dL. Null when the band has none, and for a band of each person's own range, whose edges differ per person. */
+    /** The band's low edge in mg/dL. Null when the band has none, and for a band of a person's consensus target range (which follows their target group) or own range, whose edges differ per person. */
     public var fromMgdl: Double?
     /** The band's high edge in mg/dL, null as FromMgdl is. */
     public var toMgdl: Double?

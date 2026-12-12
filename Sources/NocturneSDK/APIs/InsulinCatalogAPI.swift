@@ -22,7 +22,7 @@ open class InsulinCatalogAPI {
     /**
      Get catalog
      - GET /api/v4/insulins/catalog
-     - Get all known insulin formulations.
+     - Get the insulin formulations a person can pick.
      - Bearer Token:
        - type: http
        - name: bearer

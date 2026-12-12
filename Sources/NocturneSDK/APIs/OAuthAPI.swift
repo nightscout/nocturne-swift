@@ -148,7 +148,6 @@ open class OAuthAPI {
     /**
      Delete grant
      - DELETE /api/oauth/grants/{grantId}
-     - Revoke (delete) a specific grant owned by the authenticated user.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -378,7 +377,6 @@ open class OAuthAPI {
     /**
      Get grants
      - GET /api/oauth/grants
-     - List all active grants for the authenticated user.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -617,7 +615,6 @@ open class OAuthAPI {
     /**
      Update grant
      - PATCH /api/oauth/grants/{grantId}
-     - Update a grant's label and/or scopes.
      - Bearer Token:
        - type: http
        - name: bearer

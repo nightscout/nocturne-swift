@@ -15,6 +15,8 @@ public struct TenantReviewStatistics: Sendable, Codable, Hashable {
     public var cgmActivePercent: Double?
     public var reliability: StatisticReliability?
     public var timeInRangeChange: Double?
+    public var targetGroup: DiabetesPopulation?
+    public var thresholds: TenantReviewThresholds?
     public var timeBelowRange: Double?
     public var timeVeryLow: Double?
     public var timeAboveRange: Double?
@@ -23,13 +25,15 @@ public struct TenantReviewStatistics: Sendable, Codable, Hashable {
     public var hourlyProfile: TenantReviewHourlyProfile?
     public var lowWear: Bool?
 
-    public init(timeInRange: TimeInRangePercentages? = nil, gmi: Double? = nil, coefficientOfVariation: Double? = nil, cgmActivePercent: Double? = nil, reliability: StatisticReliability? = nil, timeInRangeChange: Double? = nil, timeBelowRange: Double? = nil, timeVeryLow: Double? = nil, timeAboveRange: Double? = nil, timeVeryHigh: Double? = nil, gri: Double? = nil, hourlyProfile: TenantReviewHourlyProfile? = nil, lowWear: Bool? = nil) {
+    public init(timeInRange: TimeInRangePercentages? = nil, gmi: Double? = nil, coefficientOfVariation: Double? = nil, cgmActivePercent: Double? = nil, reliability: StatisticReliability? = nil, timeInRangeChange: Double? = nil, targetGroup: DiabetesPopulation? = nil, thresholds: TenantReviewThresholds? = nil, timeBelowRange: Double? = nil, timeVeryLow: Double? = nil, timeAboveRange: Double? = nil, timeVeryHigh: Double? = nil, gri: Double? = nil, hourlyProfile: TenantReviewHourlyProfile? = nil, lowWear: Bool? = nil) {
         self.timeInRange = timeInRange
         self.gmi = gmi
         self.coefficientOfVariation = coefficientOfVariation
         self.cgmActivePercent = cgmActivePercent
         self.reliability = reliability
         self.timeInRangeChange = timeInRangeChange
+        self.targetGroup = targetGroup
+        self.thresholds = thresholds
         self.timeBelowRange = timeBelowRange
         self.timeVeryLow = timeVeryLow
         self.timeAboveRange = timeAboveRange
@@ -46,6 +50,8 @@ public struct TenantReviewStatistics: Sendable, Codable, Hashable {
         case cgmActivePercent
         case reliability
         case timeInRangeChange
+        case targetGroup
+        case thresholds
         case timeBelowRange
         case timeVeryLow
         case timeAboveRange
@@ -65,6 +71,8 @@ public struct TenantReviewStatistics: Sendable, Codable, Hashable {
         try container.encodeIfPresent(cgmActivePercent, forKey: .cgmActivePercent)
         try container.encodeIfPresent(reliability, forKey: .reliability)
         try container.encodeIfPresent(timeInRangeChange, forKey: .timeInRangeChange)
+        try container.encodeIfPresent(targetGroup, forKey: .targetGroup)
+        try container.encodeIfPresent(thresholds, forKey: .thresholds)
         try container.encodeIfPresent(timeBelowRange, forKey: .timeBelowRange)
         try container.encodeIfPresent(timeVeryLow, forKey: .timeVeryLow)
         try container.encodeIfPresent(timeAboveRange, forKey: .timeAboveRange)

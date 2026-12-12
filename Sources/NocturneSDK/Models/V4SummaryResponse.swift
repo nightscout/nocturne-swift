@@ -16,13 +16,16 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
     public var noInsulinActionTime: Bool?
     public var cob: Double?
     public var cobKnown: Bool?
+    public var cobMissingSettings: [MissingTherapySetting]?
     public var basalInjection: V4BasalInjectionStatus?
     public var trackers: [V4TrackerStatus]?
     public var alarm: V4AlarmState?
     public var predictions: V4Predictions?
+    public var thresholds: V4GlucoseThresholds?
+    public var staleAfterMills: Int64?
     public var serverMills: Int64?
 
-    public init(current: V4GlucoseReading? = nil, history: [V4GlucoseReading]? = nil, iob: Double? = nil, iobKnown: Bool? = nil, noInsulinActionTime: Bool? = nil, cob: Double? = nil, cobKnown: Bool? = nil, basalInjection: V4BasalInjectionStatus? = nil, trackers: [V4TrackerStatus]? = nil, alarm: V4AlarmState? = nil, predictions: V4Predictions? = nil, serverMills: Int64? = nil) {
+    public init(current: V4GlucoseReading? = nil, history: [V4GlucoseReading]? = nil, iob: Double? = nil, iobKnown: Bool? = nil, noInsulinActionTime: Bool? = nil, cob: Double? = nil, cobKnown: Bool? = nil, cobMissingSettings: [MissingTherapySetting]? = nil, basalInjection: V4BasalInjectionStatus? = nil, trackers: [V4TrackerStatus]? = nil, alarm: V4AlarmState? = nil, predictions: V4Predictions? = nil, thresholds: V4GlucoseThresholds? = nil, staleAfterMills: Int64? = nil, serverMills: Int64? = nil) {
         self.current = current
         self.history = history
         self.iob = iob
@@ -30,10 +33,13 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
         self.noInsulinActionTime = noInsulinActionTime
         self.cob = cob
         self.cobKnown = cobKnown
+        self.cobMissingSettings = cobMissingSettings
         self.basalInjection = basalInjection
         self.trackers = trackers
         self.alarm = alarm
         self.predictions = predictions
+        self.thresholds = thresholds
+        self.staleAfterMills = staleAfterMills
         self.serverMills = serverMills
     }
 
@@ -45,10 +51,13 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
         case noInsulinActionTime
         case cob
         case cobKnown
+        case cobMissingSettings
         case basalInjection
         case trackers
         case alarm
         case predictions
+        case thresholds
+        case staleAfterMills
         case serverMills
     }
 
@@ -63,10 +72,13 @@ public struct V4SummaryResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(noInsulinActionTime, forKey: .noInsulinActionTime)
         try container.encodeIfPresent(cob, forKey: .cob)
         try container.encodeIfPresent(cobKnown, forKey: .cobKnown)
+        try container.encodeIfPresent(cobMissingSettings, forKey: .cobMissingSettings)
         try container.encodeIfPresent(basalInjection, forKey: .basalInjection)
         try container.encodeIfPresent(trackers, forKey: .trackers)
         try container.encodeIfPresent(alarm, forKey: .alarm)
         try container.encodeIfPresent(predictions, forKey: .predictions)
+        try container.encodeIfPresent(thresholds, forKey: .thresholds)
+        try container.encodeIfPresent(staleAfterMills, forKey: .staleAfterMills)
         try container.encodeIfPresent(serverMills, forKey: .serverMills)
     }
 }

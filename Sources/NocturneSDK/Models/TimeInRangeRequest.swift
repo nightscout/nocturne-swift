@@ -12,16 +12,13 @@ public struct TimeInRangeRequest: Sendable, Codable, Hashable {
 
     /** Collection of sensor glucose readings */
     public var entries: [SensorGlucose]?
-    public var thresholds: GlycemicThresholds?
 
-    public init(entries: [SensorGlucose]? = nil, thresholds: GlycemicThresholds? = nil) {
+    public init(entries: [SensorGlucose]? = nil) {
         self.entries = entries
-        self.thresholds = thresholds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case entries
-        case thresholds
     }
 
     // Encodable protocol methods
@@ -29,7 +26,6 @@ public struct TimeInRangeRequest: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(entries, forKey: .entries)
-        try container.encodeIfPresent(thresholds, forKey: .thresholds)
     }
 }
 

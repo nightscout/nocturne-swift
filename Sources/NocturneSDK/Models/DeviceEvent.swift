@@ -27,8 +27,9 @@ public struct DeviceEvent: Sendable, Codable, Hashable {
     public var notes: String?
     public var syncIdentifier: String?
     public var isInferred: Bool?
+    public var latestPossibleMills: Int64?
 
-    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, deviceId: String? = nil, patientDeviceId: String? = nil, eventType: DeviceEventType? = nil, notes: String? = nil, syncIdentifier: String? = nil, isInferred: Bool? = nil) {
+    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, deviceId: String? = nil, patientDeviceId: String? = nil, eventType: DeviceEventType? = nil, notes: String? = nil, syncIdentifier: String? = nil, isInferred: Bool? = nil, latestPossibleMills: Int64? = nil) {
         self.id = id
         self.timestamp = timestamp
         self.mills = mills
@@ -47,6 +48,7 @@ public struct DeviceEvent: Sendable, Codable, Hashable {
         self.notes = notes
         self.syncIdentifier = syncIdentifier
         self.isInferred = isInferred
+        self.latestPossibleMills = latestPossibleMills
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -68,6 +70,7 @@ public struct DeviceEvent: Sendable, Codable, Hashable {
         case notes
         case syncIdentifier
         case isInferred
+        case latestPossibleMills
     }
 
     // Encodable protocol methods
@@ -92,6 +95,7 @@ public struct DeviceEvent: Sendable, Codable, Hashable {
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
         try container.encodeIfPresent(isInferred, forKey: .isInferred)
+        try container.encodeIfPresent(latestPossibleMills, forKey: .latestPossibleMills)
     }
 }
 

@@ -188,6 +188,47 @@ open class PatientRecordAPI {
     }
 
     /**
+     Get carb absorption rate
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: CarbAbsorptionRateSetting
+     */
+    open class func patientRecordGetCarbAbsorptionRate(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> CarbAbsorptionRateSetting {
+        return try await patientRecordGetCarbAbsorptionRateWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get carb absorption rate
+     - GET /api/v4/patient-record/carb-absorption-rate
+     - The carbs absorbed per hour the tenant set outside the therapy profile. COB uses it when the active profile sets no rate; a synced profile never carries it.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<CarbAbsorptionRateSetting> 
+     */
+    open class func patientRecordGetCarbAbsorptionRateWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<CarbAbsorptionRateSetting> {
+        let localVariablePath = "/api/v4/patient-record/carb-absorption-rate"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CarbAbsorptionRateSetting>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get devices
      
      - parameter apiConfiguration: The configuration for the http request.
@@ -352,6 +393,47 @@ open class PatientRecordAPI {
     }
 
     /**
+     Get target group
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TargetGroupState
+     */
+    open class func patientRecordGetTargetGroup(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TargetGroupState {
+        return try await patientRecordGetTargetGroupWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get target group
+     - GET /api/v4/patient-record/target-group
+     - The population whose consensus targets the person's review, flags and band edges are judged against (the default group when the person chose none, never inferred from age or diabetes type), with the groups they may choose. Report data, so a report reader may read it as well as a therapy reader.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TargetGroupState> 
+     */
+    open class func patientRecordGetTargetGroupWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TargetGroupState> {
+        let localVariablePath = "/api/v4/patient-record/target-group"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TargetGroupState>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Reorder devices
      
      - parameter deviceRankAssignment: (body)  
@@ -392,6 +474,92 @@ open class PatientRecordAPI {
         let localVariableRequestBuilder: RequestBuilder<[PatientDevice]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set carb absorption rate
+     
+     - parameter carbAbsorptionRateSetting: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: CarbAbsorptionRateSetting
+     */
+    open class func patientRecordSetCarbAbsorptionRate(carbAbsorptionRateSetting: CarbAbsorptionRateSetting, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> CarbAbsorptionRateSetting {
+        return try await patientRecordSetCarbAbsorptionRateWithRequestBuilder(carbAbsorptionRateSetting: carbAbsorptionRateSetting, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set carb absorption rate
+     - PUT /api/v4/patient-record/carb-absorption-rate
+     - Sets the carbs absorbed per hour, or clears it with null.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter carbAbsorptionRateSetting: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<CarbAbsorptionRateSetting> 
+     */
+    open class func patientRecordSetCarbAbsorptionRateWithRequestBuilder(carbAbsorptionRateSetting: CarbAbsorptionRateSetting, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<CarbAbsorptionRateSetting> {
+        let localVariablePath = "/api/v4/patient-record/carb-absorption-rate"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: carbAbsorptionRateSetting, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CarbAbsorptionRateSetting>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set target group
+     
+     - parameter targetGroupSetting: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TargetGroupState
+     */
+    open class func patientRecordSetTargetGroup(targetGroupSetting: TargetGroupSetting, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> TargetGroupState {
+        return try await patientRecordSetTargetGroupWithRequestBuilder(targetGroupSetting: targetGroupSetting, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set target group
+     - PUT /api/v4/patient-record/target-group
+     - Sets the target group, or clears it with null so the person is judged as the default group.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter targetGroupSetting: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TargetGroupState> 
+     */
+    open class func patientRecordSetTargetGroupWithRequestBuilder(targetGroupSetting: TargetGroupSetting, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<TargetGroupState> {
+        let localVariablePath = "/api/v4/patient-record/target-group"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: targetGroupSetting, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TargetGroupState>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

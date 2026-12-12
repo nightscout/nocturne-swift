@@ -20,6 +20,7 @@ public struct GoalView: Sendable, Codable, Hashable {
     public var comparison: GoalComparison
     public var value: Double
     public var unit: String?
+    public var glucose: FlagFactGlucose
     public var dueOn: Date?
     public var state: GoalState
     public var previousGoalId: String?
@@ -42,7 +43,7 @@ public struct GoalView: Sendable, Codable, Hashable {
     public var overdue: Bool
     public var cannotAccept: GoalAcceptRefusal?
 
-    public init(id: String, dataset: String, field: String, days: Int, comparison: GoalComparison, value: Double, unit: String? = nil, dueOn: Date? = nil, state: GoalState, previousGoalId: String? = nil, proposedBy: GoalPerson? = nil, agreedBy: GoalPerson? = nil, agreedAt: Date? = nil, endedAt: Date? = nil, createdAt: Date, reachedAt: Date? = nil, record: [GoalRecordEntry], steps: [GoalStep], progress: GoalProgress? = nil, uncheckable: GoalUncheckableReason? = nil, missingScope: String? = nil, canAccept: Bool, label: String, color: ChartColor? = nil, scaleMax: Double? = nil, range: GoalRange? = nil, overdue: Bool, cannotAccept: GoalAcceptRefusal? = nil) {
+    public init(id: String, dataset: String, field: String, days: Int, comparison: GoalComparison, value: Double, unit: String? = nil, glucose: FlagFactGlucose, dueOn: Date? = nil, state: GoalState, previousGoalId: String? = nil, proposedBy: GoalPerson? = nil, agreedBy: GoalPerson? = nil, agreedAt: Date? = nil, endedAt: Date? = nil, createdAt: Date, reachedAt: Date? = nil, record: [GoalRecordEntry], steps: [GoalStep], progress: GoalProgress? = nil, uncheckable: GoalUncheckableReason? = nil, missingScope: String? = nil, canAccept: Bool, label: String, color: ChartColor? = nil, scaleMax: Double? = nil, range: GoalRange? = nil, overdue: Bool, cannotAccept: GoalAcceptRefusal? = nil) {
         self.id = id
         self.dataset = dataset
         self.field = field
@@ -50,6 +51,7 @@ public struct GoalView: Sendable, Codable, Hashable {
         self.comparison = comparison
         self.value = value
         self.unit = unit
+        self.glucose = glucose
         self.dueOn = dueOn
         self.state = state
         self.previousGoalId = previousGoalId
@@ -81,6 +83,7 @@ public struct GoalView: Sendable, Codable, Hashable {
         case comparison
         case value
         case unit
+        case glucose
         case dueOn
         case state
         case previousGoalId
@@ -115,6 +118,7 @@ public struct GoalView: Sendable, Codable, Hashable {
         try container.encode(comparison, forKey: .comparison)
         try container.encode(value, forKey: .value)
         try container.encodeIfPresent(unit, forKey: .unit)
+        try container.encode(glucose, forKey: .glucose)
         try container.encodeIfPresent(dueOn, forKey: .dueOn)
         try container.encode(state, forKey: .state)
         try container.encodeIfPresent(previousGoalId, forKey: .previousGoalId)

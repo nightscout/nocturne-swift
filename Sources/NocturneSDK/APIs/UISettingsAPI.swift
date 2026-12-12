@@ -140,6 +140,52 @@ open class UISettingsAPI {
     }
 
     /**
+     Get effective alarm
+     
+     - parameter urgency: (query) Whether the alarm is a warning or an urgent alarm 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: EffectiveAlarm
+     */
+    open class func uISettingsGetEffectiveAlarm(urgency: AlarmUrgency, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> EffectiveAlarm {
+        return try await uISettingsGetEffectiveAlarmWithRequestBuilder(urgency: urgency, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get effective alarm
+     - GET /api/v4/ui-settings/notifications/alarms/effective
+     - What an in-app alarm of an urgency does now: the first enabled profile, by display order, of that urgency whose schedule is active, else the generic profile of the urgency, with whether the alarm fires and plays its sound, and the emergency contacts it offers.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter urgency: (query) Whether the alarm is a warning or an urgent alarm 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<EffectiveAlarm> 
+     */
+    open class func uISettingsGetEffectiveAlarmWithRequestBuilder(urgency: AlarmUrgency, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<EffectiveAlarm> {
+        let localVariablePath = "/api/v4/ui-settings/notifications/alarms/effective"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "urgency": (wrappedValue: urgency.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<EffectiveAlarm>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get section settings
      
      - parameter section: (path) Name of any UISettingsSections entry 

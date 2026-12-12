@@ -17,13 +17,16 @@ public struct EnterTherapySettingsRequest: Sendable, Codable, Hashable {
     public var carbRatio: [TherapyEntryInput]?
     public var sensitivity: [TherapyEntryInput]?
     public var targetRange: [TargetEntryInput]?
+    /** Carbs absorbed per hour in grams, above zero; null leaves it unset. */
+    public var carbsHr: Int?
 
-    public init(glucoseUnits: String? = nil, basal: [TherapyEntryInput]? = nil, carbRatio: [TherapyEntryInput]? = nil, sensitivity: [TherapyEntryInput]? = nil, targetRange: [TargetEntryInput]? = nil) {
+    public init(glucoseUnits: String? = nil, basal: [TherapyEntryInput]? = nil, carbRatio: [TherapyEntryInput]? = nil, sensitivity: [TherapyEntryInput]? = nil, targetRange: [TargetEntryInput]? = nil, carbsHr: Int? = nil) {
         self.glucoseUnits = glucoseUnits
         self.basal = basal
         self.carbRatio = carbRatio
         self.sensitivity = sensitivity
         self.targetRange = targetRange
+        self.carbsHr = carbsHr
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +35,7 @@ public struct EnterTherapySettingsRequest: Sendable, Codable, Hashable {
         case carbRatio
         case sensitivity
         case targetRange
+        case carbsHr
     }
 
     // Encodable protocol methods
@@ -43,6 +47,7 @@ public struct EnterTherapySettingsRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(carbRatio, forKey: .carbRatio)
         try container.encodeIfPresent(sensitivity, forKey: .sensitivity)
         try container.encodeIfPresent(targetRange, forKey: .targetRange)
+        try container.encodeIfPresent(carbsHr, forKey: .carbsHr)
     }
 }
 

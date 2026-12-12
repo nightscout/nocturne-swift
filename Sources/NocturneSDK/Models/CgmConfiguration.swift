@@ -10,16 +10,13 @@ import Foundation
 public struct CgmConfiguration: Sendable, Codable, Hashable {
 
     public var dataSourcePriority: String?
-    public var sensorWarmupHours: Int?
 
-    public init(dataSourcePriority: String? = nil, sensorWarmupHours: Int? = nil) {
+    public init(dataSourcePriority: String? = nil) {
         self.dataSourcePriority = dataSourcePriority
-        self.sensorWarmupHours = sensorWarmupHours
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case dataSourcePriority
-        case sensorWarmupHours
     }
 
     // Encodable protocol methods
@@ -27,7 +24,6 @@ public struct CgmConfiguration: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(dataSourcePriority, forKey: .dataSourcePriority)
-        try container.encodeIfPresent(sensorWarmupHours, forKey: .sensorWarmupHours)
     }
 }
 

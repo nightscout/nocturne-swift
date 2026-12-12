@@ -9,12 +9,12 @@ import Foundation
 
 /**  */
 public enum DayOfWeek: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
-    case _3 = 3
-    case _4 = 4
-    case _5 = 5
-    case _6 = 6
+    case sunday = 0
+    case monday = 1
+    case tuesday = 2
+    case wednesday = 3
+    case thursday = 4
+    case friday = 5
+    case saturday = 6
     case unknownDefaultOpenApi = 11184809
 }

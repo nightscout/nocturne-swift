@@ -11,15 +11,21 @@ public struct SetupHubItem: Sendable, Codable, Hashable {
 
     public var key: SetupHubItemKey?
     public var state: SetupHubItemState?
+    public var canSetAside: Bool?
+    public var gaps: [TherapySettingGap]?
 
-    public init(key: SetupHubItemKey? = nil, state: SetupHubItemState? = nil) {
+    public init(key: SetupHubItemKey? = nil, state: SetupHubItemState? = nil, canSetAside: Bool? = nil, gaps: [TherapySettingGap]? = nil) {
         self.key = key
         self.state = state
+        self.canSetAside = canSetAside
+        self.gaps = gaps
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case key
         case state
+        case canSetAside
+        case gaps
     }
 
     // Encodable protocol methods
@@ -28,6 +34,8 @@ public struct SetupHubItem: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(key, forKey: .key)
         try container.encodeIfPresent(state, forKey: .state)
+        try container.encodeIfPresent(canSetAside, forKey: .canSetAside)
+        try container.encodeIfPresent(gaps, forKey: .gaps)
     }
 }
 

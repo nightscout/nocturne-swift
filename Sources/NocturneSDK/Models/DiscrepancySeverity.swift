@@ -9,8 +9,8 @@ import Foundation
 
 /**  */
 public enum DiscrepancySeverity: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
+    case minor = 0
+    case major = 1
+    case critical = 2
     case unknownDefaultOpenApi = 11184809
 }

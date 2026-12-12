@@ -9,6 +9,7 @@ import Foundation
 
 public struct UserAlarmConfiguration: Sendable, Codable, Hashable {
 
+    public static let globalVolumeRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
     public var version: Int?
     public var enabled: Bool?
     public var soundEnabled: Bool?

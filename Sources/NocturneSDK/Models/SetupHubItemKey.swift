@@ -15,5 +15,6 @@ public enum SetupHubItemKey: String, Sendable, Codable, CaseIterable, CaseIterab
     case therapy = "Therapy"
     case sharing = "Sharing"
     case about = "About"
+    case therapySettingsIncomplete = "TherapySettingsIncomplete"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

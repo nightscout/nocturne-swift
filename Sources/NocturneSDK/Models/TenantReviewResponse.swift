@@ -16,8 +16,9 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
     public var people: [TenantReviewPerson]?
     public var peopleWithRulesPending: Int?
     public var thresholds: TenantReviewThresholds?
+    public var sufficientWear: Double?
 
-    public init(from: Date? = nil, to: Date? = nil, previousFrom: Date? = nil, previousTo: Date? = nil, people: [TenantReviewPerson]? = nil, peopleWithRulesPending: Int? = nil, thresholds: TenantReviewThresholds? = nil) {
+    public init(from: Date? = nil, to: Date? = nil, previousFrom: Date? = nil, previousTo: Date? = nil, people: [TenantReviewPerson]? = nil, peopleWithRulesPending: Int? = nil, thresholds: TenantReviewThresholds? = nil, sufficientWear: Double? = nil) {
         self.from = from
         self.to = to
         self.previousFrom = previousFrom
@@ -25,6 +26,7 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
         self.people = people
         self.peopleWithRulesPending = peopleWithRulesPending
         self.thresholds = thresholds
+        self.sufficientWear = sufficientWear
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -35,6 +37,7 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
         case people
         case peopleWithRulesPending
         case thresholds
+        case sufficientWear
     }
 
     // Encodable protocol methods
@@ -48,6 +51,7 @@ public struct TenantReviewResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(people, forKey: .people)
         try container.encodeIfPresent(peopleWithRulesPending, forKey: .peopleWithRulesPending)
         try container.encodeIfPresent(thresholds, forKey: .thresholds)
+        try container.encodeIfPresent(sufficientWear, forKey: .sufficientWear)
     }
 }
 

@@ -11,15 +11,18 @@ public struct DataQualitySettings: Sendable, Codable, Hashable {
 
     public var sleepSchedule: SleepScheduleSettings?
     public var compressionLowDetection: CompressionLowDetectionSettings?
+    public var sensorChangeDetection: SensorChangeDetectionSettings?
 
-    public init(sleepSchedule: SleepScheduleSettings? = nil, compressionLowDetection: CompressionLowDetectionSettings? = nil) {
+    public init(sleepSchedule: SleepScheduleSettings? = nil, compressionLowDetection: CompressionLowDetectionSettings? = nil, sensorChangeDetection: SensorChangeDetectionSettings? = nil) {
         self.sleepSchedule = sleepSchedule
         self.compressionLowDetection = compressionLowDetection
+        self.sensorChangeDetection = sensorChangeDetection
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case sleepSchedule
         case compressionLowDetection
+        case sensorChangeDetection
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct DataQualitySettings: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(sleepSchedule, forKey: .sleepSchedule)
         try container.encodeIfPresent(compressionLowDetection, forKey: .compressionLowDetection)
+        try container.encodeIfPresent(sensorChangeDetection, forKey: .sensorChangeDetection)
     }
 }
 

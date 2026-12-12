@@ -9,9 +9,9 @@ import Foundation
 
 /**  */
 public enum TenantCreationInviteStatus: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
-    case _3 = 3
+    case active = 0
+    case revoked = 1
+    case expired = 2
+    case usedUp = 3
     case unknownDefaultOpenApi = 11184809
 }

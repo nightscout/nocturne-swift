@@ -15,5 +15,6 @@ public enum AlertPayloadKind: String, Sendable, Codable, CaseIterable, CaseItera
     case held = "held"
     case heldClosed = "held_closed"
     case repeatUnevaluable = "repeat_unevaluable"
+    case noLevelZeroChannel = "no_level_zero_channel"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

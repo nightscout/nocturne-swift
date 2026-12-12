@@ -32,6 +32,8 @@ public struct Entry: Sendable, Codable, Hashable {
     public var filtered: Double?
     public var unfiltered: Double?
     public var rssi: Int?
+    public var quality: String?
+    public var sensorStatus: String?
     public var slope: Double?
     public var intercept: Double?
     public var scale: Double?
@@ -48,7 +50,7 @@ public struct Entry: Sendable, Codable, Hashable {
     public var srvCreated: Int64?
     public var subject: String?
 
-    public init(mills: Int64? = nil, utcOffset: Int? = nil, id: String? = nil, date: Int64? = nil, dateString: String? = nil, mgdl: Double? = nil, mbg: Double? = nil, mmol: Double? = nil, sgv: Double? = nil, direction: String? = nil, trend: Int? = nil, trendRate: Double? = nil, isCalibration: Bool? = nil, type: String? = nil, device: String? = nil, notes: String? = nil, delta: Double? = nil, scaled: JSONValue? = nil, sysTime: String? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, rssi: Int? = nil, slope: Double? = nil, intercept: Double? = nil, scale: Double? = nil, createdAt: String? = nil, modifiedAt: Date? = nil, dataSource: String? = nil, meta: [String: JSONValue]? = nil, app: String? = nil, units: String? = nil, isValid: Bool? = nil, isReadOnly: Bool? = nil, identifier: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, subject: String? = nil) {
+    public init(mills: Int64? = nil, utcOffset: Int? = nil, id: String? = nil, date: Int64? = nil, dateString: String? = nil, mgdl: Double? = nil, mbg: Double? = nil, mmol: Double? = nil, sgv: Double? = nil, direction: String? = nil, trend: Int? = nil, trendRate: Double? = nil, isCalibration: Bool? = nil, type: String? = nil, device: String? = nil, notes: String? = nil, delta: Double? = nil, scaled: JSONValue? = nil, sysTime: String? = nil, noise: Int? = nil, filtered: Double? = nil, unfiltered: Double? = nil, rssi: Int? = nil, quality: String? = nil, sensorStatus: String? = nil, slope: Double? = nil, intercept: Double? = nil, scale: Double? = nil, createdAt: String? = nil, modifiedAt: Date? = nil, dataSource: String? = nil, meta: [String: JSONValue]? = nil, app: String? = nil, units: String? = nil, isValid: Bool? = nil, isReadOnly: Bool? = nil, identifier: String? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, subject: String? = nil) {
         self.mills = mills
         self.utcOffset = utcOffset
         self.id = id
@@ -72,6 +74,8 @@ public struct Entry: Sendable, Codable, Hashable {
         self.filtered = filtered
         self.unfiltered = unfiltered
         self.rssi = rssi
+        self.quality = quality
+        self.sensorStatus = sensorStatus
         self.slope = slope
         self.intercept = intercept
         self.scale = scale
@@ -113,6 +117,8 @@ public struct Entry: Sendable, Codable, Hashable {
         case filtered
         case unfiltered
         case rssi
+        case quality
+        case sensorStatus
         case slope
         case intercept
         case scale
@@ -157,6 +163,8 @@ public struct Entry: Sendable, Codable, Hashable {
         try container.encodeIfPresent(filtered, forKey: .filtered)
         try container.encodeIfPresent(unfiltered, forKey: .unfiltered)
         try container.encodeIfPresent(rssi, forKey: .rssi)
+        try container.encodeIfPresent(quality, forKey: .quality)
+        try container.encodeIfPresent(sensorStatus, forKey: .sensorStatus)
         try container.encodeIfPresent(slope, forKey: .slope)
         try container.encodeIfPresent(intercept, forKey: .intercept)
         try container.encodeIfPresent(scale, forKey: .scale)

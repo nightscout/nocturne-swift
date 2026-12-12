@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** The accepted values of OnUnknown and GlucoseFreshnessMinutes. */
+/** The accepted values of OnUnknown, GlucoseFreshnessMinutes and Renotify. */
 public struct AlertRuleSettingOptionsResponse: Sendable, Codable, Hashable {
 
     public var onUnknownValues: [String]?
@@ -16,13 +16,31 @@ public struct AlertRuleSettingOptionsResponse: Sendable, Codable, Hashable {
     public var defaultGlucoseFreshnessMinutes: Int?
     public var minGlucoseFreshnessMinutes: Int?
     public var maxGlucoseFreshnessMinutes: Int?
+    /** The shortest repeat interval, in minutes. */
+    public var minRenotifyIntervalMinutes: Int?
+    /** The longest repeat interval, in minutes. */
+    public var maxRenotifyIntervalMinutes: Int?
+    /** The most escalation steps a repeat declares. */
+    public var maxRenotifySteps: Int?
+    /** The fewest interval repeats an escalation step can wait for. */
+    public var minRenotifyStepAfter: Int?
+    /** The lowest level an escalation step names. */
+    public var minRenotifyLevel: Int?
+    /** The highest level an escalation step names. */
+    public var maxRenotifyLevel: Int?
 
-    public init(onUnknownValues: [String]? = nil, defaultOnUnknown: String? = nil, defaultGlucoseFreshnessMinutes: Int? = nil, minGlucoseFreshnessMinutes: Int? = nil, maxGlucoseFreshnessMinutes: Int? = nil) {
+    public init(onUnknownValues: [String]? = nil, defaultOnUnknown: String? = nil, defaultGlucoseFreshnessMinutes: Int? = nil, minGlucoseFreshnessMinutes: Int? = nil, maxGlucoseFreshnessMinutes: Int? = nil, minRenotifyIntervalMinutes: Int? = nil, maxRenotifyIntervalMinutes: Int? = nil, maxRenotifySteps: Int? = nil, minRenotifyStepAfter: Int? = nil, minRenotifyLevel: Int? = nil, maxRenotifyLevel: Int? = nil) {
         self.onUnknownValues = onUnknownValues
         self.defaultOnUnknown = defaultOnUnknown
         self.defaultGlucoseFreshnessMinutes = defaultGlucoseFreshnessMinutes
         self.minGlucoseFreshnessMinutes = minGlucoseFreshnessMinutes
         self.maxGlucoseFreshnessMinutes = maxGlucoseFreshnessMinutes
+        self.minRenotifyIntervalMinutes = minRenotifyIntervalMinutes
+        self.maxRenotifyIntervalMinutes = maxRenotifyIntervalMinutes
+        self.maxRenotifySteps = maxRenotifySteps
+        self.minRenotifyStepAfter = minRenotifyStepAfter
+        self.minRenotifyLevel = minRenotifyLevel
+        self.maxRenotifyLevel = maxRenotifyLevel
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -31,6 +49,12 @@ public struct AlertRuleSettingOptionsResponse: Sendable, Codable, Hashable {
         case defaultGlucoseFreshnessMinutes
         case minGlucoseFreshnessMinutes
         case maxGlucoseFreshnessMinutes
+        case minRenotifyIntervalMinutes
+        case maxRenotifyIntervalMinutes
+        case maxRenotifySteps
+        case minRenotifyStepAfter
+        case minRenotifyLevel
+        case maxRenotifyLevel
     }
 
     // Encodable protocol methods
@@ -42,6 +66,12 @@ public struct AlertRuleSettingOptionsResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(defaultGlucoseFreshnessMinutes, forKey: .defaultGlucoseFreshnessMinutes)
         try container.encodeIfPresent(minGlucoseFreshnessMinutes, forKey: .minGlucoseFreshnessMinutes)
         try container.encodeIfPresent(maxGlucoseFreshnessMinutes, forKey: .maxGlucoseFreshnessMinutes)
+        try container.encodeIfPresent(minRenotifyIntervalMinutes, forKey: .minRenotifyIntervalMinutes)
+        try container.encodeIfPresent(maxRenotifyIntervalMinutes, forKey: .maxRenotifyIntervalMinutes)
+        try container.encodeIfPresent(maxRenotifySteps, forKey: .maxRenotifySteps)
+        try container.encodeIfPresent(minRenotifyStepAfter, forKey: .minRenotifyStepAfter)
+        try container.encodeIfPresent(minRenotifyLevel, forKey: .minRenotifyLevel)
+        try container.encodeIfPresent(maxRenotifyLevel, forKey: .maxRenotifyLevel)
     }
 }
 

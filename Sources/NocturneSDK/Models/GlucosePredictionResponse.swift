@@ -12,16 +12,18 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
 
     /** Timestamp when predictions were calculated */
     public var timestamp: Date?
-    /** Current blood glucose (mg/dL) */
+    /** Current blood glucose (mg/dL); null when the caller cannot read glucose or the loop did not report it */
     public var currentBg: Double?
-    /** Rate of glucose change (mg/dL per 5 min) */
+    /** Rate of glucose change (mg/dL per 5 min); null when the caller cannot read glucose or the loop did not report it */
     public var delta: Double?
-    /** Eventual blood glucose if trend continues (mg/dL) */
+    /** Eventual blood glucose if trend continues (mg/dL); null when the caller cannot read glucose or the loop did not report it */
     public var eventualBg: Double?
-    /** Current insulin on board (U) */
+    /** Current insulin on board (U); null when the caller cannot read treatments or the loop did not report it */
     public var iob: Double?
-    /** Current carbs on board (g) */
+    /** Current carbs on board (g); null when no carb ratio is set, the caller cannot read treatments or the loop did not report it */
     public var cob: Double?
+    /** True when no carb ratio is set and a carb entry falls in the treatments the forecast reads, so the curves do not count those carbs. */
+    public var carbsNotCounted: Bool?
     /** Sensitivity ratio used (1.0 = normal) */
     public var sensitivityRatio: Double?
     /** Prediction interval in minutes */
@@ -29,13 +31,14 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
     public var predictions: PredictionCurves?
     public var algorithm: AidAlgorithm?
 
-    public init(timestamp: Date? = nil, currentBg: Double? = nil, delta: Double? = nil, eventualBg: Double? = nil, iob: Double? = nil, cob: Double? = nil, sensitivityRatio: Double? = nil, intervalMinutes: Int? = nil, predictions: PredictionCurves? = nil, algorithm: AidAlgorithm? = nil) {
+    public init(timestamp: Date? = nil, currentBg: Double? = nil, delta: Double? = nil, eventualBg: Double? = nil, iob: Double? = nil, cob: Double? = nil, carbsNotCounted: Bool? = nil, sensitivityRatio: Double? = nil, intervalMinutes: Int? = nil, predictions: PredictionCurves? = nil, algorithm: AidAlgorithm? = nil) {
         self.timestamp = timestamp
         self.currentBg = currentBg
         self.delta = delta
         self.eventualBg = eventualBg
         self.iob = iob
         self.cob = cob
+        self.carbsNotCounted = carbsNotCounted
         self.sensitivityRatio = sensitivityRatio
         self.intervalMinutes = intervalMinutes
         self.predictions = predictions
@@ -49,6 +52,7 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
         case eventualBg
         case iob
         case cob
+        case carbsNotCounted
         case sensitivityRatio
         case intervalMinutes
         case predictions
@@ -65,6 +69,7 @@ public struct GlucosePredictionResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(eventualBg, forKey: .eventualBg)
         try container.encodeIfPresent(iob, forKey: .iob)
         try container.encodeIfPresent(cob, forKey: .cob)
+        try container.encodeIfPresent(carbsNotCounted, forKey: .carbsNotCounted)
         try container.encodeIfPresent(sensitivityRatio, forKey: .sensitivityRatio)
         try container.encodeIfPresent(intervalMinutes, forKey: .intervalMinutes)
         try container.encodeIfPresent(predictions, forKey: .predictions)

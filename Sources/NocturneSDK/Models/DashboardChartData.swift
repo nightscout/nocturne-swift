@@ -18,7 +18,10 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
     public var maxIob: Double
     public var maxCob: Double
     public var noInsulinActionTime: Bool?
+    public var cobMissingSettings: [MissingTherapySetting]?
     public var glucoseData: [GlucosePointDto]?
+    public var glucoseGapLimitMinutes: Double?
+    public var invalidGlucoseData: [GlucosePointDto]?
     public var thresholds: ChartThresholdsDto?
     public var bolusMarkers: [BolusMarkerDto]?
     public var carbMarkers: [CarbMarkerDto]?
@@ -29,6 +32,7 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
     public var overrideSpans: [ChartStateSpanDto]?
     public var temporaryTargetSpans: [ChartTemporaryTargetDto]?
     public var activitySpans: [ChartStateSpanDto]?
+    public var dataExclusionSpans: [ChartStateSpanDto]?
     public var tempBasalSpans: [ChartStateSpanDto]?
     public var basalDeliverySpans: [BasalDeliverySpanDto]?
     public var lastPumpSyncMills: Int64?
@@ -38,7 +42,7 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
     public var heartRateSeries: [HeartRatePointDto]?
     public var stepSeries: [StepBubbleDto]?
 
-    public init(iobSeries: [TimeSeriesPoint]? = nil, cobSeries: [TimeSeriesPoint]? = nil, basalSeries: [BasalPoint]? = nil, defaultBasalRate: Double? = nil, maxBasalRate: Double, minIob: Double, maxIob: Double, maxCob: Double, noInsulinActionTime: Bool? = nil, glucoseData: [GlucosePointDto]? = nil, thresholds: ChartThresholdsDto? = nil, bolusMarkers: [BolusMarkerDto]? = nil, carbMarkers: [CarbMarkerDto]? = nil, deviceEventMarkers: [DeviceEventMarkerDto]? = nil, bgCheckMarkers: [BgCheckMarkerDto]? = nil, pumpModeSpans: [ChartStateSpanDto]? = nil, profileSpans: [ChartStateSpanDto]? = nil, overrideSpans: [ChartStateSpanDto]? = nil, temporaryTargetSpans: [ChartTemporaryTargetDto]? = nil, activitySpans: [ChartStateSpanDto]? = nil, tempBasalSpans: [ChartStateSpanDto]? = nil, basalDeliverySpans: [BasalDeliverySpanDto]? = nil, lastPumpSyncMills: Int64? = nil, basalInjectionMarkers: [BasalInjectionMarkerDto]? = nil, systemEventMarkers: [SystemEventMarkerDto]? = nil, trackerMarkers: [TrackerMarkerDto]? = nil, heartRateSeries: [HeartRatePointDto]? = nil, stepSeries: [StepBubbleDto]? = nil) {
+    public init(iobSeries: [TimeSeriesPoint]? = nil, cobSeries: [TimeSeriesPoint]? = nil, basalSeries: [BasalPoint]? = nil, defaultBasalRate: Double? = nil, maxBasalRate: Double, minIob: Double, maxIob: Double, maxCob: Double, noInsulinActionTime: Bool? = nil, cobMissingSettings: [MissingTherapySetting]? = nil, glucoseData: [GlucosePointDto]? = nil, glucoseGapLimitMinutes: Double? = nil, invalidGlucoseData: [GlucosePointDto]? = nil, thresholds: ChartThresholdsDto? = nil, bolusMarkers: [BolusMarkerDto]? = nil, carbMarkers: [CarbMarkerDto]? = nil, deviceEventMarkers: [DeviceEventMarkerDto]? = nil, bgCheckMarkers: [BgCheckMarkerDto]? = nil, pumpModeSpans: [ChartStateSpanDto]? = nil, profileSpans: [ChartStateSpanDto]? = nil, overrideSpans: [ChartStateSpanDto]? = nil, temporaryTargetSpans: [ChartTemporaryTargetDto]? = nil, activitySpans: [ChartStateSpanDto]? = nil, dataExclusionSpans: [ChartStateSpanDto]? = nil, tempBasalSpans: [ChartStateSpanDto]? = nil, basalDeliverySpans: [BasalDeliverySpanDto]? = nil, lastPumpSyncMills: Int64? = nil, basalInjectionMarkers: [BasalInjectionMarkerDto]? = nil, systemEventMarkers: [SystemEventMarkerDto]? = nil, trackerMarkers: [TrackerMarkerDto]? = nil, heartRateSeries: [HeartRatePointDto]? = nil, stepSeries: [StepBubbleDto]? = nil) {
         self.iobSeries = iobSeries
         self.cobSeries = cobSeries
         self.basalSeries = basalSeries
@@ -48,7 +52,10 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         self.maxIob = maxIob
         self.maxCob = maxCob
         self.noInsulinActionTime = noInsulinActionTime
+        self.cobMissingSettings = cobMissingSettings
         self.glucoseData = glucoseData
+        self.glucoseGapLimitMinutes = glucoseGapLimitMinutes
+        self.invalidGlucoseData = invalidGlucoseData
         self.thresholds = thresholds
         self.bolusMarkers = bolusMarkers
         self.carbMarkers = carbMarkers
@@ -59,6 +66,7 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         self.overrideSpans = overrideSpans
         self.temporaryTargetSpans = temporaryTargetSpans
         self.activitySpans = activitySpans
+        self.dataExclusionSpans = dataExclusionSpans
         self.tempBasalSpans = tempBasalSpans
         self.basalDeliverySpans = basalDeliverySpans
         self.lastPumpSyncMills = lastPumpSyncMills
@@ -79,7 +87,10 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         case maxIob
         case maxCob
         case noInsulinActionTime
+        case cobMissingSettings
         case glucoseData
+        case glucoseGapLimitMinutes
+        case invalidGlucoseData
         case thresholds
         case bolusMarkers
         case carbMarkers
@@ -90,6 +101,7 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         case overrideSpans
         case temporaryTargetSpans
         case activitySpans
+        case dataExclusionSpans
         case tempBasalSpans
         case basalDeliverySpans
         case lastPumpSyncMills
@@ -113,7 +125,10 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         try container.encode(maxIob, forKey: .maxIob)
         try container.encode(maxCob, forKey: .maxCob)
         try container.encodeIfPresent(noInsulinActionTime, forKey: .noInsulinActionTime)
+        try container.encodeIfPresent(cobMissingSettings, forKey: .cobMissingSettings)
         try container.encodeIfPresent(glucoseData, forKey: .glucoseData)
+        try container.encodeIfPresent(glucoseGapLimitMinutes, forKey: .glucoseGapLimitMinutes)
+        try container.encodeIfPresent(invalidGlucoseData, forKey: .invalidGlucoseData)
         try container.encodeIfPresent(thresholds, forKey: .thresholds)
         try container.encodeIfPresent(bolusMarkers, forKey: .bolusMarkers)
         try container.encodeIfPresent(carbMarkers, forKey: .carbMarkers)
@@ -124,6 +139,7 @@ public struct DashboardChartData: Sendable, Codable, Hashable {
         try container.encodeIfPresent(overrideSpans, forKey: .overrideSpans)
         try container.encodeIfPresent(temporaryTargetSpans, forKey: .temporaryTargetSpans)
         try container.encodeIfPresent(activitySpans, forKey: .activitySpans)
+        try container.encodeIfPresent(dataExclusionSpans, forKey: .dataExclusionSpans)
         try container.encodeIfPresent(tempBasalSpans, forKey: .tempBasalSpans)
         try container.encodeIfPresent(basalDeliverySpans, forKey: .basalDeliverySpans)
         try container.encodeIfPresent(lastPumpSyncMills, forKey: .lastPumpSyncMills)

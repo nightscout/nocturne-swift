@@ -13,12 +13,14 @@ public struct GlucosePointDto: Sendable, Codable, Hashable {
     public var sgv: Double?
     public var direction: String?
     public var dataSource: String?
+    public var startsRun: Bool?
 
-    public init(time: Int64? = nil, sgv: Double? = nil, direction: String? = nil, dataSource: String? = nil) {
+    public init(time: Int64? = nil, sgv: Double? = nil, direction: String? = nil, dataSource: String? = nil, startsRun: Bool? = nil) {
         self.time = time
         self.sgv = sgv
         self.direction = direction
         self.dataSource = dataSource
+        self.startsRun = startsRun
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +28,7 @@ public struct GlucosePointDto: Sendable, Codable, Hashable {
         case sgv
         case direction
         case dataSource
+        case startsRun
     }
 
     // Encodable protocol methods
@@ -36,6 +39,7 @@ public struct GlucosePointDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(sgv, forKey: .sgv)
         try container.encodeIfPresent(direction, forKey: .direction)
         try container.encodeIfPresent(dataSource, forKey: .dataSource)
+        try container.encodeIfPresent(startsRun, forKey: .startsRun)
     }
 }
 

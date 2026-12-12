@@ -107,7 +107,7 @@ open class WebhookSettingsAPI {
     /**
      Test webhook settings
      - POST /api/v4/ui-settings/notifications/webhooks/test
-     - Tests webhook settings by sending test payloads to configured URLs. The server makes the outbound POST; a destination on a private network is not called and is listed in failedUrls. The demo's shared visitor cannot call it.
+     - Tests webhook settings by posting a test payload to each supplied URL. Private destinations require WebhookDelivery:AllowPrivateDestinations to be enabled. Refused destinations appear in failedUrls.
      - Bearer Token:
        - type: http
        - name: bearer

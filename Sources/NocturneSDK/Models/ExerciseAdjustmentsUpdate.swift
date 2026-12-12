@@ -7,17 +7,21 @@
 
 import Foundation
 
-/** The identities to count as exercise: Identity of each row to mark. */
+/** The identities to count as exercise, and the overrides to leave out: Identity of each row. */
 public struct ExerciseAdjustmentsUpdate: Sendable, Codable, Hashable {
 
     public var marked: [AdjustmentIdentity]?
+    /** Overrides that never count, even when their name matches the exercise keywords. */
+    public var notExercise: [AdjustmentIdentity]?
 
-    public init(marked: [AdjustmentIdentity]? = nil) {
+    public init(marked: [AdjustmentIdentity]? = nil, notExercise: [AdjustmentIdentity]? = nil) {
         self.marked = marked
+        self.notExercise = notExercise
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case marked
+        case notExercise
     }
 
     // Encodable protocol methods
@@ -25,6 +29,7 @@ public struct ExerciseAdjustmentsUpdate: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(marked, forKey: .marked)
+        try container.encodeIfPresent(notExercise, forKey: .notExercise)
     }
 }
 

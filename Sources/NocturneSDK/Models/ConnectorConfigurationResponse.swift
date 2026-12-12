@@ -21,8 +21,9 @@ public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
     public var lastErrorAt: Date?
     public var isHealthy: Bool?
     public var lockedKeys: [String]?
+    public var unreadableAddresses: [String]?
 
-    public init(connectorName: String? = nil, configuration: JSONValue? = nil, schemaVersion: Int? = nil, isActive: Bool? = nil, lastModified: Date? = nil, modifiedBy: String? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorMessage: String? = nil, lastErrorAt: Date? = nil, isHealthy: Bool? = nil, lockedKeys: [String]? = nil) {
+    public init(connectorName: String? = nil, configuration: JSONValue? = nil, schemaVersion: Int? = nil, isActive: Bool? = nil, lastModified: Date? = nil, modifiedBy: String? = nil, lastSyncAttempt: Date? = nil, lastSuccessfulSync: Date? = nil, lastErrorMessage: String? = nil, lastErrorAt: Date? = nil, isHealthy: Bool? = nil, lockedKeys: [String]? = nil, unreadableAddresses: [String]? = nil) {
         self.connectorName = connectorName
         self.configuration = configuration
         self.schemaVersion = schemaVersion
@@ -35,6 +36,7 @@ public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
         self.lastErrorAt = lastErrorAt
         self.isHealthy = isHealthy
         self.lockedKeys = lockedKeys
+        self.unreadableAddresses = unreadableAddresses
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -50,6 +52,7 @@ public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
         case lastErrorAt
         case isHealthy
         case lockedKeys
+        case unreadableAddresses
     }
 
     // Encodable protocol methods
@@ -68,6 +71,7 @@ public struct ConnectorConfigurationResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(lastErrorAt, forKey: .lastErrorAt)
         try container.encodeIfPresent(isHealthy, forKey: .isHealthy)
         try container.encodeIfPresent(lockedKeys, forKey: .lockedKeys)
+        try container.encodeIfPresent(unreadableAddresses, forKey: .unreadableAddresses)
     }
 }
 

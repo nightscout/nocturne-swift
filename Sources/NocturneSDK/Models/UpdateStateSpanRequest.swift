@@ -13,15 +13,13 @@ public struct UpdateStateSpanRequest: Sendable, Codable, Hashable {
     public var state: String?
     public var startMills: Int64?
     public var endMills: Int64?
-    public var source: String?
     public var metadata: [String: JSONValue]?
 
-    public init(category: StateSpanCategory? = nil, state: String? = nil, startMills: Int64? = nil, endMills: Int64? = nil, source: String? = nil, metadata: [String: JSONValue]? = nil) {
+    public init(category: StateSpanCategory? = nil, state: String? = nil, startMills: Int64? = nil, endMills: Int64? = nil, metadata: [String: JSONValue]? = nil) {
         self.category = category
         self.state = state
         self.startMills = startMills
         self.endMills = endMills
-        self.source = source
         self.metadata = metadata
     }
 
@@ -30,7 +28,6 @@ public struct UpdateStateSpanRequest: Sendable, Codable, Hashable {
         case state
         case startMills
         case endMills
-        case source
         case metadata
     }
 
@@ -42,7 +39,6 @@ public struct UpdateStateSpanRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(state, forKey: .state)
         try container.encodeIfPresent(startMills, forKey: .startMills)
         try container.encodeIfPresent(endMills, forKey: .endMills)
-        try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(metadata, forKey: .metadata)
     }
 }

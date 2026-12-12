@@ -35,5 +35,6 @@ public enum SettingsEvidenceRule: String, Sendable, Codable, CaseIterable, CaseI
     case missingGlucose = "MissingGlucose"
     case insulinUncovered = "InsulinUncovered"
     case tooLittleInsulin = "TooLittleInsulin"
+    case noSensitivity = "NoSensitivity"
     case unknownDefaultOpenApi = "unknown_default_open_api"
 }

@@ -112,7 +112,7 @@ open class NotificationsAPI {
     /**
      Execute action
      - POST /api/v4/notifications/{id}/actions/{actionId}
-     - Run an action on one of the caller's own notifications; another user's notification is refused. Also accepts device.notify, which every member holding a permission has, but with it alone only alert.firing notifications can be acted on; other types need alerts.readwrite.
+     - Run an action on one of the caller's own notifications; another user's notification is refused. Also accepts device.notify, which every member holding a permission has, but with it alone a caller may run any action on an alert.firing notification and only dismiss on another type; other actions on other types need alerts.readwrite.
      - Bearer Token:
        - type: http
        - name: bearer
@@ -146,6 +146,47 @@ open class NotificationsAPI {
         let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Get bell settings
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: [NotificationBellSetting]
+     */
+    open class func notificationsGetBellSettings(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> [NotificationBellSetting] {
+        return try await notificationsGetBellSettingsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get bell settings
+     - GET /api/v4/notifications/bell-settings
+     - Every notification type, with whether the caller's bell in this site shows it and, for a type that always shows, why.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<[NotificationBellSetting]> 
+     */
+    open class func notificationsGetBellSettingsWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<[NotificationBellSetting]> {
+        let localVariablePath = "/api/v4/notifications/bell-settings"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<[NotificationBellSetting]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**
@@ -271,5 +312,48 @@ open class NotificationsAPI {
         let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set bell setting
+     
+     - parameter setNotificationBellRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Void
+     */
+    open class func notificationsSetBellSetting(setNotificationBellRequest: SetNotificationBellRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) {
+        return try await notificationsSetBellSettingWithRequestBuilder(setNotificationBellRequest: setNotificationBellRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set bell setting
+     - PUT /api/v4/notifications/bell-settings
+     - Turns one notification type on or off in the caller's own bell in this site. Notifications of a type turned off are still raised and listed on the notifications page. A type that always shows is refused.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter setNotificationBellRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Void> 
+     */
+    open class func notificationsSetBellSettingWithRequestBuilder(setNotificationBellRequest: SetNotificationBellRequest, apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<Void> {
+        let localVariablePath = "/api/v4/notifications/bell-settings"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: setNotificationBellRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = apiConfiguration.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

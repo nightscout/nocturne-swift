@@ -9,10 +9,10 @@ import Foundation
 
 /**  */
 public enum GRIZone: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
-    case _3 = 3
-    case _4 = 4
+    case a = 0
+    case b = 1
+    case c = 2
+    case d = 3
+    case e = 4
     case unknownDefaultOpenApi = 11184809
 }

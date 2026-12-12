@@ -21,8 +21,12 @@ public struct ClockChartConfig: Sendable, Codable, Hashable {
     public var lockToggles: Bool?
     public var showLegend: Bool?
     public var asBackground: Bool?
+    public var predictionMinutes: Int?
+    public var predictionDisplayMode: String?
+    public var lineColorMode: String?
+    public var lineColor: String?
 
-    public init(showIob: Bool? = nil, showCob: Bool? = nil, showBasal: Bool? = nil, showBolus: Bool? = nil, showCarbs: Bool? = nil, showDeviceEvents: Bool? = nil, showAlarms: Bool? = nil, showTrackers: Bool? = nil, showPredictions: Bool? = nil, lockToggles: Bool? = nil, showLegend: Bool? = nil, asBackground: Bool? = nil) {
+    public init(showIob: Bool? = nil, showCob: Bool? = nil, showBasal: Bool? = nil, showBolus: Bool? = nil, showCarbs: Bool? = nil, showDeviceEvents: Bool? = nil, showAlarms: Bool? = nil, showTrackers: Bool? = nil, showPredictions: Bool? = nil, lockToggles: Bool? = nil, showLegend: Bool? = nil, asBackground: Bool? = nil, predictionMinutes: Int? = nil, predictionDisplayMode: String? = nil, lineColorMode: String? = nil, lineColor: String? = nil) {
         self.showIob = showIob
         self.showCob = showCob
         self.showBasal = showBasal
@@ -35,6 +39,10 @@ public struct ClockChartConfig: Sendable, Codable, Hashable {
         self.lockToggles = lockToggles
         self.showLegend = showLegend
         self.asBackground = asBackground
+        self.predictionMinutes = predictionMinutes
+        self.predictionDisplayMode = predictionDisplayMode
+        self.lineColorMode = lineColorMode
+        self.lineColor = lineColor
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -50,6 +58,10 @@ public struct ClockChartConfig: Sendable, Codable, Hashable {
         case lockToggles
         case showLegend
         case asBackground
+        case predictionMinutes
+        case predictionDisplayMode
+        case lineColorMode
+        case lineColor
     }
 
     // Encodable protocol methods
@@ -68,6 +80,10 @@ public struct ClockChartConfig: Sendable, Codable, Hashable {
         try container.encodeIfPresent(lockToggles, forKey: .lockToggles)
         try container.encodeIfPresent(showLegend, forKey: .showLegend)
         try container.encodeIfPresent(asBackground, forKey: .asBackground)
+        try container.encodeIfPresent(predictionMinutes, forKey: .predictionMinutes)
+        try container.encodeIfPresent(predictionDisplayMode, forKey: .predictionDisplayMode)
+        try container.encodeIfPresent(lineColorMode, forKey: .lineColorMode)
+        try container.encodeIfPresent(lineColor, forKey: .lineColor)
     }
 }
 

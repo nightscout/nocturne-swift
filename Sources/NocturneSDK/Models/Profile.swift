@@ -17,6 +17,9 @@ public struct Profile: Sendable, Codable, Hashable {
     public var srvCreated: Int64?
     public var createdAt: String?
     public var isValid: Bool?
+    public var app: String?
+    public var date: Int64?
+    public var utcOffset: Int?
     public var units: String?
     public var store: [String: ProfileData]?
     public var enteredBy: String?
@@ -36,7 +39,7 @@ public struct Profile: Sendable, Codable, Hashable {
     public var NSCLIENT_ID: JSONValue?
     public var isExternallyManaged: Bool?
 
-    public init(id: String? = nil, defaultProfile: String? = nil, startDate: String? = nil, mills: Int64? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, createdAt: String? = nil, isValid: Bool? = nil, units: String? = nil, store: [String: ProfileData]? = nil, enteredBy: String? = nil, dataSource: String? = nil, loopSettings: LoopProfileSettings? = nil, isAPNSProduction: Bool? = nil, deviceToken: String? = nil, bundleIdentifier: String? = nil, teamID: String? = nil, expirationDate: JSONValue? = nil, overridePresets: JSONValue? = nil, remoteCommands: JSONValue? = nil, profileEditLimits: JSONValue? = nil, scheduledSwitches: JSONValue? = nil, scheduledSwitchesFingerprint: String? = nil, profileFingerprints: JSONValue? = nil, NSCLIENT_ID: JSONValue? = nil, isExternallyManaged: Bool? = nil) {
+    public init(id: String? = nil, defaultProfile: String? = nil, startDate: String? = nil, mills: Int64? = nil, srvModified: Int64? = nil, srvCreated: Int64? = nil, createdAt: String? = nil, isValid: Bool? = nil, app: String? = nil, date: Int64? = nil, utcOffset: Int? = nil, units: String? = nil, store: [String: ProfileData]? = nil, enteredBy: String? = nil, dataSource: String? = nil, loopSettings: LoopProfileSettings? = nil, isAPNSProduction: Bool? = nil, deviceToken: String? = nil, bundleIdentifier: String? = nil, teamID: String? = nil, expirationDate: JSONValue? = nil, overridePresets: JSONValue? = nil, remoteCommands: JSONValue? = nil, profileEditLimits: JSONValue? = nil, scheduledSwitches: JSONValue? = nil, scheduledSwitchesFingerprint: String? = nil, profileFingerprints: JSONValue? = nil, NSCLIENT_ID: JSONValue? = nil, isExternallyManaged: Bool? = nil) {
         self.id = id
         self.defaultProfile = defaultProfile
         self.startDate = startDate
@@ -45,6 +48,9 @@ public struct Profile: Sendable, Codable, Hashable {
         self.srvCreated = srvCreated
         self.createdAt = createdAt
         self.isValid = isValid
+        self.app = app
+        self.date = date
+        self.utcOffset = utcOffset
         self.units = units
         self.store = store
         self.enteredBy = enteredBy
@@ -74,6 +80,9 @@ public struct Profile: Sendable, Codable, Hashable {
         case srvCreated
         case createdAt = "created_at"
         case isValid
+        case app
+        case date
+        case utcOffset
         case units
         case store
         case enteredBy
@@ -94,6 +103,21 @@ public struct Profile: Sendable, Codable, Hashable {
         case isExternallyManaged
     }
 
+    public var additionalProperties: [String: JSONValue] = [:]
+
+    public subscript(key: String) -> JSONValue? {
+        get {
+            if let value = additionalProperties[key] {
+                return value
+            }
+            return nil
+        }
+
+        set {
+            additionalProperties[key] = newValue
+        }
+    }
+
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
@@ -106,6 +130,9 @@ public struct Profile: Sendable, Codable, Hashable {
         try container.encodeIfPresent(srvCreated, forKey: .srvCreated)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(isValid, forKey: .isValid)
+        try container.encodeIfPresent(app, forKey: .app)
+        try container.encodeIfPresent(date, forKey: .date)
+        try container.encodeIfPresent(utcOffset, forKey: .utcOffset)
         try container.encodeIfPresent(units, forKey: .units)
         try container.encodeIfPresent(store, forKey: .store)
         try container.encodeIfPresent(enteredBy, forKey: .enteredBy)
@@ -124,6 +151,76 @@ public struct Profile: Sendable, Codable, Hashable {
         try container.encodeIfPresent(profileFingerprints, forKey: .profileFingerprints)
         try container.encodeIfPresent(NSCLIENT_ID, forKey: .NSCLIENT_ID)
         try container.encodeIfPresent(isExternallyManaged, forKey: .isExternallyManaged)
+        var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
+        try additionalPropertiesContainer.encodeMap(additionalProperties)
+    }
+
+    // Decodable protocol methods
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+
+        id = try container.decodeIfPresent(String.self, forKey: .id)
+        defaultProfile = try container.decodeIfPresent(String.self, forKey: .defaultProfile)
+        startDate = try container.decodeIfPresent(String.self, forKey: .startDate)
+        mills = try container.decodeIfPresent(Int64.self, forKey: .mills)
+        srvModified = try container.decodeIfPresent(Int64.self, forKey: .srvModified)
+        srvCreated = try container.decodeIfPresent(Int64.self, forKey: .srvCreated)
+        createdAt = try container.decodeIfPresent(String.self, forKey: .createdAt)
+        isValid = try container.decodeIfPresent(Bool.self, forKey: .isValid)
+        app = try container.decodeIfPresent(String.self, forKey: .app)
+        date = try container.decodeIfPresent(Int64.self, forKey: .date)
+        utcOffset = try container.decodeIfPresent(Int.self, forKey: .utcOffset)
+        units = try container.decodeIfPresent(String.self, forKey: .units)
+        store = try container.decodeIfPresent([String: ProfileData].self, forKey: .store)
+        enteredBy = try container.decodeIfPresent(String.self, forKey: .enteredBy)
+        dataSource = try container.decodeIfPresent(String.self, forKey: .dataSource)
+        loopSettings = try container.decodeIfPresent(LoopProfileSettings.self, forKey: .loopSettings)
+        isAPNSProduction = try container.decodeIfPresent(Bool.self, forKey: .isAPNSProduction)
+        deviceToken = try container.decodeIfPresent(String.self, forKey: .deviceToken)
+        bundleIdentifier = try container.decodeIfPresent(String.self, forKey: .bundleIdentifier)
+        teamID = try container.decodeIfPresent(String.self, forKey: .teamID)
+        expirationDate = try container.decodeIfPresent(JSONValue.self, forKey: .expirationDate)
+        overridePresets = try container.decodeIfPresent(JSONValue.self, forKey: .overridePresets)
+        remoteCommands = try container.decodeIfPresent(JSONValue.self, forKey: .remoteCommands)
+        profileEditLimits = try container.decodeIfPresent(JSONValue.self, forKey: .profileEditLimits)
+        scheduledSwitches = try container.decodeIfPresent(JSONValue.self, forKey: .scheduledSwitches)
+        scheduledSwitchesFingerprint = try container.decodeIfPresent(String.self, forKey: .scheduledSwitchesFingerprint)
+        profileFingerprints = try container.decodeIfPresent(JSONValue.self, forKey: .profileFingerprints)
+        NSCLIENT_ID = try container.decodeIfPresent(JSONValue.self, forKey: .NSCLIENT_ID)
+        isExternallyManaged = try container.decodeIfPresent(Bool.self, forKey: .isExternallyManaged)
+        var nonAdditionalPropertyKeys = Set<String>()
+        nonAdditionalPropertyKeys.insert("_id")
+        nonAdditionalPropertyKeys.insert("defaultProfile")
+        nonAdditionalPropertyKeys.insert("startDate")
+        nonAdditionalPropertyKeys.insert("mills")
+        nonAdditionalPropertyKeys.insert("srvModified")
+        nonAdditionalPropertyKeys.insert("srvCreated")
+        nonAdditionalPropertyKeys.insert("created_at")
+        nonAdditionalPropertyKeys.insert("isValid")
+        nonAdditionalPropertyKeys.insert("app")
+        nonAdditionalPropertyKeys.insert("date")
+        nonAdditionalPropertyKeys.insert("utcOffset")
+        nonAdditionalPropertyKeys.insert("units")
+        nonAdditionalPropertyKeys.insert("store")
+        nonAdditionalPropertyKeys.insert("enteredBy")
+        nonAdditionalPropertyKeys.insert("data_source")
+        nonAdditionalPropertyKeys.insert("loopSettings")
+        nonAdditionalPropertyKeys.insert("isAPNSProduction")
+        nonAdditionalPropertyKeys.insert("deviceToken")
+        nonAdditionalPropertyKeys.insert("bundleIdentifier")
+        nonAdditionalPropertyKeys.insert("teamID")
+        nonAdditionalPropertyKeys.insert("expirationDate")
+        nonAdditionalPropertyKeys.insert("overridePresets")
+        nonAdditionalPropertyKeys.insert("remoteCommands")
+        nonAdditionalPropertyKeys.insert("profileEditLimits")
+        nonAdditionalPropertyKeys.insert("scheduledSwitches")
+        nonAdditionalPropertyKeys.insert("scheduledSwitchesFingerprint")
+        nonAdditionalPropertyKeys.insert("profileFingerprints")
+        nonAdditionalPropertyKeys.insert("NSCLIENT_ID")
+        nonAdditionalPropertyKeys.insert("isExternallyManaged")
+        let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
+        additionalProperties = try additionalPropertiesContainer.decodeMap(JSONValue.self, excludedKeys: nonAdditionalPropertyKeys)
     }
 }
 

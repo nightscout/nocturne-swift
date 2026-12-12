@@ -22,8 +22,10 @@ public struct InAppNotificationDto: Sendable, Codable, Hashable {
     public var sourceId: String?
     public var metadata: [String: JSONValue]?
     public var actions: [NotificationActionDto]?
+    public var shownInBell: Bool
+    public var raisedOnDevice: Bool
 
-    public init(id: String? = nil, type: String? = nil, category: NotificationCategory? = nil, urgency: NotificationUrgency? = nil, title: String? = nil, subtitle: String? = nil, createdAt: Date? = nil, readAt: Date? = nil, icon: String? = nil, source: String? = nil, sourceId: String? = nil, metadata: [String: JSONValue]? = nil, actions: [NotificationActionDto]? = nil) {
+    public init(id: String? = nil, type: String? = nil, category: NotificationCategory? = nil, urgency: NotificationUrgency? = nil, title: String? = nil, subtitle: String? = nil, createdAt: Date? = nil, readAt: Date? = nil, icon: String? = nil, source: String? = nil, sourceId: String? = nil, metadata: [String: JSONValue]? = nil, actions: [NotificationActionDto]? = nil, shownInBell: Bool, raisedOnDevice: Bool) {
         self.id = id
         self.type = type
         self.category = category
@@ -37,6 +39,8 @@ public struct InAppNotificationDto: Sendable, Codable, Hashable {
         self.sourceId = sourceId
         self.metadata = metadata
         self.actions = actions
+        self.shownInBell = shownInBell
+        self.raisedOnDevice = raisedOnDevice
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -53,6 +57,8 @@ public struct InAppNotificationDto: Sendable, Codable, Hashable {
         case sourceId
         case metadata
         case actions
+        case shownInBell
+        case raisedOnDevice
     }
 
     // Encodable protocol methods
@@ -72,6 +78,8 @@ public struct InAppNotificationDto: Sendable, Codable, Hashable {
         try container.encodeIfPresent(sourceId, forKey: .sourceId)
         try container.encodeIfPresent(metadata, forKey: .metadata)
         try container.encodeIfPresent(actions, forKey: .actions)
+        try container.encode(shownInBell, forKey: .shownInBell)
+        try container.encode(raisedOnDevice, forKey: .raisedOnDevice)
     }
 }
 

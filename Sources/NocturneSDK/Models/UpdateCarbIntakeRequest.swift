@@ -18,12 +18,10 @@ public struct UpdateCarbIntakeRequest: Sendable, Codable, Hashable {
     public var device: String?
     /** Name of the application that submitted this record. */
     public var app: String?
-    /** Upstream data source identifier; required when SyncIdentifier is supplied. */
+    /** Upstream data source identifier. */
     public var dataSource: String?
     /** Amount of carbohydrates consumed in grams. */
     public var carbs: Double?
-    /** Upstream sync identifier for deduplication, paired with DataSource. */
-    public var syncIdentifier: String?
     /** Minutes from bolus time to expected carb absorption start (pre-bolus offset). */
     public var carbTime: Double?
     /** Expected carb absorption duration in minutes. */
@@ -35,14 +33,13 @@ public struct UpdateCarbIntakeRequest: Sendable, Codable, Hashable {
     /** Correlation identifier for grouping related events. */
     public var correlationId: String?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, carbs: Double? = nil, syncIdentifier: String? = nil, carbTime: Double? = nil, absorptionTime: Int? = nil, fatGrams: Double? = nil, proteinGrams: Double? = nil, correlationId: String? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, carbs: Double? = nil, carbTime: Double? = nil, absorptionTime: Int? = nil, fatGrams: Double? = nil, proteinGrams: Double? = nil, correlationId: String? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
         self.app = app
         self.dataSource = dataSource
         self.carbs = carbs
-        self.syncIdentifier = syncIdentifier
         self.carbTime = carbTime
         self.absorptionTime = absorptionTime
         self.fatGrams = fatGrams
@@ -57,7 +54,6 @@ public struct UpdateCarbIntakeRequest: Sendable, Codable, Hashable {
         case app
         case dataSource
         case carbs
-        case syncIdentifier
         case carbTime
         case absorptionTime
         case fatGrams
@@ -75,7 +71,6 @@ public struct UpdateCarbIntakeRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(app, forKey: .app)
         try container.encodeIfPresent(dataSource, forKey: .dataSource)
         try container.encodeIfPresent(carbs, forKey: .carbs)
-        try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
         try container.encodeIfPresent(carbTime, forKey: .carbTime)
         try container.encodeIfPresent(absorptionTime, forKey: .absorptionTime)
         try container.encodeIfPresent(fatGrams, forKey: .fatGrams)

@@ -18,10 +18,8 @@ public struct UpdateTempBasalRequest: Sendable, Codable, Hashable {
     public var device: String?
     /** Name of the application that submitted this record. */
     public var app: String?
-    /** Upstream data source identifier; required when SyncIdentifier is supplied. */
+    /** Upstream data source identifier. */
     public var dataSource: String?
-    /** Upstream sync identifier for deduplication, paired with DataSource. */
-    public var syncIdentifier: String?
     /** Correlation identifier for grouping related events. */
     public var correlationId: String?
     /** Temporary basal rate in units per hour. Zero is valid (zero-temp). */
@@ -36,13 +34,12 @@ public struct UpdateTempBasalRequest: Sendable, Codable, Hashable {
     /** Links this temp basal to the APS decision snapshot that enacted it. */
     public var apsSnapshotId: String?
 
-    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, syncIdentifier: String? = nil, correlationId: String? = nil, rate: Double? = nil, durationMinutes: Double? = nil, scheduledRate: Double? = nil, origin: TempBasalOrigin? = nil, pumpRecordId: String? = nil, apsSnapshotId: String? = nil) {
+    public init(timestamp: Date? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, rate: Double? = nil, durationMinutes: Double? = nil, scheduledRate: Double? = nil, origin: TempBasalOrigin? = nil, pumpRecordId: String? = nil, apsSnapshotId: String? = nil) {
         self.timestamp = timestamp
         self.utcOffset = utcOffset
         self.device = device
         self.app = app
         self.dataSource = dataSource
-        self.syncIdentifier = syncIdentifier
         self.correlationId = correlationId
         self.rate = rate
         self.durationMinutes = durationMinutes
@@ -58,7 +55,6 @@ public struct UpdateTempBasalRequest: Sendable, Codable, Hashable {
         case device
         case app
         case dataSource
-        case syncIdentifier
         case correlationId
         case rate
         case durationMinutes
@@ -77,7 +73,6 @@ public struct UpdateTempBasalRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(device, forKey: .device)
         try container.encodeIfPresent(app, forKey: .app)
         try container.encodeIfPresent(dataSource, forKey: .dataSource)
-        try container.encodeIfPresent(syncIdentifier, forKey: .syncIdentifier)
         try container.encodeIfPresent(correlationId, forKey: .correlationId)
         try container.encodeIfPresent(rate, forKey: .rate)
         try container.encodeIfPresent(durationMinutes, forKey: .durationMinutes)

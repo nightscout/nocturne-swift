@@ -23,12 +23,18 @@ public struct ExerciseAdjustmentRow: Sendable, Codable, Hashable {
     public var targetHighMgdl: Int?
     /** The insulin percentage of its last use, or of the preset; null for a temporary target. */
     public var insulinPercent: Int?
-    /** Whether the saved choice counts it as exercise. */
+    /** Whether the tenant ticked it as exercise. */
     public var marked: Bool?
+    /** Whether the tenant opted this override out of exercise, whatever its name. */
+    public var notExercise: Bool?
+    /** Whether this is an override whose name matches the exercise keywords (ExerciseKeywords); always false for a temporary target. */
+    public var namedLikeExercise: Bool?
+    /** Whether Loop Analysis counts it as exercise: Marked, or NamedLikeExercise and not NotExercise. */
+    public var countsAsExercise: Bool?
     /** Whether its values meet the rule the picker starts from before a choice is saved (IsSuggested). */
     public var suggested: Bool?
 
-    public init(identity: AdjustmentIdentity? = nil, uses: Int? = nil, durationMs: Int64? = nil, lastStartMills: Int64? = nil, targetLowMgdl: Int? = nil, targetHighMgdl: Int? = nil, insulinPercent: Int? = nil, marked: Bool? = nil, suggested: Bool? = nil) {
+    public init(identity: AdjustmentIdentity? = nil, uses: Int? = nil, durationMs: Int64? = nil, lastStartMills: Int64? = nil, targetLowMgdl: Int? = nil, targetHighMgdl: Int? = nil, insulinPercent: Int? = nil, marked: Bool? = nil, notExercise: Bool? = nil, namedLikeExercise: Bool? = nil, countsAsExercise: Bool? = nil, suggested: Bool? = nil) {
         self.identity = identity
         self.uses = uses
         self.durationMs = durationMs
@@ -37,6 +43,9 @@ public struct ExerciseAdjustmentRow: Sendable, Codable, Hashable {
         self.targetHighMgdl = targetHighMgdl
         self.insulinPercent = insulinPercent
         self.marked = marked
+        self.notExercise = notExercise
+        self.namedLikeExercise = namedLikeExercise
+        self.countsAsExercise = countsAsExercise
         self.suggested = suggested
     }
 
@@ -49,6 +58,9 @@ public struct ExerciseAdjustmentRow: Sendable, Codable, Hashable {
         case targetHighMgdl
         case insulinPercent
         case marked
+        case notExercise
+        case namedLikeExercise
+        case countsAsExercise
         case suggested
     }
 
@@ -64,6 +76,9 @@ public struct ExerciseAdjustmentRow: Sendable, Codable, Hashable {
         try container.encodeIfPresent(targetHighMgdl, forKey: .targetHighMgdl)
         try container.encodeIfPresent(insulinPercent, forKey: .insulinPercent)
         try container.encodeIfPresent(marked, forKey: .marked)
+        try container.encodeIfPresent(notExercise, forKey: .notExercise)
+        try container.encodeIfPresent(namedLikeExercise, forKey: .namedLikeExercise)
+        try container.encodeIfPresent(countsAsExercise, forKey: .countsAsExercise)
         try container.encodeIfPresent(suggested, forKey: .suggested)
     }
 }

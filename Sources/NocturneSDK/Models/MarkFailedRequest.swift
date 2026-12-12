@@ -9,6 +9,7 @@ import Foundation
 
 public struct MarkFailedRequest: Sendable, Codable, Hashable {
 
+    public static let errorRule = StringRule(minLength: nil, maxLength: 1000, pattern: nil)
     public var error: String?
     /** The message the platform failed after accepting it; see MarkSentMessageFailedAsync. */
     public var platformMessageId: String?

@@ -11,16 +11,13 @@ import Foundation
 public struct ClinicalAssessmentRequest: Sendable, Codable, Hashable {
 
     public var analytics: GlucoseAnalytics?
-    public var population: DiabetesPopulation?
 
-    public init(analytics: GlucoseAnalytics? = nil, population: DiabetesPopulation? = nil) {
+    public init(analytics: GlucoseAnalytics? = nil) {
         self.analytics = analytics
-        self.population = population
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case analytics
-        case population
     }
 
     // Encodable protocol methods
@@ -28,7 +25,6 @@ public struct ClinicalAssessmentRequest: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(analytics, forKey: .analytics)
-        try container.encodeIfPresent(population, forKey: .population)
     }
 }
 

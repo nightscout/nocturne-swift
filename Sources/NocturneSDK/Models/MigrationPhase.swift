@@ -9,8 +9,8 @@ import Foundation
 
 /** What a live migration job is doing. */
 public enum MigrationPhase: Int, Sendable, Codable, CaseIterable, CaseIterableDefaultsLast {
-    case _0 = 0
-    case _1 = 1
-    case _2 = 2
+    case connecting = 0
+    case counting = 1
+    case importing = 2
     case unknownDefaultOpenApi = 11184809
 }

@@ -18,9 +18,10 @@ public struct ClinicalTargets: Sendable, Codable, Hashable {
     public var targetLow: Double?
     public var targetHigh: Double?
     public var targetMeanGlucose: Double?
+    public var targetMeanGlucoseMmol: Double?
     public var targetGmi: Double?
 
-    public init(targetTIR: Double? = nil, maxTBR: Double? = nil, maxTBRVeryLow: Double? = nil, maxTAR: Double? = nil, maxTARVeryHigh: Double? = nil, targetCV: Double? = nil, targetLow: Double? = nil, targetHigh: Double? = nil, targetMeanGlucose: Double? = nil, targetGmi: Double? = nil) {
+    public init(targetTIR: Double? = nil, maxTBR: Double? = nil, maxTBRVeryLow: Double? = nil, maxTAR: Double? = nil, maxTARVeryHigh: Double? = nil, targetCV: Double? = nil, targetLow: Double? = nil, targetHigh: Double? = nil, targetMeanGlucose: Double? = nil, targetMeanGlucoseMmol: Double? = nil, targetGmi: Double? = nil) {
         self.targetTIR = targetTIR
         self.maxTBR = maxTBR
         self.maxTBRVeryLow = maxTBRVeryLow
@@ -30,6 +31,7 @@ public struct ClinicalTargets: Sendable, Codable, Hashable {
         self.targetLow = targetLow
         self.targetHigh = targetHigh
         self.targetMeanGlucose = targetMeanGlucose
+        self.targetMeanGlucoseMmol = targetMeanGlucoseMmol
         self.targetGmi = targetGmi
     }
 
@@ -43,6 +45,7 @@ public struct ClinicalTargets: Sendable, Codable, Hashable {
         case targetLow
         case targetHigh
         case targetMeanGlucose
+        case targetMeanGlucoseMmol
         case targetGmi
     }
 
@@ -59,6 +62,7 @@ public struct ClinicalTargets: Sendable, Codable, Hashable {
         try container.encodeIfPresent(targetLow, forKey: .targetLow)
         try container.encodeIfPresent(targetHigh, forKey: .targetHigh)
         try container.encodeIfPresent(targetMeanGlucose, forKey: .targetMeanGlucose)
+        try container.encodeIfPresent(targetMeanGlucoseMmol, forKey: .targetMeanGlucoseMmol)
         try container.encodeIfPresent(targetGmi, forKey: .targetGmi)
     }
 }

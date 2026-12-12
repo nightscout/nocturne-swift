@@ -11,15 +11,18 @@ public struct AppliedExerciseAdjustments: Sendable, Codable, Hashable {
 
     public var markedTemporaryTargets: Int?
     public var markedOverrides: Int?
+    public var clearedOverrides: Int?
 
-    public init(markedTemporaryTargets: Int? = nil, markedOverrides: Int? = nil) {
+    public init(markedTemporaryTargets: Int? = nil, markedOverrides: Int? = nil, clearedOverrides: Int? = nil) {
         self.markedTemporaryTargets = markedTemporaryTargets
         self.markedOverrides = markedOverrides
+        self.clearedOverrides = clearedOverrides
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case markedTemporaryTargets
         case markedOverrides
+        case clearedOverrides
     }
 
     // Encodable protocol methods
@@ -28,6 +31,7 @@ public struct AppliedExerciseAdjustments: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(markedTemporaryTargets, forKey: .markedTemporaryTargets)
         try container.encodeIfPresent(markedOverrides, forKey: .markedOverrides)
+        try container.encodeIfPresent(clearedOverrides, forKey: .clearedOverrides)
     }
 }
 

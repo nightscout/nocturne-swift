@@ -280,7 +280,7 @@ open class AlertRulesAPI {
     /**
      Get setting options
      - GET /api/v4/alert-rules/setting-options
-     - The values a rule's missing-data behaviour and glucose freshness bound may take.
+     - The values a rule's missing-data behaviour, glucose freshness bound and repeat may take.
      - Bearer Token:
        - type: http
        - name: bearer

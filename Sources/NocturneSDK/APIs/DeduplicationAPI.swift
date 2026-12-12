@@ -55,6 +55,47 @@ open class DeduplicationAPI {
     }
 
     /**
+     Get current job status
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: CurrentDeduplicationRunResponse
+     */
+    open class func deduplicationGetCurrentJobStatus(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) async throws(ErrorResponse) -> CurrentDeduplicationRunResponse {
+        return try await deduplicationGetCurrentJobStatusWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get current job status
+     - GET /api/v4/admin/deduplication/status
+     - The tenant's current deduplication run, with a null run when it has had none, so a reopened dialog can follow a run it did not start.
+     - Bearer Token:
+       - type: http
+       - name: bearer
+     - OAuth:
+       - type: oauth2
+       - name: oauth2
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<CurrentDeduplicationRunResponse> 
+     */
+    open class func deduplicationGetCurrentJobStatusWithRequestBuilder(apiConfiguration: NocturneSDKAPIConfiguration = NocturneSDKAPIConfiguration.shared) -> RequestBuilder<CurrentDeduplicationRunResponse> {
+        let localVariablePath = "/api/v4/admin/deduplication/status"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<CurrentDeduplicationRunResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get job status
      
      - parameter jobId: (path)  

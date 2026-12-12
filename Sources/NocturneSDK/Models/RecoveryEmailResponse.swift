@@ -16,17 +16,21 @@ public struct RecoveryEmailResponse: Sendable, Codable, Hashable {
     public var email: String?
     /** Whether the link sent to the address was followed. */
     public var confirmed: Bool?
+    /** The hosting operator's account page, when the caller owns this site, the operator has one (Operator:Support:AccountPortal), and the operator is told when the caller confirms an address (Operator:EmailConfirmedWebhookUrl), so the card says so and links there. */
+    public var accountPortalUrl: String?
 
-    public init(available: Bool? = nil, email: String? = nil, confirmed: Bool? = nil) {
+    public init(available: Bool? = nil, email: String? = nil, confirmed: Bool? = nil, accountPortalUrl: String? = nil) {
         self.available = available
         self.email = email
         self.confirmed = confirmed
+        self.accountPortalUrl = accountPortalUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case available
         case email
         case confirmed
+        case accountPortalUrl
     }
 
     // Encodable protocol methods
@@ -36,6 +40,7 @@ public struct RecoveryEmailResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(available, forKey: .available)
         try container.encodeIfPresent(email, forKey: .email)
         try container.encodeIfPresent(confirmed, forKey: .confirmed)
+        try container.encodeIfPresent(accountPortalUrl, forKey: .accountPortalUrl)
     }
 }
 

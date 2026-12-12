@@ -12,16 +12,18 @@ public struct SyncResult: Sendable, Codable, Hashable {
     public var success: Bool?
     public var message: String?
     public var alreadyRunning: Bool?
+    public var ledgerHeld: Bool?
     public var itemsSynced: [String: Int]?
     public var itemsSkipped: Int?
     public var itemsRefused: Int?
     public var errors: [String]?
     public var durationMs: Int64?
 
-    public init(success: Bool? = nil, message: String? = nil, alreadyRunning: Bool? = nil, itemsSynced: [String: Int]? = nil, itemsSkipped: Int? = nil, itemsRefused: Int? = nil, errors: [String]? = nil, durationMs: Int64? = nil) {
+    public init(success: Bool? = nil, message: String? = nil, alreadyRunning: Bool? = nil, ledgerHeld: Bool? = nil, itemsSynced: [String: Int]? = nil, itemsSkipped: Int? = nil, itemsRefused: Int? = nil, errors: [String]? = nil, durationMs: Int64? = nil) {
         self.success = success
         self.message = message
         self.alreadyRunning = alreadyRunning
+        self.ledgerHeld = ledgerHeld
         self.itemsSynced = itemsSynced
         self.itemsSkipped = itemsSkipped
         self.itemsRefused = itemsRefused
@@ -33,6 +35,7 @@ public struct SyncResult: Sendable, Codable, Hashable {
         case success
         case message
         case alreadyRunning
+        case ledgerHeld
         case itemsSynced
         case itemsSkipped
         case itemsRefused
@@ -47,6 +50,7 @@ public struct SyncResult: Sendable, Codable, Hashable {
         try container.encodeIfPresent(success, forKey: .success)
         try container.encodeIfPresent(message, forKey: .message)
         try container.encodeIfPresent(alreadyRunning, forKey: .alreadyRunning)
+        try container.encodeIfPresent(ledgerHeld, forKey: .ledgerHeld)
         try container.encodeIfPresent(itemsSynced, forKey: .itemsSynced)
         try container.encodeIfPresent(itemsSkipped, forKey: .itemsSkipped)
         try container.encodeIfPresent(itemsRefused, forKey: .itemsRefused)

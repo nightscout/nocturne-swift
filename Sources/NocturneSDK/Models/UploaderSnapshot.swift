@@ -28,9 +28,10 @@ public struct UploaderSnapshot: Sendable, Codable, Hashable {
     public var isCharging: Bool?
     public var temperature: Double?
     public var type: String?
+    public var hasUploaderBlock: Bool?
     public var deviceId: String?
 
-    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, syncIdentifier: String? = nil, name: String? = nil, battery: Int? = nil, batteryVoltage: Double? = nil, isCharging: Bool? = nil, temperature: Double? = nil, type: String? = nil, deviceId: String? = nil) {
+    public init(id: String? = nil, timestamp: Date? = nil, mills: Int64? = nil, utcOffset: Int? = nil, device: String? = nil, app: String? = nil, dataSource: String? = nil, correlationId: String? = nil, legacyId: String? = nil, createdAt: Date? = nil, modifiedAt: Date? = nil, additionalProperties: [String: JSONValue]? = nil, syncIdentifier: String? = nil, name: String? = nil, battery: Int? = nil, batteryVoltage: Double? = nil, isCharging: Bool? = nil, temperature: Double? = nil, type: String? = nil, hasUploaderBlock: Bool? = nil, deviceId: String? = nil) {
         self.id = id
         self.timestamp = timestamp
         self.mills = mills
@@ -50,6 +51,7 @@ public struct UploaderSnapshot: Sendable, Codable, Hashable {
         self.isCharging = isCharging
         self.temperature = temperature
         self.type = type
+        self.hasUploaderBlock = hasUploaderBlock
         self.deviceId = deviceId
     }
 
@@ -73,6 +75,7 @@ public struct UploaderSnapshot: Sendable, Codable, Hashable {
         case isCharging
         case temperature
         case type
+        case hasUploaderBlock
         case deviceId
     }
 
@@ -99,6 +102,7 @@ public struct UploaderSnapshot: Sendable, Codable, Hashable {
         try container.encodeIfPresent(isCharging, forKey: .isCharging)
         try container.encodeIfPresent(temperature, forKey: .temperature)
         try container.encodeIfPresent(type, forKey: .type)
+        try container.encodeIfPresent(hasUploaderBlock, forKey: .hasUploaderBlock)
         try container.encodeIfPresent(deviceId, forKey: .deviceId)
     }
 }

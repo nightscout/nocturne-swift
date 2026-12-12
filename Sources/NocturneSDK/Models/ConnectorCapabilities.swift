@@ -13,14 +13,16 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
     public var supportsHistoricalSync: Bool?
     public var historyReach: ConnectorHistoryReach?
     public var supportsManualSync: Bool?
+    public var adoptsSecret: Bool?
     public var savedSecretStopsAt: Date?
     public var savedSecretMakesNoCredential: Bool?
 
-    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, historyReach: ConnectorHistoryReach? = nil, supportsManualSync: Bool? = nil, savedSecretStopsAt: Date? = nil, savedSecretMakesNoCredential: Bool? = nil) {
+    public init(supportedDataTypes: [String]? = nil, supportsHistoricalSync: Bool? = nil, historyReach: ConnectorHistoryReach? = nil, supportsManualSync: Bool? = nil, adoptsSecret: Bool? = nil, savedSecretStopsAt: Date? = nil, savedSecretMakesNoCredential: Bool? = nil) {
         self.supportedDataTypes = supportedDataTypes
         self.supportsHistoricalSync = supportsHistoricalSync
         self.historyReach = historyReach
         self.supportsManualSync = supportsManualSync
+        self.adoptsSecret = adoptsSecret
         self.savedSecretStopsAt = savedSecretStopsAt
         self.savedSecretMakesNoCredential = savedSecretMakesNoCredential
     }
@@ -30,6 +32,7 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
         case supportsHistoricalSync
         case historyReach
         case supportsManualSync
+        case adoptsSecret
         case savedSecretStopsAt
         case savedSecretMakesNoCredential
     }
@@ -42,6 +45,7 @@ public struct ConnectorCapabilities: Sendable, Codable, Hashable {
         try container.encodeIfPresent(supportsHistoricalSync, forKey: .supportsHistoricalSync)
         try container.encodeIfPresent(historyReach, forKey: .historyReach)
         try container.encodeIfPresent(supportsManualSync, forKey: .supportsManualSync)
+        try container.encodeIfPresent(adoptsSecret, forKey: .adoptsSecret)
         try container.encodeIfPresent(savedSecretStopsAt, forKey: .savedSecretStopsAt)
         try container.encodeIfPresent(savedSecretMakesNoCredential, forKey: .savedSecretMakesNoCredential)
     }

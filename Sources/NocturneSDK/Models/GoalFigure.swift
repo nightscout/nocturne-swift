@@ -19,6 +19,7 @@ public struct GoalFigure: Sendable, Codable, Hashable {
     public var label: String
     /** The unit of Value: the fact's own, mg/dL for glucose; null for a fact without one. */
     public var unit: String?
+    public var glucose: FlagFactGlucose
     public var color: ChartColor?
     /** The top of the pin's bar, in Unit. */
     public var scaleMax: Double?
@@ -33,12 +34,13 @@ public struct GoalFigure: Sendable, Codable, Hashable {
     /** The scope the reader lacks, when Uncheckable is a missing scope. */
     public var missingScope: String?
 
-    public init(dataset: String, field: String, days: Int, label: String, unit: String? = nil, color: ChartColor? = nil, scaleMax: Double? = nil, range: GoalRange? = nil, value: Double? = nil, period: GoalPeriod? = nil, data: GoalFigureData? = nil, coverage: Double? = nil, uncheckable: GoalUncheckableReason? = nil, missingScope: String? = nil) {
+    public init(dataset: String, field: String, days: Int, label: String, unit: String? = nil, glucose: FlagFactGlucose, color: ChartColor? = nil, scaleMax: Double? = nil, range: GoalRange? = nil, value: Double? = nil, period: GoalPeriod? = nil, data: GoalFigureData? = nil, coverage: Double? = nil, uncheckable: GoalUncheckableReason? = nil, missingScope: String? = nil) {
         self.dataset = dataset
         self.field = field
         self.days = days
         self.label = label
         self.unit = unit
+        self.glucose = glucose
         self.color = color
         self.scaleMax = scaleMax
         self.range = range
@@ -56,6 +58,7 @@ public struct GoalFigure: Sendable, Codable, Hashable {
         case days
         case label
         case unit
+        case glucose
         case color
         case scaleMax
         case range
@@ -76,6 +79,7 @@ public struct GoalFigure: Sendable, Codable, Hashable {
         try container.encode(days, forKey: .days)
         try container.encode(label, forKey: .label)
         try container.encodeIfPresent(unit, forKey: .unit)
+        try container.encode(glucose, forKey: .glucose)
         try container.encodeIfPresent(color, forKey: .color)
         try container.encodeIfPresent(scaleMax, forKey: .scaleMax)
         try container.encodeIfPresent(range, forKey: .range)

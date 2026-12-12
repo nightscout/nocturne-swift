@@ -16,7 +16,7 @@ public struct UpsertStepCountRequest: Sendable, Codable, Hashable {
     public var utcOffset: Int?
     /** Step count metric value for the measurement period. */
     public var metric: Int?
-    /** Source identifier for the step data (device-specific). */
+    /** An opaque device number, stored as sent, such as 585775070. Its bits are not read as flags except on an xDrip steps-total record. */
     public var source: Int?
     /** Identifier of the wearable or sensor device. */
     public var device: String?
